@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>來！學華語 — 作業本第一冊</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#eef2f7;font-family:"DM Sans",sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px 12px 40px;}
+#app{width:100%;max-width:540px;}
+h1{font-size:15px;font-weight:700;color:#1a1814;text-align:center;margin-bottom:3px;}
+.sub{font-size:12px;color:#8a8478;text-align:center;margin-bottom:10px;}
+.mode-sw{display:flex;background:#fff;border:1px solid #e8e4dc;border-radius:99px;padding:3px;gap:2px;margin-bottom:10px;}
+.mode-sw label{flex:1;text-align:center;font-size:11px;font-weight:600;cursor:pointer;padding:6px 8px;border-radius:99px;color:#8a8478;transition:all .2s;user-select:none;}
+.mode-sw input[type=radio]{display:none;}
+.mode-sw input[type=radio]:checked+label{background:linear-gradient(135deg,#16a34a,#059669);color:#fff;box-shadow:0 2px 8px rgba(22,163,74,.3);}
+.filters{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-bottom:8px;}
+.fb{padding:5px 11px;border-radius:99px;border:1px solid #e8e4dc;background:#fff;color:#8a8478;font-size:11px;font-weight:600;cursor:pointer;transition:all .15s;}
+.fb:hover{border-color:#16a34a;color:#16a34a;}
+.fb.on{background:#16a34a;color:#fff;border-color:#16a34a;}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;}
+.badge{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:3px 11px;border-radius:99px;background:#f0fdf4;color:#15803d;}
+.ctr{font-size:13px;color:#8a8478;}
+.pbar-bg{height:4px;background:#e8e4dc;border-radius:99px;margin-bottom:.4rem;}
+.pbar{height:4px;background:linear-gradient(90deg,#16a34a,#059669);border-radius:99px;transition:width .4s;}
+.plabels{display:flex;justify-content:space-between;font-size:11px;color:#8a8478;margin-bottom:.7rem;}
+.pills{display:flex;gap:6px;margin-bottom:.8rem;}
+.pill{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;padding:6px 4px;border-radius:99px;border:1px solid;font-size:12px;font-weight:500;}
+.pl-p{background:#f0fdf4;border-color:#86efac;color:#15803d;}
+.pl-h{background:#fef3e2;border-color:#f5c97a;color:#a05c00;}
+.pl-b{background:#fff1f2;border-color:#fca5a5;color:#dc2626;}
+.dot{width:6px;height:6px;border-radius:50%;display:inline-block;}
+.dp{background:#15803d;}.dh{background:#a05c00;}.db{background:#dc2626;}
+.card{background:#fff;border:1px solid #e8e4dc;border-radius:20px;box-shadow:0 4px 20px rgba(22,163,74,.08);min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.6rem 1.4rem;margin-bottom:.8rem;cursor:pointer;position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s;}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--acc,linear-gradient(90deg,#16a34a,#059669));}
+.card:hover:not(.done){transform:translateY(-2px);box-shadow:0 8px 28px rgba(22,163,74,.15);}
+.card-badges{display:flex;gap:6px;margin-bottom:.8rem;flex-wrap:wrap;justify-content:center;}
+.card-num{font-size:10px;font-weight:600;color:#a0aec0;background:#f7f8fa;border:1px solid #e8e4dc;border-radius:99px;padding:2px 8px;}
+.cat-badge{font-size:10px;font-weight:700;border-radius:99px;padding:2px 10px;}
+.zh-display{font-family:"Noto Serif TC",serif;font-weight:700;color:#1a1814;text-align:center;line-height:1.4;width:100%;}
+.zh-hint{font-size:12px;color:#b0a8c4;text-align:center;margin-top:6px;}
+.id-front{font-size:15px;font-weight:600;color:#1a1814;text-align:center;line-height:1.65;width:100%;background:#f0fdf4;border:1.5px solid #86efac;border-radius:12px;padding:12px 14px;}
+.tap{font-size:12px;color:#b0a8c4;margin-top:1rem;display:flex;align-items:center;gap:5px;}
+.ans{margin-top:.8rem;width:100%;animation:fup .25s ease;}
+@keyframes fup{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+.dl{width:36px;height:1px;background:#e8e4dc;margin:0 auto .7rem;}
+.atag{font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#b0a8c4;margin-bottom:4px;text-align:center;}
+.ans-box{background:#f0fdf4;border:1.5px solid #86efac;border-radius:12px;padding:12px 16px;width:100%;text-align:center;}
+.ans-py{font-size:18px;font-weight:700;color:#15803d;margin-bottom:4px;}
+.ans-id{font-size:14px;font-weight:600;color:#1a1814;margin-bottom:4px;}
+.ans-pos{font-size:11px;color:#8a8478;font-style:italic;}
+.ans-zh-rev{font-family:"Noto Serif TC",serif;font-weight:700;color:#1a1814;text-align:center;background:#f0fdf4;border:1.5px solid #86efac;border-radius:12px;padding:12px 16px;width:100%;line-height:1.5;}
+.ans-note{font-size:11px;color:#a05c00;background:#fef3e2;border-radius:8px;padding:6px 12px;margin-top:8px;font-style:italic;text-align:center;}
+.btnrow{display:flex;gap:7px;margin-bottom:.7rem;}
+.cb{flex:1;padding:10px 5px;border-radius:13px;border:1.5px solid;font-family:"DM Sans",sans-serif;font-size:11px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:all .14s;}
+.cb-ico{font-size:17px;}.cb-sub{font-size:9px;font-weight:500;opacity:.7;}
+.cb-p{background:#f0fdf4;border-color:#86efac;color:#15803d;}.cb-p:hover{background:#dcfce7;}
+.cb-h{background:#fef3e2;border-color:#f5c97a;color:#a05c00;}.cb-h:hover{background:#fde8c2;}
+.cb-b{background:#fff1f2;border-color:#fca5a5;color:#dc2626;}.cb-b:hover{background:#fee2e2;}
+.res{text-align:center;padding:.8rem 0;}
+.res-ico{font-size:52px;margin-bottom:.7rem;}
+.res-title{font-size:20px;font-weight:700;color:#1a1814;margin-bottom:.3rem;}
+.res-sub{font-size:13px;color:#8a8478;margin-bottom:1.2rem;line-height:1.6;}
+.srow{display:flex;gap:7px;margin-bottom:1.2rem;}
+.sbox{flex:1;padding:10px 5px;border-radius:13px;border:1px solid;text-align:center;}
+.sn{font-size:22px;font-weight:700;}.sl{font-size:10px;margin-top:2px;font-weight:500;}
+.sbp{background:#f0fdf4;border-color:#86efac;color:#15803d;}
+.sbh{background:#fef3e2;border-color:#f5c97a;color:#a05c00;}
+.sbb{background:#fff1f2;border-color:#fca5a5;color:#dc2626;}
+.rlist-wrap{text-align:left;margin-bottom:1rem;}
+.rlist-ttl{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#8a8478;margin-bottom:6px;}
+.rlist{border:1px solid #e8e4dc;border-radius:13px;overflow:hidden;max-height:200px;overflow-y:auto;}
+.ri{display:flex;align-items:flex-start;gap:8px;padding:8px 12px;border-bottom:1px solid #f0f0f0;background:#fff;}
+.ri:last-child{border-bottom:none;}
+.ri-zh{font-family:"Noto Serif TC",serif;font-size:16px;font-weight:700;color:#15803d;min-width:40px;}
+.ri-info{flex:1;font-size:12px;color:#374151;}
+.ri-score{font-size:10px;font-weight:700;border-radius:99px;padding:2px 7px;background:#fff1f2;color:#dc2626;flex-shrink:0;}
+.btnbig{width:100%;padding:13px;border-radius:13px;font-family:"DM Sans",sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:opacity .2s;margin-bottom:8px;border:none;}
+.btn-green{background:linear-gradient(135deg,#16a34a,#059669);color:#fff;box-shadow:0 3px 10px rgba(22,163,74,.25);}
+.btn-green:hover{opacity:.9;}
+.btn-ghost{background:transparent;border:1.5px solid #e8e4dc!important;color:#8a8478;}
+.btn-ghost:hover{background:#f0fdf4;}
+.final{text-align:center;padding:2.5rem 0;}
+</style>
+</head>
+<body>
+<div id="app">
+  <h1>📝 來！學華語 — 作業本第一冊</h1>
+  <p class="sub">10 Pelajaran · 🖊️ Karakter · 🔤 Kosakata · 💬 Kalimat</p>
+
+  <div style="font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#8a8478;text-align:center;margin-bottom:5px;">MODE</div>
+  <div class="mode-sw">
+    <input type="radio" name="mode" id="m-zh" value="zh" checked>
+    <label for="m-zh">🀄 Karakter/Kata → Tebak Arti</label>
+    <input type="radio" name="mode" id="m-id" value="id">
+    <label for="m-id">🔁 Arti → Tebak Karakter</label>
+  </div>
+
+  <div class="filters" id="filters">
+    <button class="fb on" onclick="setFilter('ALL',this)">Semua</button>
+    <button class="fb" onclick="setFilter('L1',this)">L1</button>
+    <button class="fb" onclick="setFilter('L2',this)">L2</button>
+    <button class="fb" onclick="setFilter('L3',this)">L3</button>
+    <button class="fb" onclick="setFilter('L4',this)">L4</button>
+    <button class="fb" onclick="setFilter('L5',this)">L5</button>
+    <button class="fb" onclick="setFilter('L6',this)">L6</button>
+    <button class="fb" onclick="setFilter('L7',this)">L7</button>
+    <button class="fb" onclick="setFilter('L8',this)">L8</button>
+    <button class="fb" onclick="setFilter('L9',this)">L9</button>
+    <button class="fb" onclick="setFilter('L10',this)">L10</button>
+    <button class="fb" onclick="setFilter('KANJI',this)">🖊️ Karakter</button>
+    <button class="fb" onclick="setFilter('VOCAB',this)">🔤 Kosakata</button>
+    <button class="fb" onclick="setFilter('KALIMAT',this)">💬 Kalimat</button>
+  </div>
+
+  <div id="qv">
+    <div class="topbar"><span class="badge" id="rb">Ronde 1</span><span class="ctr" id="ctr">1/--</span></div>
+    <div class="pbar-bg"><div class="pbar" id="pb" style="width:0%"></div></div>
+    <div class="plabels"><span id="pl">0 selesai</span><span id="pr">-- kartu</span></div>
+    <div class="pills">
+      <div class="pill pl-p"><span class="dot dp"></span>&nbsp;<span id="sp">0</span>&nbsp;Paham</div>
+      <div class="pill pl-h"><span class="dot dh"></span>&nbsp;<span id="sh">0</span>&nbsp;Hampir</div>
+      <div class="pill pl-b"><span class="dot db"></span>&nbsp;<span id="sb">0</span>&nbsp;Belum</div>
+    </div>
+    <div class="card" id="card" onclick="reveal()">
+      <div class="card-badges">
+        <span class="card-num" id="cn">#1</span>
+        <span class="cat-badge" id="ctb"></span>
+      </div>
+      <div id="front-zh">
+        <div class="zh-display" id="zh-disp"></div>
+        <div class="zh-hint" id="zh-hint"></div>
+      </div>
+      <div class="id-front" id="front-id" style="display:none"></div>
+      <div class="tap" id="tap"><span>👆</span>Ketuk untuk jawaban</div>
+      <div class="ans" id="ans" style="display:none">
+        <div class="dl"></div>
+        <div id="ans-zh-wrap">
+          <div class="atag">🔊 PINYIN &amp; ARTI</div>
+          <div class="ans-box">
+            <div class="ans-py" id="ans-py"></div>
+            <div class="ans-id" id="ans-id"></div>
+            <div class="ans-pos" id="ans-pos"></div>
+          </div>
+        </div>
+        <div id="ans-id-wrap" style="display:none">
+          <div class="atag">🀄 KARAKTER</div>
+          <div class="ans-zh-rev" id="ans-zh-rev"></div>
+          <div class="atag" style="margin-top:6px;">PINYIN</div>
+          <div style="text-align:center;font-size:15px;font-weight:700;color:#15803d;margin-top:4px;" id="ans-py2"></div>
+        </div>
+        <div class="ans-note" id="ans-note" style="display:none"></div>
+      </div>
+    </div>
+    <div class="btnrow" id="ba" style="display:none">
+      <button class="cb cb-b" onclick="rate(0)"><span class="cb-ico">😵</span><span>Belum</span><span class="cb-sub">Ulang</span></button>
+      <button class="cb cb-h" onclick="rate(1)"><span class="cb-ico">🤔</span><span>Hampir</span><span class="cb-sub">Ulang</span></button>
+      <button class="cb cb-p" onclick="rate(2)"><span class="cb-ico">✅</span><span>Paham</span><span class="cb-sub">Lanjut</span></button>
+    </div>
+  </div>
+
+  <div id="rv" style="display:none">
+    <div class="res">
+      <div class="res-ico" id="ri2">🌟</div>
+      <div class="res-title" id="rt">Selesai Ronde 1!</div>
+      <div class="res-sub" id="rs"></div>
+      <div class="srow">
+        <div class="sbox sbp"><div class="sn" id="rp">0</div><div class="sl">Paham</div></div>
+        <div class="sbox sbh"><div class="sn" id="rh">0</div><div class="sl">Hampir</div></div>
+        <div class="sbox sbb"><div class="sn" id="rbb">0</div><div class="sl">Belum</div></div>
+      </div>
+      <div class="rlist-wrap" id="rlw" style="display:none">
+        <div class="rlist-ttl">Yang perlu diulang</div>
+        <div class="rlist" id="rl"></div>
+      </div>
+      <button class="btnbig btn-green" id="nb" onclick="nextRonde()">Ulangi yang belum</button>
+      <button class="btnbig btn-ghost" onclick="restartAll()">Mulai dari awal</button>
+    </div>
+  </div>
+
+  <div id="fv3" style="display:none">
+    <div class="final">
+      <div style="font-size:60px;margin-bottom:1rem;">🏆</div>
+      <div style="font-size:22px;font-weight:700;color:#1a1814;margin-bottom:.5rem;">Sempurna!</div>
+      <div style="font-size:14px;color:#8a8478;margin-bottom:1.5rem;">Semua kartu sudah dikuasai 💪</div>
+      <button class="btnbig btn-green" onclick="restartAll()">Ulangi dari awal</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// LCFG — warna per lesson
+var LCFG = {
+  L1: {label:"L1 · 您好 · 🖊️",bg:"#fef2f2",fg:"#dc2626",acc:"linear-gradient(90deg,#dc2626,#f87171)"},
+  L1V:{label:"L1 · 您好 · 🔤",bg:"#fef2f2",fg:"#dc2626",acc:"linear-gradient(90deg,#dc2626,#f87171)"},
+  L1K:{label:"L1 · 您好 · 💬",bg:"#fef2f2",fg:"#dc2626",acc:"linear-gradient(90deg,#dc2626,#f87171)"},
+  L2: {label:"L2 · 兩個弟弟 · 🖊️",bg:"#fff7ed",fg:"#ea580c",acc:"linear-gradient(90deg,#ea580c,#fb923c)"},
+  L2V:{label:"L2 · 兩個弟弟 · 🔤",bg:"#fff7ed",fg:"#ea580c",acc:"linear-gradient(90deg,#ea580c,#fb923c)"},
+  L2K:{label:"L2 · 兩個弟弟 · 💬",bg:"#fff7ed",fg:"#ea580c",acc:"linear-gradient(90deg,#ea580c,#fb923c)"},
+  L3: {label:"L3 · 她不是學生 · 🖊️",bg:"#fefce8",fg:"#ca8a04",acc:"linear-gradient(90deg,#ca8a04,#facc15)"},
+  L3V:{label:"L3 · 她不是學生 · 🔤",bg:"#fefce8",fg:"#ca8a04",acc:"linear-gradient(90deg,#ca8a04,#facc15)"},
+  L3K:{label:"L3 · 她不是學生 · 💬",bg:"#fefce8",fg:"#ca8a04",acc:"linear-gradient(90deg,#ca8a04,#facc15)"},
+  L4: {label:"L4 · 爸爸工作 · 🖊️",bg:"#f0fdf4",fg:"#16a34a",acc:"linear-gradient(90deg,#16a34a,#4ade80)"},
+  L4V:{label:"L4 · 爸爸工作 · 🔤",bg:"#f0fdf4",fg:"#16a34a",acc:"linear-gradient(90deg,#16a34a,#4ade80)"},
+  L4K:{label:"L4 · 爸爸工作 · 💬",bg:"#f0fdf4",fg:"#16a34a",acc:"linear-gradient(90deg,#16a34a,#4ade80)"},
+  L5: {label:"L5 · 歡迎你來 · 🖊️",bg:"#eff6ff",fg:"#2563eb",acc:"linear-gradient(90deg,#2563eb,#60a5fa)"},
+  L5V:{label:"L5 · 歡迎你來 · 🔤",bg:"#eff6ff",fg:"#2563eb",acc:"linear-gradient(90deg,#2563eb,#60a5fa)"},
+  L5K:{label:"L5 · 歡迎你來 · 💬",bg:"#eff6ff",fg:"#2563eb",acc:"linear-gradient(90deg,#2563eb,#60a5fa)"},
+  L6: {label:"L6 · 喜歡做什麼 · 🖊️",bg:"#f5f3ff",fg:"#7c3aed",acc:"linear-gradient(90deg,#7c3aed,#a855f7)"},
+  L6V:{label:"L6 · 喜歡做什麼 · 🔤",bg:"#f5f3ff",fg:"#7c3aed",acc:"linear-gradient(90deg,#7c3aed,#a855f7)"},
+  L6K:{label:"L6 · 喜歡做什麼 · 💬",bg:"#f5f3ff",fg:"#7c3aed",acc:"linear-gradient(90deg,#7c3aed,#a855f7)"},
+  L7: {label:"L7 · 請問哪位 · 🖊️",bg:"#fdf4ff",fg:"#9333ea",acc:"linear-gradient(90deg,#9333ea,#c084fc)"},
+  L7V:{label:"L7 · 請問哪位 · 🔤",bg:"#fdf4ff",fg:"#9333ea",acc:"linear-gradient(90deg,#9333ea,#c084fc)"},
+  L7K:{label:"L7 · 請問哪位 · 💬",bg:"#fdf4ff",fg:"#9333ea",acc:"linear-gradient(90deg,#9333ea,#c084fc)"},
+  L8: {label:"L8 · 生日快樂 · 🖊️",bg:"#fdf2f8",fg:"#c026d3",acc:"linear-gradient(90deg,#c026d3,#e879f9)"},
+  L8V:{label:"L8 · 生日快樂 · 🔤",bg:"#fdf2f8",fg:"#c026d3",acc:"linear-gradient(90deg,#c026d3,#e879f9)"},
+  L8K:{label:"L8 · 生日快樂 · 💬",bg:"#fdf2f8",fg:"#c026d3",acc:"linear-gradient(90deg,#c026d3,#e879f9)"},
+  L9: {label:"L9 · 星期五時間 · 🖊️",bg:"#ecfeff",fg:"#0891b2",acc:"linear-gradient(90deg,#0891b2,#22d3ee)"},
+  L9V:{label:"L9 · 星期五時間 · 🔤",bg:"#ecfeff",fg:"#0891b2",acc:"linear-gradient(90deg,#0891b2,#22d3ee)"},
+  L9K:{label:"L9 · 星期五時間 · 💬",bg:"#ecfeff",fg:"#0891b2",acc:"linear-gradient(90deg,#0891b2,#22d3ee)"},
+  L10:{label:"L10 · 學華語 · 🖊️",bg:"#f0fdf4",fg:"#059669",acc:"linear-gradient(90deg,#059669,#34d399)"},
+  L10V:{label:"L10 · 學華語 · 🔤",bg:"#f0fdf4",fg:"#059669",acc:"linear-gradient(90deg,#059669,#34d399)"},
+  L10K:{label:"L10 · 學華語 · 💬",bg:"#f0fdf4",fg:"#059669",acc:"linear-gradient(90deg,#059669,#34d399)"},
+};
+
+var V = [
+// ══════════════════════════════════════════════════════════
+// LESSON 1 — 您好
+// ══════════════════════════════════════════════════════════
+// 🖊️ Karakter
+{l:"L1",zh:"您",py:"nín",pos:"Pron",id:"Anda (sopan, untuk yang lebih tua)"},
+{l:"L1",zh:"好",py:"hǎo",pos:"Vs",id:"baik, bagus"},
+{l:"L1",zh:"我",py:"wǒ",pos:"Pron",id:"saya"},
+{l:"L1",zh:"姓",py:"xìng",pos:"V",id:"bermarga"},
+{l:"L1",zh:"叫",py:"jiào",pos:"V",id:"bernama, dipanggil"},
+{l:"L1",zh:"什",py:"shén",pos:"",id:"apa (bagian dari 什麼)"},
+{l:"L1",zh:"麼",py:"me",pos:"",id:"apa (bagian dari 什麼)"},
+{l:"L1",zh:"名",py:"míng",pos:"N",id:"nama"},
+{l:"L1",zh:"字",py:"zì",pos:"N",id:"karakter tulisan"},
+{l:"L1",zh:"是",py:"shì",pos:"V",id:"adalah (am/is/are)"},
+{l:"L1",zh:"人",py:"rén",pos:"N",id:"orang"},
+{l:"L1",zh:"請",py:"qǐng",pos:"V",id:"tolong, silakan"},
+{l:"L1",zh:"問",py:"wèn",pos:"V",id:"bertanya"},
+{l:"L1",zh:"貴",py:"guì",pos:"Vs",id:"terhormat, mahal"},
+{l:"L1",zh:"呢",py:"ne",pos:"Ptc",id:"partikel balik tanya"},
+{l:"L1",zh:"哪",py:"nǎ",pos:"QPr",id:"yang mana"},
+{l:"L1",zh:"國",py:"guó",pos:"N",id:"negara"},
+// 🔤 Kosakata
+{l:"L1V",zh:"您呢",py:"nín ne",pos:"",id:"kalau Anda?"},
+{l:"L1V",zh:"您好",py:"nín hǎo",pos:"",id:"halo (formal/sopan)"},
+{l:"L1V",zh:"什麼",py:"shénme",pos:"QPr",id:"apa"},
+{l:"L1V",zh:"名字",py:"míngzi",pos:"N",id:"nama"},
+{l:"L1V",zh:"請問",py:"qǐngwèn",pos:"",id:"permisi, boleh saya tanya"},
+{l:"L1V",zh:"您貴姓",py:"nín guìxìng",pos:"",id:"nama marga Anda? (sopan)"},
+{l:"L1V",zh:"哪國人",py:"nǎ guó rén",pos:"",id:"orang dari negara mana?"},
+{l:"L1V",zh:"臺灣人",py:"Táiwān rén",pos:"",id:"orang Taiwan"},
+{l:"L1V",zh:"美國人",py:"Měiguó rén",pos:"",id:"orang Amerika"},
+// 💬 Kalimat
+{l:"L1K",zh:"您好！",py:"Nín hǎo!",pos:"",id:"Halo! (formal)"},
+{l:"L1K",zh:"請問您貴姓？",py:"Qǐngwèn nín guìxìng?",pos:"",id:"Boleh saya tanya nama marga Anda?"},
+{l:"L1K",zh:"您叫什麼名字？",py:"Nín jiào shénme míngzi?",pos:"",id:"Siapa nama Anda?"},
+{l:"L1K",zh:"請問您是哪國人？",py:"Qǐngwèn nín shì nǎ guó rén?",pos:"",id:"Anda orang dari negara mana?"},
+{l:"L1K",zh:"我叫明文。",py:"Wǒ jiào Míngwén.",pos:"",id:"Nama saya Mingwen."},
+{l:"L1K",zh:"我是美國人。",py:"Wǒ shì Měiguó rén.",pos:"",id:"Saya orang Amerika."},
+{l:"L1K",zh:"我姓Lee，叫Gloria。",py:"Wǒ xìng Lee, jiào Gloria.",pos:"",id:"Marga saya Lee, nama saya Gloria."},
+
+// ══════════════════════════════════════════════════════════
+// LESSON 2 — 我有兩個弟弟
+// ══════════════════════════════════════════════════════════
+{l:"L2",zh:"有",py:"yǒu",pos:"V",id:"punya, ada"},
+{l:"L2",zh:"兩",py:"liǎng",pos:"Num",id:"dua (untuk menyatakan jumlah)"},
+{l:"L2",zh:"個",py:"gè",pos:"M",id:"kata bantu bilangan umum"},
+{l:"L2",zh:"弟",py:"dì",pos:"N",id:"adik laki-laki"},
+{l:"L2",zh:"你",py:"nǐ",pos:"Pron",id:"kamu"},
+{l:"L2",zh:"妳",py:"nǐ",pos:"Pron",id:"kamu (perempuan)"},
+{l:"L2",zh:"嗎",py:"ma",pos:"Ptc",id:"partikel tanya ya/tidak"},
+{l:"L2",zh:"一",py:"yī",pos:"Num",id:"satu"},
+{l:"L2",zh:"姊",py:"jiě",pos:"N",id:"kakak perempuan"},
+{l:"L2",zh:"也",py:"yě",pos:"Adv",id:"juga"},
+{l:"L2",zh:"哥",py:"gē",pos:"N",id:"kakak laki-laki"},
+{l:"L2",zh:"沒",py:"méi",pos:"Adv",id:"tidak (menegasikan 有)"},
+{l:"L2",zh:"只",py:"zhǐ",pos:"Adv",id:"hanya"},
+{l:"L2",zh:"兄",py:"xiōng",pos:"N",id:"saudara laki-laki senior"},
+{l:"L2",zh:"妹",py:"mèi",pos:"N",id:"adik perempuan"},
+{l:"L2V",zh:"一個",py:"yī gè",pos:"",id:"satu (orang/benda)"},
+{l:"L2V",zh:"兩個",py:"liǎng gè",pos:"",id:"dua (orang/benda)"},
+{l:"L2V",zh:"兄弟",py:"xiōngdì",pos:"N",id:"saudara laki-laki"},
+{l:"L2V",zh:"姊妹",py:"jiěmèi",pos:"N",id:"saudara perempuan"},
+{l:"L2V",zh:"只有",py:"zhǐ yǒu",pos:"",id:"hanya ada/punya"},
+{l:"L2V",zh:"沒有",py:"méiyǒu",pos:"V",id:"tidak ada, tidak punya"},
+{l:"L2V",zh:"姊姊",py:"jiějie",pos:"N",id:"kakak perempuan"},
+{l:"L2V",zh:"妹妹",py:"mèimei",pos:"N",id:"adik perempuan"},
+{l:"L2V",zh:"弟弟",py:"dìdi",pos:"N",id:"adik laki-laki"},
+{l:"L2V",zh:"哥哥",py:"gēge",pos:"N",id:"kakak laki-laki"},
+{l:"L2V",zh:"兄弟姊妹",py:"xiōngdì jiěmèi",pos:"N",id:"saudara kandung"},
+{l:"L2K",zh:"明文，你好。",py:"Míngwén, nǐ hǎo.",pos:"",id:"Mingwen, halo."},
+{l:"L2K",zh:"你有兄弟姊妹嗎？",py:"Nǐ yǒu xiōngdì jiěmèi ma?",pos:"",id:"Kamu punya saudara?"},
+{l:"L2K",zh:"你有哥哥嗎？",py:"Nǐ yǒu gēge ma?",pos:"",id:"Kamu punya kakak laki-laki?"},
+{l:"L2K",zh:"我有一個姊姊。你呢？",py:"Wǒ yǒu yī gè jiějie. Nǐ ne?",pos:"",id:"Saya punya satu kakak perempuan. Kamu?"},
+{l:"L2K",zh:"我沒有哥哥。",py:"Wǒ méiyǒu gēge.",pos:"",id:"Saya tidak punya kakak laki-laki."},
+{l:"L2K",zh:"我有一個姊姊，兩個弟弟。",py:"Wǒ yǒu yī gè jiějie, liǎng gè dìdi.",pos:"",id:"Saya punya satu kakak perempuan, dua adik laki-laki."},
+{l:"L2K",zh:"我也有一個姊姊。",py:"Wǒ yě yǒu yī gè jiějie.",pos:"",id:"Saya juga punya satu kakak perempuan."},
+
+// ══════════════════════════════════════════════════════════
+// LESSON 3 — 她不是學生
+// ══════════════════════════════════════════════════════════
+{l:"L3",zh:"他",py:"tā",pos:"Pron",id:"dia (laki-laki)"},
+{l:"L3",zh:"不",py:"bù",pos:"Adv",id:"tidak, bukan"},
+{l:"L3",zh:"學",py:"xué",pos:"V",id:"belajar"},
+{l:"L3",zh:"生",py:"shēng",pos:"N",id:"orang yang lahir/hidup"},
+{l:"L3",zh:"大",py:"dà",pos:"Vs",id:"besar"},
+{l:"L3",zh:"在",py:"zài",pos:"Prep",id:"di, berada di"},
+{l:"L3",zh:"工",py:"gōng",pos:"N",id:"pekerjaan"},
+{l:"L3",zh:"作",py:"zuò",pos:"V",id:"melakukan, membuat"},
+{l:"L3",zh:"先",py:"xiān",pos:"Adv",id:"dulu, pertama"},
+{l:"L3",zh:"孩",py:"hái",pos:"N",id:"anak"},
+{l:"L3",zh:"子",py:"zǐ",pos:"N",id:"anak, benih"},
+{l:"L3",zh:"兒",py:"ér",pos:"N",id:"anak laki-laki"},
+{l:"L3",zh:"女",py:"nǚ",pos:"N",id:"perempuan, anak perempuan"},
+{l:"L3",zh:"小",py:"xiǎo",pos:"Vs",id:"kecil"},
+{l:"L3",zh:"都",py:"dōu",pos:"Adv",id:"semua, keduanya"},
+{l:"L3V",zh:"兒子",py:"érzi",pos:"N",id:"anak laki-laki"},
+{l:"L3V",zh:"女兒",py:"nǚér",pos:"N",id:"anak perempuan"},
+{l:"L3V",zh:"畢業了",py:"bìyè le",pos:"",id:"sudah lulus"},
+{l:"L3V",zh:"結婚了",py:"jiéhūn le",pos:"",id:"sudah menikah"},
+{l:"L3V",zh:"念書",py:"niànshū",pos:"",id:"belajar, sekolah"},
+{l:"L3V",zh:"工作",py:"gōngzuò",pos:"V/N",id:"bekerja; pekerjaan"},
+{l:"L3V",zh:"學生",py:"xuéshēng",pos:"N",id:"pelajar"},
+{l:"L3V",zh:"大學",py:"dàxué",pos:"N",id:"universitas"},
+{l:"L3V",zh:"小學",py:"xiǎoxué",pos:"N",id:"sekolah dasar"},
+{l:"L3V",zh:"小孩",py:"xiǎohái",pos:"N",id:"anak kecil"},
+{l:"L3K",zh:"你姊姊是學生嗎？",py:"Nǐ jiějie shì xuéshēng ma?",pos:"",id:"Kakak perempuanmu pelajar?"},
+{l:"L3K",zh:"你姊姊在哪裡工作？",py:"Nǐ jiějie zài nǎlǐ gōngzuò?",pos:"",id:"Kakak perempuanmu kerja di mana?"},
+{l:"L3K",zh:"他們有孩子嗎？",py:"Tāmen yǒu háizi ma?",pos:"",id:"Mereka punya anak?"},
+{l:"L3K",zh:"她先生在哪裡工作？",py:"Tā xiānshēng zài nǎlǐ gōngzuò?",pos:"",id:"Suaminya kerja di mana?"},
+{l:"L3K",zh:"她在銀行工作。",py:"Tā zài yínháng gōngzuò.",pos:"",id:"Dia kerja di bank."},
+{l:"L3K",zh:"她不是學生。",py:"Tā bú shì xuéshēng.",pos:"",id:"Dia bukan pelajar."},
+{l:"L3K",zh:"她先生在電腦公司工作。",py:"Tā xiānshēng zài diànnǎo gōngsī gōngzuò.",pos:"",id:"Suaminya kerja di perusahaan komputer."},
+{l:"L3K",zh:"我姊姊畢業了。",py:"Wǒ jiějie bìyè le.",pos:"",id:"Kakak perempuan saya sudah lulus."},
+{l:"L3K",zh:"他們有兩個孩子。",py:"Tāmen yǒu liǎng gè háizi.",pos:"",id:"Mereka punya dua anak."},
+
+// ══════════════════════════════════════════════════════════
+// LESSON 4 — 我爸爸在電腦公司工作
+// ══════════════════════════════════════════════════════════
+{l:"L4",zh:"爸",py:"bà",pos:"N",id:"ayah"},
+{l:"L4",zh:"媽",py:"mā",pos:"N",id:"ibu"},
+{l:"L4",zh:"老",py:"lǎo",pos:"Vs",id:"tua, senior"},
+{l:"L4",zh:"師",py:"shī",pos:"N",id:"guru, pengajar"},
+{l:"L4",zh:"忙",py:"máng",pos:"Vs",id:"sibuk"},
+{l:"L4",zh:"很",py:"hěn",pos:"Adv",id:"sangat"},
+{l:"L4",zh:"每",py:"měi",pos:"Det",id:"setiap, masing-masing"},
+{l:"L4",zh:"天",py:"tiān",pos:"N",id:"hari, langit"},
+{l:"L4",zh:"累",py:"lèi",pos:"Vs",id:"lelah, capek"},
+{l:"L4",zh:"喜",py:"xǐ",pos:"V",id:"senang, suka"},
+{l:"L4",zh:"歡",py:"huān",pos:"V",id:"gembira"},
+{l:"L4",zh:"說",py:"shuō",pos:"V",id:"berkata, mengatakan"},
+{l:"L4",zh:"教",py:"jiāo",pos:"V",id:"mengajar"},
+{l:"L4",zh:"法",py:"fǎ",pos:"N",id:"hukum; metode; Prancis"},
+{l:"L4",zh:"文",py:"wén",pos:"N",id:"tulisan, budaya, bahasa"},
+{l:"L4V",zh:"爸爸",py:"bàba",pos:"N",id:"ayah"},
+{l:"L4V",zh:"媽媽",py:"māma",pos:"N",id:"ibu"},
+{l:"L4V",zh:"老師",py:"lǎoshī",pos:"N",id:"guru"},
+{l:"L4V",zh:"法文",py:"Fǎwén",pos:"N",id:"bahasa Prancis"},
+{l:"L4V",zh:"喜歡",py:"xǐhuān",pos:"V",id:"suka, menyukai"},
+{l:"L4V",zh:"教書",py:"jiāoshū",pos:"",id:"pekerjaan mengajar"},
+{l:"L4V",zh:"很忙",py:"hěn máng",pos:"",id:"sangat sibuk"},
+{l:"L4V",zh:"不累",py:"bù lèi",pos:"",id:"tidak lelah"},
+{l:"L4V",zh:"每天",py:"měitiān",pos:"N",id:"setiap hari"},
+{l:"L4K",zh:"你爸爸在哪裡工作？",py:"Nǐ bàba zài nǎlǐ gōngzuò?",pos:"",id:"Ayahmu kerja di mana?"},
+{l:"L4K",zh:"你爸爸的工作忙不忙？",py:"Nǐ bàba de gōngzuò máng bù máng?",pos:"",id:"Pekerjaan ayahmu sibuk tidak?"},
+{l:"L4K",zh:"你媽媽在哪裡工作？",py:"Nǐ māma zài nǎlǐ gōngzuò?",pos:"",id:"Ibumu kerja di mana?"},
+{l:"L4K",zh:"你哥哥是不是學生？",py:"Nǐ gēge shì bú shì xuéshēng?",pos:"",id:"Kakak laki-lakimu pelajar atau bukan?"},
+{l:"L4K",zh:"你媽媽喜歡不喜歡教書？",py:"Nǐ māma xǐhuān bù xǐhuān jiāoshū?",pos:"",id:"Ibumu suka mengajar tidak?"},
+{l:"L4K",zh:"他的工作很忙，他每天都很累。",py:"Tā de gōngzuò hěn máng, tā měitiān dōu hěn lèi.",pos:"",id:"Pekerjaannya sangat sibuk, setiap hari dia sangat lelah."},
+{l:"L4K",zh:"我爸爸在電腦公司工作。",py:"Wǒ bàba zài diànnǎo gōngsī gōngzuò.",pos:"",id:"Ayah saya kerja di perusahaan komputer."},
+{l:"L4K",zh:"我媽媽喜歡教書。",py:"Wǒ māma xǐhuān jiāoshū.",pos:"",id:"Ibu saya suka mengajar."},
+{l:"L4K",zh:"我媽媽在小學教書。",py:"Wǒ māma zài xiǎoxué jiāoshū.",pos:"",id:"Ibu saya mengajar di SD."},
+
+// ══════════════════════════════════════════════════════════
+// LESSON 5 — 歡迎你來
+// ══════════════════════════════════════════════════════════
+{l:"L5",zh:"這",py:"zhè",pos:"Det",id:"ini"},
+{l:"L5",zh:"朋",py:"péng",pos:"N",id:"teman (bagian dari 朋友)"},
+{l:"L5",zh:"友",py:"yǒu",pos:"N",id:"teman, sahabat"},
+{l:"L5",zh:"平",py:"píng",pos:"Vs",id:"biasa, datar"},
+{l:"L5",zh:"常",py:"cháng",pos:"Adv",id:"biasanya, sering"},
+{l:"L5",zh:"住",py:"zhù",pos:"V",id:"tinggal, berdiam"},
+{l:"L5",zh:"現",py:"xiàn",pos:"Adv",id:"sekarang, muncul"},
+{l:"L5",zh:"校",py:"xiào",pos:"N",id:"sekolah"},
+{l:"L5",zh:"來",py:"lái",pos:"V",id:"datang"},
+{l:"L5",zh:"玩",py:"wán",pos:"V",id:"bermain, jalan-jalan"},
+{l:"L5",zh:"想",py:"xiǎng",pos:"Vaux",id:"ingin, rindu"},
+{l:"L5",zh:"去",py:"qù",pos:"V",id:"pergi"},
+{l:"L5",zh:"家",py:"jiā",pos:"N",id:"rumah, keluarga"},
+{l:"L5",zh:"園",py:"yuán",pos:"N",id:"taman, kebun"},
+{l:"L5",zh:"久",py:"jiǔ",pos:"Vs",id:"lama (waktu)"},
+{l:"L5",zh:"見",py:"jiàn",pos:"V",id:"bertemu, melihat"},
+{l:"L5V",zh:"平常",py:"píngcháng",pos:"Adv",id:"biasanya"},
+{l:"L5V",zh:"放假",py:"fàngjià",pos:"V",id:"libur"},
+{l:"L5V",zh:"高興",py:"gāoxìng",pos:"Vs",id:"senang, gembira"},
+{l:"L5V",zh:"認識",py:"rènshi",pos:"V",id:"mengenal, berkenalan"},
+{l:"L5V",zh:"國家",py:"guójiā",pos:"N",id:"negara"},
+{l:"L5V",zh:"公園",py:"gōngyuán",pos:"N",id:"taman kota"},
+{l:"L5V",zh:"住在",py:"zhù zài",pos:"V",id:"tinggal di"},
+{l:"L5V",zh:"現在",py:"xiànzài",pos:"N",id:"sekarang"},
+{l:"L5V",zh:"學校",py:"xuéxiào",pos:"N",id:"sekolah"},
+{l:"L5V",zh:"朋友",py:"péngyǒu",pos:"N",id:"teman"},
+{l:"L5V",zh:"好久不見",py:"hǎo jiǔ bù jiàn",pos:"",id:"sudah lama tidak ketemu"},
+{l:"L5V",zh:"歡迎你來",py:"huānyíng nǐ lái",pos:"",id:"selamat datang"},
+{l:"L5K",zh:"Gloria，好久不見。",py:"Gloria, hǎo jiǔ bù jiàn.",pos:"",id:"Gloria, sudah lama tidak ketemu."},
+{l:"L5K",zh:"家文，認識你很高興。",py:"Jiāwén, rènshi nǐ hěn gāoxìng.",pos:"",id:"Jiawen, senang berkenalan denganmu."},
+{l:"L5K",zh:"你住在美國嗎？",py:"Nǐ zhù zài Měiguó ma?",pos:"",id:"Kamu tinggal di Amerika?"},
+{l:"L5K",zh:"你來美國念書嗎？",py:"Nǐ lái Měiguó niànshū ma?",pos:"",id:"Kamu datang ke Amerika untuk belajar?"},
+{l:"L5K",zh:"你想去哪裡玩？",py:"Nǐ xiǎng qù nǎlǐ wán?",pos:"",id:"Kamu mau pergi ke mana?"},
+{l:"L5K",zh:"不是，我平常住在臺灣。",py:"Bú shì, wǒ píngcháng zhù zài Táiwān.",pos:"",id:"Bukan, saya biasanya tinggal di Taiwan."},
+{l:"L5K",zh:"我想去國家公園玩。",py:"Wǒ xiǎng qù guójiā gōngyuán wán.",pos:"",id:"Saya ingin pergi ke taman nasional."},
+{l:"L5K",zh:"現在學校放假，我來美國玩。",py:"Xiànzài xuéxiào fàngjià, wǒ lái Měiguó wán.",pos:"",id:"Sekarang sekolah libur, saya datang ke Amerika jalan-jalan."},
+
+// ══════════════════════════════════════════════════════════
+// LESSON 6 — 你平常喜歡做什麼？
+// ══════════════════════════════════════════════════════════
+{l:"L6",zh:"運",py:"yùn",pos:"V",id:"mengirim, bergerak"},
+{l:"L6",zh:"動",py:"dòng",pos:"V",id:"bergerak, aktivitas"},
+{l:"L6",zh:"做",py:"zuò",pos:"V",id:"melakukan, membuat"},
+{l:"L6",zh:"週",py:"zhōu",pos:"N",id:"minggu"},
+{l:"L6",zh:"末",py:"mò",pos:"N",id:"akhir"},
+{l:"L6",zh:"打",py:"dǎ",pos:"V",id:"memukul, bermain (olahraga)"},
+{l:"L6",zh:"網",py:"wǎng",pos:"N",id:"jaringan, net"},
+{l:"L6",zh:"球",py:"qiú",pos:"N",id:"bola"},
+{l:"L6",zh:"聽",py:"tīng",pos:"V",id:"mendengarkan"},
+{l:"L6",zh:"和",py:"hé",pos:"Conj",id:"dan"},
+{l:"L6",zh:"可",py:"kě",pos:"Adv",id:"bisa, boleh"},
+{l:"L6",zh:"還",py:"hái",pos:"Adv",id:"juga, masih"},
+{l:"L6",zh:"看",py:"kàn",pos:"V",id:"melihat, menonton"},
+{l:"L6",zh:"視",py:"shì",pos:"N",id:"pandang (bagian dari 電視)"},
+{l:"L6",zh:"晚",py:"wǎn",pos:"N",id:"malam, terlambat"},
+{l:"L6",zh:"上",py:"shàng",pos:"N",id:"atas, naik"},
+{l:"L6V",zh:"平常",py:"píngcháng",pos:"Adv",id:"biasanya"},
+{l:"L6V",zh:"週末",py:"zhōumò",pos:"N",id:"akhir pekan"},
+{l:"L6V",zh:"網球",py:"wǎngqiú",pos:"N",id:"tenis"},
+{l:"L6V",zh:"運動",py:"yùndòng",pos:"V",id:"olahraga"},
+{l:"L6V",zh:"音樂",py:"yīnyuè",pos:"N",id:"musik"},
+{l:"L6V",zh:"唱歌",py:"chànggē",pos:"",id:"menyanyi"},
+{l:"L6V",zh:"跳舞",py:"tiàowǔ",pos:"",id:"menari"},
+{l:"L6V",zh:"跑步",py:"pǎobù",pos:"",id:"jogging, berlari"},
+{l:"L6V",zh:"電視",py:"diànshì",pos:"N",id:"televisi"},
+{l:"L6V",zh:"晚上",py:"wǎnshàng",pos:"N",id:"malam hari"},
+{l:"L6K",zh:"你喜歡不喜歡運動？",py:"Nǐ xǐhuān bù xǐhuān yùndòng?",pos:"",id:"Kamu suka olahraga tidak?"},
+{l:"L6K",zh:"你哥哥平常喜歡做什麼？",py:"Nǐ gēge píngcháng xǐhuān zuò shénme?",pos:"",id:"Kakak laki-lakimu biasanya suka melakukan apa?"},
+{l:"L6K",zh:"我週末喜歡去打網球，你呢？",py:"Wǒ zhōumò xǐhuān qù dǎ wǎngqiú, nǐ ne?",pos:"",id:"Akhir pekan saya suka main tenis, kamu?"},
+{l:"L6K",zh:"你喜歡唱歌和跳舞嗎？",py:"Nǐ xǐhuān chànggē hàn tiàowǔ ma?",pos:"",id:"Kamu suka menyanyi dan menari?"},
+{l:"L6K",zh:"你晚上常常做什麼？",py:"Nǐ wǎnshàng chángcháng zuò shénme?",pos:"",id:"Malam hari kamu sering melakukan apa?"},
+{l:"L6K",zh:"我晚上常常去公園跑步。",py:"Wǒ wǎnshàng chángcháng qù gōngyuán pǎobù.",pos:"",id:"Malam saya sering jogging ke taman."},
+{l:"L6K",zh:"我喜歡唱歌，可是不喜歡跳舞。",py:"Wǒ xǐhuān chànggē, kěshì bù xǐhuān tiàowǔ.",pos:"",id:"Saya suka menyanyi tapi tidak suka menari."},
+
+// ══════════════════════════════════════════════════════════
+// LESSON 7 — 請問您是哪位？
+// ══════════════════════════════════════════════════════════
+{l:"L7",zh:"位",py:"wèi",pos:"M",id:"kata bantu sopan untuk orang"},
+{l:"L7",zh:"辦",py:"bàn",pos:"V",id:"mengurus, menyelesaikan"},
+{l:"L7",zh:"室",py:"shì",pos:"N",id:"kamar, ruangan"},
+{l:"L7",zh:"回",py:"huí",pos:"V",id:"kembali, balik"},
+{l:"L7",zh:"下",py:"xià",pos:"N",id:"bawah, turun"},
+{l:"L7",zh:"午",py:"wǔ",pos:"N",id:"siang hari (12:00)"},
+{l:"L7",zh:"麻",py:"má",pos:"N",id:"rami, kesemutan"},
+{l:"L7",zh:"煩",py:"fán",pos:"Vs",id:"merepotkan, kesal"},
+{l:"L7",zh:"以",py:"yǐ",pos:"Prep",id:"dengan, menggunakan"},
+{l:"L7",zh:"後",py:"hòu",pos:"N",id:"setelah, belakang"},
+{l:"L7",zh:"給",py:"gěi",pos:"Prep",id:"memberikan, kepada"},
+{l:"L7",zh:"話",py:"huà",pos:"N",id:"kata-kata, berbicara"},
+{l:"L7",zh:"手",py:"shǒu",pos:"N",id:"tangan"},
+{l:"L7",zh:"機",py:"jī",pos:"N",id:"mesin, kesempatan"},
+{l:"L7",zh:"號",py:"hào",pos:"N",id:"nomor, tanggal"},
+{l:"L7",zh:"碼",py:"mǎ",pos:"N",id:"kode, angka"},
+{l:"L7",zh:"再",py:"zài",pos:"Adv",id:"lagi, kembali"},
+{l:"L7V",zh:"下午",py:"xiàwǔ",pos:"N",id:"sore hari"},
+{l:"L7V",zh:"回來",py:"huílái",pos:"V",id:"kembali, pulang"},
+{l:"L7V",zh:"手機",py:"shǒujī",pos:"N",id:"ponsel, HP"},
+{l:"L7V",zh:"電話",py:"diànhuà",pos:"N",id:"telepon"},
+{l:"L7V",zh:"謝謝",py:"xièxie",pos:"V",id:"terima kasih"},
+{l:"L7V",zh:"再見",py:"zàijiàn",pos:"",id:"sampai jumpa"},
+{l:"L7V",zh:"小姐",py:"xiǎojiě",pos:"N",id:"Nona (Miss)"},
+{l:"L7V",zh:"以後",py:"yǐhòu",pos:"N",id:"setelah, sesudah"},
+{l:"L7V",zh:"號碼",py:"hàomǎ",pos:"N",id:"nomor"},
+{l:"L7V",zh:"麻煩",py:"máfan",pos:"V",id:"merepotkan; tolong (tidak terlalu merepotkan)"},
+{l:"L7K",zh:"喂，台一銀行，您好！",py:"Wèi, Táiyī yínháng, nín hǎo!",pos:"",id:"Halo, Bank Taiyi, selamat datang!"},
+{l:"L7K",zh:"請問您是哪位？",py:"Qǐngwèn nín shì nǎ wèi?",pos:"",id:"Permisi, Anda siapa?"},
+{l:"L7K",zh:"請問林小姐什麼時候回來？",py:"Qǐngwèn Lín xiǎojiě shénme shíhou huílái?",pos:"",id:"Permisi, kapan Nona Lin kembali?"},
+{l:"L7K",zh:"請問您的手機是幾號？",py:"Qǐngwèn nín de shǒujī shì jǐ hào?",pos:"",id:"Permisi, nomor HP Anda berapa?"},
+{l:"L7K",zh:"謝謝您！",py:"Xièxie nín!",pos:"",id:"Terima kasih!"},
+{l:"L7K",zh:"林小姐下午回來。",py:"Lín xiǎojiě xiàwǔ huílái.",pos:"",id:"Nona Lin kembali sore hari."},
+{l:"L7K",zh:"我的手機號碼是三六〇四二五九。",py:"Wǒ de shǒujī hàomǎ shì sān liù líng sì èr wǔ jiǔ.",pos:"",id:"Nomor HP saya adalah 3604259."},
+{l:"L7K",zh:"不客氣，再見。",py:"Bú kèqi, zàijiàn.",pos:"",id:"Sama-sama, sampai jumpa."},
+
+// ══════════════════════════════════════════════════════════
+// LESSON 8 — 祝你生日快樂
+// ══════════════════════════════════════════════════════════
+{l:"L8",zh:"祝",py:"zhù",pos:"V",id:"mendoakan, mengucapkan selamat"},
+{l:"L8",zh:"日",py:"rì",pos:"N",id:"hari, matahari"},
+{l:"L8",zh:"快",py:"kuài",pos:"Vs",id:"cepat, gembira"},
+{l:"L8",zh:"樂",py:"lè",pos:"Vs",id:"gembira, musik"},
+{l:"L8",zh:"明",py:"míng",pos:"Vs",id:"terang, besok"},
+{l:"L8",zh:"月",py:"yuè",pos:"N",id:"bulan"},
+{l:"L8",zh:"歲",py:"suì",pos:"N",id:"tahun usia"},
+{l:"L8",zh:"要",py:"yào",pos:"V",id:"mau, perlu"},
+{l:"L8",zh:"禮",py:"lǐ",pos:"N",id:"hadiah, sopan santun"},
+{l:"L8",zh:"物",py:"wù",pos:"N",id:"benda, barang"},
+{l:"L8",zh:"雙",py:"shuāng",pos:"M",id:"sepasang"},
+{l:"L8",zh:"鞋",py:"xié",pos:"N",id:"sepatu"},
+{l:"L8",zh:"今",py:"jīn",pos:"N",id:"sekarang, hari ini"},
+{l:"L8",zh:"買",py:"mǎi",pos:"V",id:"membeli"},
+{l:"L8",zh:"吃",py:"chī",pos:"V",id:"makan"},
+{l:"L8",zh:"餐",py:"cān",pos:"N",id:"makan, hidangan"},
+{l:"L8V",zh:"大哥",py:"dàgē",pos:"N",id:"kakak laki-laki tertua"},
+{l:"L8V",zh:"大餐",py:"dàcān",pos:"N",id:"makan besar, makan mewah"},
+{l:"L8V",zh:"生日",py:"shēngrì",pos:"N",id:"ulang tahun"},
+{l:"L8V",zh:"快樂",py:"kuàilè",pos:"Vs",id:"bahagia, gembira"},
+{l:"L8V",zh:"明天",py:"míngtiān",pos:"N",id:"besok"},
+{l:"L8V",zh:"今天",py:"jīntiān",pos:"N",id:"hari ini"},
+{l:"L8V",zh:"幾月幾號",py:"jǐ yuè jǐ hào",pos:"",id:"tanggal berapa bulan berapa"},
+{l:"L8V",zh:"好不好",py:"hǎo bù hǎo",pos:"",id:"oke tidak? bagaimana?"},
+{l:"L8V",zh:"可以嗎",py:"kěyǐ ma",pos:"",id:"boleh?"},
+{l:"L8V",zh:"沒問題",py:"méi wèntí",pos:"",id:"tidak masalah"},
+{l:"L8K",zh:"明天是幾月幾號？",py:"Míngtiān shì jǐ yuè jǐ hào?",pos:"",id:"Besok tanggal berapa bulan berapa?"},
+{l:"L8K",zh:"明天是你的生日嗎？",py:"Míngtiān shì nǐ de shēngrì ma?",pos:"",id:"Besok ulang tahunmu?"},
+{l:"L8K",zh:"你要什麼生日禮物？",py:"Nǐ yào shénme shēngrì lǐwù?",pos:"",id:"Kamu mau hadiah ulang tahun apa?"},
+{l:"L8K",zh:"你請我去吃大餐，好不好？",py:"Nǐ qǐng wǒ qù chī dàcān, hǎo bù hǎo?",pos:"",id:"Kamu traktir saya makan besar, bagaimana?"},
+{l:"L8K",zh:"今天是你的生日嗎？",py:"Jīntiān shì nǐ de shēngrì ma?",pos:"",id:"Hari ini ulang tahunmu?"},
+{l:"L8K",zh:"是啊！明天是我十七歲生日。",py:"Shì a! Míngtiān shì wǒ shíqī suì shēngrì.",pos:"",id:"Iya! Besok ulang tahun saya yang ke-17."},
+{l:"L8K",zh:"我要一雙運動鞋。",py:"Wǒ yào yī shuāng yùndòngxié.",pos:"",id:"Saya mau sepasang sepatu olahraga."},
+{l:"L8K",zh:"好，沒問題。",py:"Hǎo, méi wèntí.",pos:"",id:"Baik, tidak masalah."},
+{l:"L8K",zh:"明天是四月二十五號。",py:"Míngtiān shì sìyuè èrshíwǔ hào.",pos:"",id:"Besok tanggal 25 April."},
+
+// ══════════════════════════════════════════════════════════
+// LESSON 9 — 妳星期五有時間嗎？
+// ══════════════════════════════════════════════════════════
+{l:"L9",zh:"星",py:"xīng",pos:"N",id:"bintang"},
+{l:"L9",zh:"期",py:"qī",pos:"N",id:"periode, jadwal"},
+{l:"L9",zh:"同",py:"tóng",pos:"Vs",id:"sama, bersama"},
+{l:"L9",zh:"事",py:"shì",pos:"N",id:"urusan, perkara"},
+{l:"L9",zh:"廳",py:"tīng",pos:"N",id:"aula, ruang makan"},
+{l:"L9",zh:"跟",py:"gēn",pos:"Prep",id:"dengan, mengikuti"},
+{l:"L9",zh:"起",py:"qǐ",pos:"V",id:"bangkit, mulai"},
+{l:"L9",zh:"課",py:"kè",pos:"N",id:"pelajaran, kelas"},
+{l:"L9",zh:"點",py:"diǎn",pos:"N",id:"titik, jam (pukul)"},
+{l:"L9",zh:"半",py:"bàn",pos:"N",id:"setengah"},
+{l:"L9",zh:"肉",py:"ròu",pos:"N",id:"daging"},
+{l:"L9",zh:"麵",py:"miàn",pos:"N",id:"mie, tepung"},
+{l:"L9",zh:"最",py:"zuì",pos:"Adv",id:"paling (superlatif)"},
+{l:"L9",zh:"飯",py:"fàn",pos:"N",id:"nasi, makan"},
+{l:"L9",zh:"怎",py:"zěn",pos:"QPr",id:"bagaimana"},
+{l:"L9",zh:"樣",py:"yàng",pos:"N",id:"jenis, penampilan"},
+{l:"L9V",zh:"同事",py:"tóngshì",pos:"N",id:"rekan kerja"},
+{l:"L9V",zh:"不行",py:"bù xíng",pos:"",id:"tidak bisa, tidak boleh"},
+{l:"L9V",zh:"好吃",py:"hǎochī",pos:"Vs",id:"enak, lezat"},
+{l:"L9V",zh:"吃飯",py:"chīfàn",pos:"",id:"makan"},
+{l:"L9V",zh:"一起",py:"yīqǐ",pos:"Adv",id:"bersama-sama"},
+{l:"L9V",zh:"下課",py:"xiàkè",pos:"V",id:"selesai kelas"},
+{l:"L9V",zh:"餐廳",py:"cāntīng",pos:"N",id:"restoran"},
+{l:"L9V",zh:"時間",py:"shíjiān",pos:"N",id:"waktu"},
+{l:"L9V",zh:"星期五",py:"xīngqīwǔ",pos:"N",id:"Jumat"},
+{l:"L9V",zh:"星期六",py:"xīngqīliù",pos:"N",id:"Sabtu"},
+{l:"L9V",zh:"牛肉麵",py:"niúròumiàn",pos:"N",id:"mie daging sapi"},
+{l:"L9V",zh:"怎麼樣",py:"zěnmeyàng",pos:"",id:"bagaimana? apa pendapatmu?"},
+{l:"L9K",zh:"明文，這位是我同事Lisa。",py:"Míngwén, zhè wèi shì wǒ tóngshì Lisa.",pos:"",id:"Mingwen, ini rekan kerja saya Lisa."},
+{l:"L9K",zh:"明文，你星期六要不要跟我們一起去吃飯？",py:"Míngwén, nǐ xīngqīliù yào bù yào gēn wǒmen yīqǐ qù chīfàn?",pos:"",id:"Mingwen, Sabtu mau ikut makan bersama kami?"},
+{l:"L9K",zh:"你星期五有時間嗎？",py:"Nǐ xīngqīwǔ yǒu shíjiān ma?",pos:"",id:"Jumat kamu ada waktu?"},
+{l:"L9K",zh:"你幾點下課？",py:"Nǐ jǐ diǎn xià kè?",pos:"",id:"Kamu selesai kelas jam berapa?"},
+{l:"L9K",zh:"我們星期五晚上六點半在餐廳見，怎麼樣？",py:"Wǒmen xīngqīwǔ wǎnshàng liù diǎn bàn zài cāntīng jiàn, zěnmeyàng?",pos:"",id:"Kita ketemu di restoran Jumat malam jam 6:30, bagaimana?"},
+{l:"L9K",zh:"星期六不行。",py:"Xīngqīliù bù xíng.",pos:"",id:"Sabtu tidak bisa."},
+{l:"L9K",zh:"我星期五有時間。",py:"Wǒ xīngqīwǔ yǒu shíjiān.",pos:"",id:"Jumat saya ada waktu."},
+{l:"L9K",zh:"沒問題，我們星期五見。",py:"Méi wèntí, wǒmen xīngqīwǔ jiàn.",pos:"",id:"Tidak masalah, kita ketemu Jumat."},
+{l:"L9K",zh:"我四點半下課。",py:"Wǒ sì diǎn bàn xià kè.",pos:"",id:"Saya selesai kelas jam 4:30."},
+
+// ══════════════════════════════════════════════════════════
+// LESSON 10 — 學華語難不難？
+// ══════════════════════════════════════════════════════════
+{l:"L10",zh:"中",py:"zhōng",pos:"N",id:"tengah, Tiongkok"},
+{l:"L10",zh:"難",py:"nán",pos:"Vs",id:"sulit"},
+{l:"L10",zh:"休",py:"xiū",pos:"V",id:"istirahat"},
+{l:"L10",zh:"息",py:"xī",pos:"V",id:"napas, istirahat"},
+{l:"L10",zh:"喝",py:"hē",pos:"V",id:"minum"},
+{l:"L10",zh:"杯",py:"bēi",pos:"M",id:"cangkir, gelas"},
+{l:"L10",zh:"得",py:"de",pos:"Ptc",id:"partikel komplemen hasil"},
+{l:"L10",zh:"覺",py:"jué",pos:"V",id:"merasa, bangun tidur"},
+{l:"L10",zh:"自",py:"zì",pos:"Pron",id:"diri sendiri"},
+{l:"L10",zh:"己",py:"jǐ",pos:"Pron",id:"sendiri"},
+{l:"L10",zh:"錯",py:"cuò",pos:"Vs",id:"salah, keliru"},
+{l:"L10",zh:"會",py:"huì",pos:"Vaux",id:"bisa, mampu (dari belajar)"},
+{l:"L10",zh:"多",py:"duō",pos:"Vs",id:"banyak"},
+{l:"L10",zh:"少",py:"shǎo",pos:"Vs",id:"sedikit"},
+{l:"L10",zh:"差",py:"chà",pos:"Vs",id:"kurang, berbeda"},
+{l:"L10",zh:"字",py:"zì",pos:"N",id:"karakter tulisan"},
+{l:"L10",zh:"寫",py:"xiě",pos:"V",id:"menulis"},
+{l:"L10V",zh:"練習",py:"liànxí",pos:"V",id:"berlatih"},
+{l:"L10V",zh:"聊天",py:"liáotiān",pos:"",id:"ngobrol"},
+{l:"L10V",zh:"自己",py:"zìjǐ",pos:"N",id:"diri sendiri"},
+{l:"L10V",zh:"不錯",py:"búcuò",pos:"Vs",id:"lumayan bagus"},
+{l:"L10V",zh:"說話",py:"shuōhuà",pos:"",id:"berbicara"},
+{l:"L10V",zh:"寫字",py:"xiězì",pos:"",id:"menulis karakter"},
+{l:"L10V",zh:"多少",py:"duōshǎo",pos:"QPr",id:"berapa banyak"},
+{l:"L10V",zh:"休息",py:"xiūxi",pos:"V",id:"istirahat"},
+{l:"L10V",zh:"有一點",py:"yǒu yīdiǎn",pos:"",id:"sedikit, agak (nuansa negatif)"},
+{l:"L10V",zh:"差不多",py:"chàbuduō",pos:"Adv",id:"kira-kira, hampir"},
+{l:"L10K",zh:"我們去喝咖啡吧！",py:"Wǒmen qù hē kāfēi ba!",pos:"",id:"Ayo kita pergi minum kopi!"},
+{l:"L10K",zh:"你現在學華語，學得怎麼樣？",py:"Nǐ xiànzài xué Huáyǔ, xué de zěnmeyàng?",pos:"",id:"Sekarang kamu belajar Mandarin, bagaimana hasilnya?"},
+{l:"L10K",zh:"學華語難不難？",py:"Xué Huáyǔ nán bù nán?",pos:"",id:"Belajar Mandarin sulit tidak?"},
+{l:"L10K",zh:"你會寫多少字？",py:"Nǐ huì xiě duōshǎo zì?",pos:"",id:"Kamu bisa menulis berapa karakter?"},
+{l:"L10K",zh:"你平常跟誰一起練習說話？",py:"Nǐ píngcháng gēn shéi yīqǐ liànxí shuōhuà?",pos:"",id:"Biasanya kamu berlatih bicara bersama siapa?"},
+{l:"L10K",zh:"我覺得說話不難，可是寫字有一點難。",py:"Wǒ juéde shuōhuà bù nán, kěshì xiězì yǒu yīdiǎn nán.",pos:"",id:"Saya rasa berbicara tidak sulit, tapi menulis agak sulit."},
+{l:"L10K",zh:"我常常跟明文聊天，練習我的華語。",py:"Wǒ chángcháng gēn Míngwén liáotiān, liànxí wǒ de Huáyǔ.",pos:"",id:"Saya sering ngobrol dengan Mingwen, berlatih Mandarin saya."},
+{l:"L10K",zh:"差不多三十個字。",py:"Chàbuduō sānshí gè zì.",pos:"",id:"Sekitar tiga puluh karakter."},
+{l:"L10K",zh:"我覺得自己學得不錯。",py:"Wǒ juéde zìjǐ xué de búcuò.",pos:"",id:"Saya rasa saya belajar dengan cukup baik."},
+];
+
+// GAME LOGIC
+var deck=[],idx=0,cp=0,ch=0,cbv=0,toRev=[],ronde=1,rev=false,activeFilter="ALL";
+function getMode(){return document.querySelector('input[name="mode"]:checked').value;}
+function shuffle(a){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=b[i];b[i]=b[j];b[j]=t;}return b;}
+function isKanji(l){return l.length<=3 && !l.endsWith('V') && !l.endsWith('K');}
+function isVocab(l){return l.endsWith('V');}
+function isKalimat(l){return l.endsWith('K');}
+
+function setFilter(f,btn){
+  activeFilter=f;
+  document.querySelectorAll(".fb").forEach(function(b){b.classList.remove("on");});
+  btn.classList.add("on");
+  restartAll();
+}
+
+function buildDeck(source){
+  var base;
+  if(activeFilter==="ALL") base=source.slice();
+  else if(activeFilter==="KANJI") base=source.filter(function(c){return isKanji(c.l);});
+  else if(activeFilter==="VOCAB") base=source.filter(function(c){return isVocab(c.l);});
+  else if(activeFilter==="KALIMAT") base=source.filter(function(c){return isKalimat(c.l);});
+  else base=source.filter(function(c){return c.l===activeFilter||c.l===activeFilter+'V'||c.l===activeFilter+'K';});
+  return shuffle(base);
+}
+
+function restartAll(){
+  cp=0;ch=0;cbv=0;toRev=[];ronde=1;idx=0;
+  V.forEach(function(c){delete c._h;delete c._b;});
+  deck=buildDeck(V);
+  document.getElementById("qv").style.display="";
+  document.getElementById("rv").style.display="none";
+  document.getElementById("fv3").style.display="none";
+  document.getElementById("rb").textContent="Ronde 1";
+  upStats();showCard();
+}
+
+function nextRonde(){
+  ronde++;deck=shuffle(toRev.slice());toRev=[];idx=0;
+  document.getElementById("rv").style.display="none";
+  document.getElementById("qv").style.display="";
+  document.getElementById("rb").textContent="Ronde "+ronde;
+  upStats();showCard();
+}
+
+function getFontSize(zh){
+  var len=zh.length;
+  if(len<=1) return "64px";
+  if(len<=2) return "52px";
+  if(len<=5) return "28px";
+  if(len<=10) return "20px";
+  return "16px";
+}
+
+function showCard(){
+  rev=false;
+  var c=deck[idx];
+  var cfg=LCFG[c.l]||LCFG["L1"];
+  var mode=getMode();
+  document.getElementById("card").style.setProperty("--acc",cfg.acc);
+  document.getElementById("cn").textContent="#"+(idx+1);
+  var ctb=document.getElementById("ctb");
+  ctb.textContent=cfg.label;ctb.style.background=cfg.bg;ctb.style.color=cfg.fg;
+
+  if(mode==="zh"){
+    document.getElementById("front-zh").style.display="";
+    document.getElementById("front-id").style.display="none";
+    var el=document.getElementById("zh-disp");
+    el.textContent=c.zh;
+    el.style.fontSize=getFontSize(c.zh);
+    var hintTxt = isKanji(c.l)?"karakter · artinya?": isVocab(c.l)?"kosakata · artinya?":"kalimat · artinya?";
+    document.getElementById("zh-hint").textContent=hintTxt;
+    document.getElementById("ans-zh-wrap").style.display="";
+    document.getElementById("ans-id-wrap").style.display="none";
+    document.getElementById("ans-py").textContent=c.py;
+    document.getElementById("ans-id").textContent=c.id;
+    document.getElementById("ans-pos").textContent=c.pos||"";
+  } else {
+    document.getElementById("front-zh").style.display="none";
+    document.getElementById("front-id").style.display="";
+    document.getElementById("front-id").textContent=c.id;
+    document.getElementById("ans-zh-wrap").style.display="none";
+    document.getElementById("ans-id-wrap").style.display="";
+    var revEl=document.getElementById("ans-zh-rev");
+    revEl.textContent=c.zh;
+    revEl.style.fontSize=getFontSize(c.zh);
+    document.getElementById("ans-py2").textContent=c.py;
+  }
+
+  var noteEl=document.getElementById("ans-note");
+  if(c.note){noteEl.textContent="💡 "+c.note;noteEl.style.display="";}else{noteEl.style.display="none";}
+  document.getElementById("ans").style.display="none";
+  document.getElementById("tap").style.display="";
+  document.getElementById("ba").style.display="none";
+  document.getElementById("card").className="card";
+  document.getElementById("ctr").textContent=(idx+1)+"/"+deck.length;
+  var pct=Math.round(idx/deck.length*100);
+  document.getElementById("pb").style.width=pct+"%";
+  document.getElementById("pl").textContent=idx+" selesai";
+  document.getElementById("pr").textContent=deck.length+" kartu";
+}
+
+function reveal(){if(rev)return;rev=true;document.getElementById("ans").style.display="";document.getElementById("tap").style.display="none";document.getElementById("ba").style.display="";document.getElementById("card").className="card done";}
+function rate(r){var c=deck[idx];if(r===2)cp++;else if(r===1){ch++;c._h=(c._h||0)+1;toRev.push(c);}else{cbv++;c._b=(c._b||0)+1;toRev.push(c);}upStats();idx++;if(idx>=deck.length){showResult();return;}showCard();}
+function upStats(){document.getElementById("sp").textContent=cp;document.getElementById("sh").textContent=ch;document.getElementById("sb").textContent=cbv;}
+function showResult(){
+  document.getElementById("pb").style.width="100%";document.getElementById("qv").style.display="none";
+  if(toRev.length===0){document.getElementById("fv3").style.display="";return;}
+  document.getElementById("rv").style.display="";
+  document.getElementById("rp").textContent=cp;document.getElementById("rh").textContent=ch;document.getElementById("rbb").textContent=cbv;
+  var pct=Math.round(cp/deck.length*100);
+  document.getElementById("ri2").textContent=pct>=90?"🏆":pct>=70?"🌟":pct>=50?"💪":"😤";
+  document.getElementById("rt").textContent="Selesai Ronde "+ronde+"!";
+  document.getElementById("rs").textContent=pct>=90?"Hampir sempurna! "+toRev.length+" kartu tersisa.":pct>=70?"Bagus! "+toRev.length+" kartu perlu diulang.":"Semangat! "+toRev.length+" kartu menunggumu.";
+  document.getElementById("nb").textContent="Ulangi "+toRev.length+" yang belum";
+  var rl=document.getElementById("rl");rl.innerHTML="";
+  var bl=toRev.filter(function(v){return (v._b||0)>0;});
+  if(bl.length===0){rl.innerHTML="<div style='padding:10px 12px;font-size:12px;color:#8a8478;text-align:center'>Tidak ada yang sulit 🎉</div>";}
+  else{bl.forEach(function(v){var d=document.createElement("div");d.className="ri";d.innerHTML="<span class='ri-zh'>"+v.zh+"</span><span class='ri-info'>"+v.py+" — "+v.id+"</span><span class='ri-score'>✗"+(v._b||0)+"</span>";rl.appendChild(d);});document.getElementById("rlw").style.display="";}
+}
+document.querySelectorAll('input[name="mode"]').forEach(function(r){r.addEventListener("change",function(){if(!rev)showCard();});});
+restartAll();
+</script>
+</body>
+</html>

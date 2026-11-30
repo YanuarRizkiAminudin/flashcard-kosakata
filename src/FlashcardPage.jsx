@@ -46,6 +46,16 @@ const flashcards = [
     route: '/game/artisan-slice-zh',
   },
   {
+    id: 'LLMWB1',
+    category: 'Mandarin',
+    categoryColor: '#f0fdf4', categoryTextColor: '#15803d',
+    icon: '📝',
+    title: '來！學華語 — 作業本第一冊',
+    kartu: 345,
+    level: '🖊️ 162 Karakter · 🔤 101 Kosakata · 💬 82 Kalimat · L1–L10',
+    route: '/game/llm-workbook',
+  },
+  {
     id: 'LLM1',
     category: 'Mandarin',
     categoryColor: '#fce7f3', categoryTextColor: '#9d174d',
