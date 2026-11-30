@@ -16,6 +16,16 @@ const flashcards = [
     route: '/game/artisan-slice-en',
   },
   {
+    id: 'PFYT1',
+    category: 'Music',
+    categoryColor: '#ecfeff', categoryTextColor: '#0891b2',
+    icon: '🎵',
+    title: '平凡的一天 — 毛不易',
+    kartu: 25,
+    level: 'Hafal baris per baris · Lirik ↔ Pinyin',
+    route: '/game/ping-fan-yi-tian',
+  },
+  {
     id: 'ASZ1',
     category: 'Mandarin',
     categoryColor: '#fce7f3', categoryTextColor: '#9d174d',

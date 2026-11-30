@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>平凡的一天 — 毛不易 · Flashcard</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#f0f4f8;font-family:"DM Sans",sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px 12px 40px;}
+#app{width:100%;max-width:540px;}
+h1{font-size:15px;font-weight:700;color:#1a1814;text-align:center;margin-bottom:3px;}
+.sub{font-size:12px;color:#8a8478;text-align:center;margin-bottom:10px;}
+.mode-sw{display:flex;background:#fff;border:1px solid #e8e4dc;border-radius:99px;padding:3px;gap:2px;margin-bottom:10px;}
+.mode-sw label{flex:1;text-align:center;font-size:11px;font-weight:600;cursor:pointer;padding:6px 8px;border-radius:99px;color:#8a8478;transition:all .2s;user-select:none;}
+.mode-sw input[type=radio]{display:none;}
+.mode-sw input[type=radio]:checked+label{background:linear-gradient(135deg,#0891b2,#7c3aed);color:#fff;box-shadow:0 2px 8px rgba(8,145,178,.3);}
+.filters{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-bottom:8px;}
+.fb{padding:5px 11px;border-radius:99px;border:1px solid #e8e4dc;background:#fff;color:#8a8478;font-size:11px;font-weight:600;cursor:pointer;transition:all .15s;}
+.fb:hover{border-color:#0891b2;color:#0891b2;}
+.fb.on{background:#0891b2;color:#fff;border-color:#0891b2;}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;}
+.badge{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:3px 11px;border-radius:99px;background:#ecfeff;color:#0891b2;}
+.ctr{font-size:13px;color:#8a8478;}
+.pbar-bg{height:4px;background:#e8e4dc;border-radius:99px;margin-bottom:.4rem;}
+.pbar{height:4px;background:linear-gradient(90deg,#0891b2,#7c3aed);border-radius:99px;transition:width .4s;}
+.plabels{display:flex;justify-content:space-between;font-size:11px;color:#8a8478;margin-bottom:.7rem;}
+.pills{display:flex;gap:6px;margin-bottom:.8rem;}
+.pill{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;padding:6px 4px;border-radius:99px;border:1px solid;font-size:12px;font-weight:500;}
+.pl-p{background:#f0fdf4;border-color:#86efac;color:#15803d;}
+.pl-h{background:#fef3e2;border-color:#f5c97a;color:#a05c00;}
+.pl-b{background:#fff1f2;border-color:#fca5a5;color:#dc2626;}
+.dot{width:6px;height:6px;border-radius:50%;display:inline-block;}
+.dp{background:#15803d;}.dh{background:#a05c00;}.db{background:#dc2626;}
+.card{background:#fff;border:1px solid #e8e4dc;border-radius:20px;box-shadow:0 4px 24px rgba(8,145,178,.10);min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.8rem 1.4rem;margin-bottom:.8rem;cursor:pointer;position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s;}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--acc,linear-gradient(90deg,#0891b2,#7c3aed));}
+.card:hover:not(.done){transform:translateY(-2px);box-shadow:0 8px 28px rgba(8,145,178,.18);}
+.card-badges{display:flex;gap:6px;margin-bottom:.8rem;flex-wrap:wrap;justify-content:center;}
+.card-num{font-size:10px;font-weight:600;color:#a0aec0;background:#f7f8fa;border:1px solid #e8e4dc;border-radius:99px;padding:2px 8px;}
+.cat-badge{font-size:10px;font-weight:700;border-radius:99px;padding:2px 10px;}
+/* Front: lirik Mandarin besar */
+.lyric-zh{font-family:"Noto Serif TC",serif;font-size:22px;font-weight:700;color:#1a1814;text-align:center;line-height:1.65;width:100%;}
+/* Front: pinyin di depan */
+.lyric-py{font-size:17px;font-weight:600;color:#0891b2;text-align:center;line-height:1.9;width:100%;letter-spacing:.5px;}
+.tap{font-size:12px;color:#b0a8c4;margin-top:1rem;display:flex;align-items:center;gap:5px;}
+/* Answer */
+.ans{margin-top:.8rem;width:100%;animation:fup .25s ease;}
+@keyframes fup{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+.dl{width:36px;height:1px;background:#e8e4dc;margin:0 auto .7rem;}
+.atag{font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#b0a8c4;margin-bottom:4px;text-align:center;}
+.ans-py-box{background:#ecfeff;border:1.5px solid #a5f3fc;border-radius:12px;padding:12px 16px;width:100%;text-align:center;}
+.ans-py-text{font-size:16px;font-weight:700;color:#0891b2;line-height:1.9;letter-spacing:.5px;}
+.ans-zh-box{font-family:"Noto Serif TC",serif;font-size:20px;font-weight:700;color:#1a1814;text-align:center;background:#f8f5ff;border:1.5px solid #c4b5fd;border-radius:12px;padding:14px 16px;width:100%;line-height:1.65;}
+.ans-id{font-size:13px;color:#6b7280;text-align:center;margin-top:8px;line-height:1.6;}
+.ans-note{font-size:11px;color:#a05c00;background:#fef3e2;border-radius:8px;padding:6px 12px;margin-top:8px;font-style:italic;text-align:center;}
+/* Buttons */
+.btnrow{display:flex;gap:7px;margin-bottom:.7rem;}
+.cb{flex:1;padding:10px 5px;border-radius:13px;border:1.5px solid;font-family:"DM Sans",sans-serif;font-size:11px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:all .14s;}
+.cb-ico{font-size:17px;}.cb-sub{font-size:9px;font-weight:500;opacity:.7;}
+.cb-p{background:#f0fdf4;border-color:#86efac;color:#15803d;}.cb-p:hover{background:#dcfce7;}
+.cb-h{background:#fef3e2;border-color:#f5c97a;color:#a05c00;}.cb-h:hover{background:#fde8c2;}
+.cb-b{background:#fff1f2;border-color:#fca5a5;color:#dc2626;}.cb-b:hover{background:#fee2e2;}
+/* Result */
+.res{text-align:center;padding:.8rem 0;}
+.res-ico{font-size:52px;margin-bottom:.7rem;}
+.res-title{font-size:20px;font-weight:700;color:#1a1814;margin-bottom:.3rem;}
+.res-sub{font-size:13px;color:#8a8478;margin-bottom:1.2rem;line-height:1.6;}
+.srow{display:flex;gap:7px;margin-bottom:1.2rem;}
+.sbox{flex:1;padding:10px 5px;border-radius:13px;border:1px solid;text-align:center;}
+.sn{font-size:22px;font-weight:700;}.sl{font-size:10px;margin-top:2px;font-weight:500;}
+.sbp{background:#f0fdf4;border-color:#86efac;color:#15803d;}
+.sbh{background:#fef3e2;border-color:#f5c97a;color:#a05c00;}
+.sbb{background:#fff1f2;border-color:#fca5a5;color:#dc2626;}
+.rlist-wrap{text-align:left;margin-bottom:1rem;}
+.rlist-ttl{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#8a8478;margin-bottom:6px;}
+.rlist{border:1px solid #e8e4dc;border-radius:13px;overflow:hidden;max-height:220px;overflow-y:auto;}
+.ri{display:flex;align-items:flex-start;gap:8px;padding:8px 12px;border-bottom:1px solid #f0f0f0;background:#fff;}
+.ri:last-child{border-bottom:none;}
+.ri-zh{font-family:"Noto Serif TC",serif;font-size:14px;color:#1a1814;flex:1;line-height:1.5;}
+.ri-score{font-size:10px;font-weight:700;border-radius:99px;padding:2px 7px;background:#fff1f2;color:#dc2626;flex-shrink:0;}
+.btnbig{width:100%;padding:13px;border-radius:13px;font-family:"DM Sans",sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:opacity .2s;margin-bottom:8px;border:none;}
+.btn-blue{background:linear-gradient(135deg,#0891b2,#7c3aed);color:#fff;box-shadow:0 3px 10px rgba(8,145,178,.25);}
+.btn-blue:hover{opacity:.9;}
+.btn-ghost{background:transparent;border:1.5px solid #e8e4dc!important;color:#8a8478;}
+.btn-ghost:hover{background:#ecfeff;}
+.final{text-align:center;padding:2.5rem 0;}
+</style>
+</head>
+<body>
+<div id="app">
+  <h1>🎵 平凡的一天 · 毛不易</h1>
+  <p class="sub">Māo Bùyì · A Perfectly Ordinary Day · hafal baris per baris</p>
+
+  <div style="font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#8a8478;text-align:center;margin-bottom:5px;">MODE</div>
+  <div class="mode-sw">
+    <input type="radio" name="mode" id="m-zh" value="zh" checked>
+    <label for="m-zh">🀄 Lirik → Tebak Pinyin</label>
+    <input type="radio" name="mode" id="m-py" value="py">
+    <label for="m-py">🔤 Pinyin → Tebak Lirik</label>
+  </div>
+
+  <div class="filters" id="filters">
+    <button class="fb on" onclick="setFilter('ALL',this)">全部</button>
+    <button class="fb" onclick="setFilter('V1',this)">🌅 Verse 1</button>
+    <button class="fb" onclick="setFilter('V2',this)">🌸 Verse 2</button>
+    <button class="fb" onclick="setFilter('CH',this)">🎶 Chorus</button>
+    <button class="fb" onclick="setFilter('V3',this)">🌇 Verse 3</button>
+    <button class="fb" onclick="setFilter('V4',this)">🍶 Verse 4</button>
+    <button class="fb" onclick="setFilter('CH2',this)">✨ Outro</button>
+  </div>
+
+  <div id="qv">
+    <div class="topbar"><span class="badge" id="rb">第 1 輪</span><span class="ctr" id="ctr">1/--</span></div>
+    <div class="pbar-bg"><div class="pbar" id="pb" style="width:0%"></div></div>
+    <div class="plabels"><span id="pl">0 完成</span><span id="pr">-- 句</span></div>
+    <div class="pills">
+      <div class="pill pl-p"><span class="dot dp"></span>&nbsp;<span id="sp">0</span>&nbsp;會了</div>
+      <div class="pill pl-h"><span class="dot dh"></span>&nbsp;<span id="sh">0</span>&nbsp;差一點</div>
+      <div class="pill pl-b"><span class="dot db"></span>&nbsp;<span id="sb">0</span>&nbsp;不會</div>
+    </div>
+    <div class="card" id="card" onclick="reveal()">
+      <div class="card-badges">
+        <span class="card-num" id="cn">#1</span>
+        <span class="cat-badge" id="ctb"></span>
+      </div>
+      <div class="lyric-zh" id="front-zh"></div>
+      <div class="lyric-py" id="front-py" style="display:none"></div>
+      <div class="tap" id="tap"><span>👆</span>點擊查看答案</div>
+      <div class="ans" id="ans" style="display:none">
+        <div class="dl"></div>
+        <div id="ans-zh-wrap">
+          <div class="atag">🔤 PINYIN</div>
+          <div class="ans-py-box"><div class="ans-py-text" id="ans-py"></div></div>
+        </div>
+        <div id="ans-py-wrap" style="display:none">
+          <div class="atag">🀄 LIRIK</div>
+          <div class="ans-zh-box" id="ans-zh-rev"></div>
+        </div>
+        <div class="ans-id" id="ans-id"></div>
+        <div class="ans-note" id="ans-note" style="display:none"></div>
+      </div>
+    </div>
+    <div class="btnrow" id="ba" style="display:none">
+      <button class="cb cb-b" onclick="rate(0)"><span class="cb-ico">😵</span><span>不會</span><span class="cb-sub">再來</span></button>
+      <button class="cb cb-h" onclick="rate(1)"><span class="cb-ico">🤔</span><span>差一點</span><span class="cb-sub">再來</span></button>
+      <button class="cb cb-p" onclick="rate(2)"><span class="cb-ico">✅</span><span>會了</span><span class="cb-sub">下一句</span></button>
+    </div>
+  </div>
+
+  <div id="rv" style="display:none">
+    <div class="res">
+      <div class="res-ico" id="ri2">🌟</div>
+      <div class="res-title" id="rt">第 1 輪完成！</div>
+      <div class="res-sub" id="rs"></div>
+      <div class="srow">
+        <div class="sbox sbp"><div class="sn" id="rp">0</div><div class="sl">會了</div></div>
+        <div class="sbox sbh"><div class="sn" id="rh">0</div><div class="sl">差一點</div></div>
+        <div class="sbox sbb"><div class="sn" id="rbb">0</div><div class="sl">不會</div></div>
+      </div>
+      <div class="rlist-wrap" id="rlw" style="display:none">
+        <div class="rlist-ttl">需要複習</div>
+        <div class="rlist" id="rl"></div>
+      </div>
+      <button class="btnbig btn-blue" id="nb" onclick="nextRonde()">複習不會的</button>
+      <button class="btnbig btn-ghost" onclick="restartAll()">從頭開始</button>
+    </div>
+  </div>
+
+  <div id="fv3" style="display:none">
+    <div class="final">
+      <div style="font-size:60px;margin-bottom:1rem;">🎵</div>
+      <div style="font-size:22px;font-weight:700;color:#1a1814;margin-bottom:.5rem;">全部學會了！</div>
+      <div style="font-size:14px;color:#8a8478;margin-bottom:1.5rem;">平凡的一天 · 每一句都記住了 🌸</div>
+      <button class="btnbig btn-blue" onclick="restartAll()">再唱一遍</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var LCFG = {
+  V1:  {label:"🌅 Verse 1", bg:"#ecfeff",fg:"#0891b2",acc:"linear-gradient(90deg,#0891b2,#38bdf8)"},
+  V2:  {label:"🌸 Verse 2", bg:"#f0fdf4",fg:"#15803d",acc:"linear-gradient(90deg,#15803d,#4ade80)"},
+  CH:  {label:"🎶 Chorus",  bg:"#f5f3ff",fg:"#7c3aed",acc:"linear-gradient(90deg,#7c3aed,#a855f7)"},
+  V3:  {label:"🌇 Verse 3", bg:"#fef3e2",fg:"#b45309",acc:"linear-gradient(90deg,#b45309,#f59e0b)"},
+  V4:  {label:"🍶 Verse 4", bg:"#fdf2f8",fg:"#c026d3",acc:"linear-gradient(90deg,#c026d3,#e879f9)"},
+  CH2: {label:"✨ Outro",   bg:"#fef2f2",fg:"#dc2626",acc:"linear-gradient(90deg,#dc2626,#f87171)"},
+};
+
+// {l, zh, py, id, note}
+var V = [
+// ── VERSE 1 ───────────────────────────────────────────────────────────────────
+{l:"V1",zh:"每個早晨七點半就自然醒",    py:"měi gè zǎochén qī diǎn bàn jiù zìrán xǐng",   id:"Setiap pagi jam 7:30 terbangun dengan sendirinya"},
+{l:"V1",zh:"風鈴響起又是一天雲很輕",    py:"fēng líng xiǎng qǐ yòu shì yī tiān yún hěn qīng", id:"Lonceng angin berbunyi, lagi satu hari — awan sangat ringan"},
+{l:"V1",zh:"曬好的衣服味道很安心",      py:"shài hǎo de yīfu wèidào hěn ānxīn",             id:"Bau baju yang sudah dijemur sangat menenangkan"},
+{l:"V1",zh:"一切都是柔軟又寧靜",        py:"yīqiè dōu shì róuruǎn yòu níngjìng",            id:"Segalanya lembut dan tenang"},
+
+// ── VERSE 2 ───────────────────────────────────────────────────────────────────
+{l:"V2",zh:"每個路口花都開在陽光裡",    py:"měi gè lùkǒu huā dōu kāi zài yángguāng lǐ",    id:"Di setiap perempatan bunga-bunga mekar di bawah sinar matahari"},
+{l:"V2",zh:"小店門前傳來好聽的戀曲",    py:"xiǎo diàn mén qián chuán lái hǎotīng de liànqǔ",id:"Di depan toko kecil terdengar lagu cinta yang indah"},
+{l:"V2",zh:"不用太久就能走到目的地",    py:"bù yòng tài jiǔ jiù néng zǒu dào mùdìdì",      id:"Tidak perlu lama untuk berjalan sampai tujuan"},
+{l:"V2",zh:"人來人往裡滿是善意",        py:"rén lái rén wǎng lǐ mǎn shì shànyì",           id:"Di antara orang yang lalu-lalang, semua penuh kebaikan"},
+
+// ── CHORUS 1 ──────────────────────────────────────────────────────────────────
+{l:"CH",zh:"這是最平凡一天啊",          py:"zhè shì zuì píngfán yī tiān a",                 id:"Inilah hari yang paling biasa"},
+{l:"CH",zh:"你也想念嗎",               py:"nǐ yě xiǎngniàn ma",                            id:"Apakah kamu juga merindukannya?"},
+{l:"CH",zh:"不追不趕慢慢走回家",        py:"bù zhuī bù gǎn màn màn zǒu huí jiā",           id:"Tanpa mengejar, pelan-pelan berjalan pulang ke rumah"},
+{l:"CH",zh:"就這樣虛度著年華 沒牽掛",   py:"jiù zhèyàng xūdù zhe niánhuá méi qiānguà",     id:"Begitu saja menghabiskan masa muda, tanpa beban"},
+{l:"CH",zh:"只有晚風輕拂著臉頰",        py:"zhǐyǒu wǎnfēng qīng fú zhe liǎnjiá",           id:"Hanya angin malam yang pelan-pelan membelai pipi"},
+
+// ── VERSE 3 ───────────────────────────────────────────────────────────────────
+{l:"V3",zh:"日落之前斜陽融在小河裡",    py:"rì luò zhī qián xiéyáng róng zài xiǎo hé lǐ",  id:"Sebelum matahari terbenam, cahayanya melebur di sungai kecil"},
+{l:"V3",zh:"逛了黃昏市場收穫很滿意",    py:"guàng le huánghūn shìchǎng shōuhuò hěn mǎnyì",  id:"Berkeliling pasar sore hari, hasil belanja sangat memuaskan"},
+{l:"V3",zh:"朋友打來電話說他在等你",    py:"péngyǒu dǎ lái diànhuà shuō tā zài děng nǐ",   id:"Teman menelepon dan bilang dia sedang menunggumu"},
+{l:"V3",zh:"見面有聊不完的話題",        py:"jiànmiàn yǒu liáo bù wán de huàtí",             id:"Bertemu ada topik obrolan yang tak ada habisnya"},
+
+// ── VERSE 4 ───────────────────────────────────────────────────────────────────
+{l:"V4",zh:"餐桌擺在開滿花的院子裡",    py:"cānzhuō bǎi zài kāi mǎn huā de yuànzi lǐ",     id:"Meja makan diletakkan di halaman yang penuh bunga"},
+{l:"V4",zh:"微微酒意陣陣歡歌笑語",      py:"wēiwēi jiǔyì zhèn zhèn huān gē xiào yǔ",       id:"Sedikit mabuk, gelak tawa dan nyanyian bergelombang"},
+{l:"V4",zh:"從不考慮明天應該去哪裡",    py:"cóng bù kǎolǜ míngtiān yīnggāi qù nǎlǐ",       id:"Tidak pernah memikirkan ke mana besok harus pergi"},
+{l:"V4",zh:"因為今夜的風太和煦",        py:"yīnwèi jīnyè de fēng tài héxù",                 id:"Karena angin malam ini terlalu lembut dan hangat"},
+
+// ── OUTRO / CHORUS 2 ──────────────────────────────────────────────────────────
+{l:"CH2",zh:"這是最完美的一天啊",        py:"zhè shì zuì wánměi de yī tiān a",               id:"Inilah hari yang paling sempurna",note:"Berbeda dari chorus 1: 平凡 (biasa) → 完美 (sempurna)"},
+{l:"CH2",zh:"你也想要嗎",               py:"nǐ yě xiǎng yào ma",                            id:"Apakah kamu juga menginginkannya?",note:"Berbeda dari chorus 1: 想念 (rindu) → 想要 (ingin)"},
+{l:"CH2",zh:"生活可以不那麼複雜",        py:"shēnghuó kěyǐ bù nàme fùzá",                   id:"Hidup bisa jadi tidak serumit itu"},
+{l:"CH2",zh:"就這樣虛度著年華 沒牽掛",   py:"jiù zhèyàng xūdù zhe niánhuá méi qiānguà",     id:"Begitu saja menghabiskan masa muda, tanpa beban"},
+{l:"CH2",zh:"只有晚風輕拂著臉頰",        py:"zhǐyǒu wǎnfēng qīng fú zhe liǎnjiá",           id:"Hanya angin malam yang pelan-pelan membelai pipi"},
+{l:"CH2",zh:"總有一天 我們會找到她",      py:"zǒng yǒu yī tiān wǒmen huì zhǎodào tā",        id:"Suatu hari nanti, kita pasti akan menemukannya",note:"'她' di sini merujuk pada hari yang sempurna itu"},
+];
+
+// ── GAME LOGIC ────────────────────────────────────────────────────────────────
+var deck=[],idx=0,cp=0,ch=0,cbv=0,toRev=[],ronde=1,rev=false,activeFilter="ALL";
+function getMode(){return document.querySelector('input[name="mode"]:checked').value;}
+function shuffle(a){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=b[i];b[i]=b[j];b[j]=t;}return b;}
+function setFilter(f,btn){activeFilter=f;document.querySelectorAll(".fb").forEach(function(b){b.classList.remove("on");});btn.classList.add("on");restartAll();}
+function buildDeck(src){var base=activeFilter==="ALL"?src.slice():src.filter(function(c){return c.l===activeFilter;});return shuffle(base);}
+function restartAll(){cp=0;ch=0;cbv=0;toRev=[];ronde=1;idx=0;V.forEach(function(c){delete c._h;delete c._b;});deck=buildDeck(V);document.getElementById("qv").style.display="";document.getElementById("rv").style.display="none";document.getElementById("fv3").style.display="none";document.getElementById("rb").textContent="第 1 輪";upStats();showCard();}
+function nextRonde(){ronde++;deck=shuffle(toRev.slice());toRev=[];idx=0;document.getElementById("rv").style.display="none";document.getElementById("qv").style.display="";document.getElementById("rb").textContent="第 "+ronde+" 輪";upStats();showCard();}
+function showCard(){
+  rev=false;
+  var c=deck[idx],cfg=LCFG[c.l],mode=getMode();
+  document.getElementById("card").style.setProperty("--acc",cfg.acc);
+  document.getElementById("cn").textContent="#"+(idx+1);
+  var ctb=document.getElementById("ctb");ctb.textContent=cfg.label;ctb.style.background=cfg.bg;ctb.style.color=cfg.fg;
+  if(mode==="zh"){
+    document.getElementById("front-zh").textContent=c.zh;
+    document.getElementById("front-zh").style.display="";
+    document.getElementById("front-py").style.display="none";
+    document.getElementById("ans-zh-wrap").style.display="";
+    document.getElementById("ans-py-wrap").style.display="none";
+    document.getElementById("ans-py").textContent=c.py;
+  } else {
+    document.getElementById("front-py").textContent=c.py;
+    document.getElementById("front-py").style.display="";
+    document.getElementById("front-zh").style.display="none";
+    document.getElementById("ans-zh-wrap").style.display="none";
+    document.getElementById("ans-py-wrap").style.display="";
+    document.getElementById("ans-zh-rev").textContent=c.zh;
+  }
+  var idEl=document.getElementById("ans-id");
+  idEl.textContent=c.id||"";
+  var noteEl=document.getElementById("ans-note");
+  if(c.note){noteEl.textContent="💡 "+c.note;noteEl.style.display="";}else{noteEl.style.display="none";}
+  document.getElementById("ans").style.display="none";
+  document.getElementById("tap").style.display="";
+  document.getElementById("ba").style.display="none";
+  document.getElementById("card").className="card";
+  document.getElementById("ctr").textContent=(idx+1)+"/"+deck.length;
+  var pct=Math.round(idx/deck.length*100);
+  document.getElementById("pb").style.width=pct+"%";
+  document.getElementById("pl").textContent=idx+" 完成";
+  document.getElementById("pr").textContent=deck.length+" 句";
+}
+function reveal(){if(rev)return;rev=true;document.getElementById("ans").style.display="";document.getElementById("tap").style.display="none";document.getElementById("ba").style.display="";document.getElementById("card").className="card done";}
+function rate(r){var c=deck[idx];if(r===2)cp++;else if(r===1){ch++;c._h=(c._h||0)+1;toRev.push(c);}else{cbv++;c._b=(c._b||0)+1;toRev.push(c);}upStats();idx++;if(idx>=deck.length){showResult();return;}showCard();}
+function upStats(){document.getElementById("sp").textContent=cp;document.getElementById("sh").textContent=ch;document.getElementById("sb").textContent=cbv;}
+function showResult(){
+  document.getElementById("pb").style.width="100%";document.getElementById("qv").style.display="none";
+  if(toRev.length===0){document.getElementById("fv3").style.display="";return;}
+  document.getElementById("rv").style.display="";
+  document.getElementById("rp").textContent=cp;document.getElementById("rh").textContent=ch;document.getElementById("rbb").textContent=cbv;
+  var pct=Math.round(cp/deck.length*100);
+  document.getElementById("ri2").textContent=pct>=90?"🏆":pct>=70?"🌟":pct>=50?"💪":"😤";
+  document.getElementById("rt").textContent="第 "+ronde+" 輪完成！";
+  document.getElementById("rs").textContent=pct>=90?"幾乎完美！還剩 "+toRev.length+" 句。":pct>=70?"不錯！還有 "+toRev.length+" 句需要複習。":"加油！"+toRev.length+" 句等你拿下。";
+  document.getElementById("nb").textContent="複習 "+toRev.length+" 句不會的";
+  var rl=document.getElementById("rl");rl.innerHTML="";
+  var bl=toRev.filter(function(v){return (v._b||0)>0;});
+  if(bl.length===0){rl.innerHTML="<div style='padding:10px 12px;font-size:12px;color:#8a8478;text-align:center'>沒有難倒你的 🎉</div>";}
+  else{bl.forEach(function(v){var d=document.createElement("div");d.className="ri";d.innerHTML="<span class='ri-zh'>"+v.zh+"</span><span class='ri-score'>✗"+(v._b||0)+"</span>";rl.appendChild(d);});document.getElementById("rlw").style.display="";}
+}
+document.querySelectorAll('input[name="mode"]').forEach(function(r){r.addEventListener("change",function(){if(!rev)showCard();});});
+restartAll();
+</script>
+</body>
+</html>
