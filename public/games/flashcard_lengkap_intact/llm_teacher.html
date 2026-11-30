@@ -397,6 +397,128 @@ var V = [
 {l:"KALIMAT",zh:"我覺得說話不難，可是寫字有一點難。",py:"Wǒ juéde shuōhuà bù nán, kěshì xiězì yǒu yīdiǎn nán.",pos:"",id:"Saya rasa berbicara tidak sulit, tapi menulis agak sulit. (pola 有一點)"},
 {l:"KALIMAT",zh:"他說中文，說得很好。",py:"Tā shuō Zhōngwén, shuō de hěn hǎo.",pos:"",id:"Dia berbicara bahasa Mandarin dengan sangat baik. (pola 得+補語)"},
 {l:"KALIMAT",zh:"我常常跟明文聊天，練習我的中文。",py:"Wǒ chángcháng gēn Míngwén liáotiān, liànxí wǒ de Zhōngwén.",pos:"",id:"Saya sering ngobrol dengan Mingwen, berlatih Mandarin saya. (pola 跟+人+V)"},
+
+// ══ ISTILAH LINGUISTIK TAMBAHAN ══
+{l:"LINGUISTIK",zh:"否定副詞",py:"fǒudìng fùcí",pos:"N",id:"negative adverb — dua negasi utama Mandarin: 不 (untuk status/kebiasaan) dan 沒 (untuk 有 dan kejadian masa lalu)",note:"不忙 = tidak sibuk; 沒有哥哥 = tidak punya kakak"},
+{l:"LINGUISTIK",zh:"狀態動詞",py:"zhuàngtài dòngcí",pos:"N",id:"state verb / adjectival verb — kata sifat yang berfungsi seperti verba dalam Mandarin (忙, 累, 好, 難)",note:"Berbeda dari bahasa Indonesia — tidak perlu 是 di depannya: 我很忙 bukan 我是忙"},
+{l:"LINGUISTIK",zh:"趨向動詞",py:"qūxiàng dòngcí",pos:"N",id:"directional verb — verba yang menunjukkan arah gerakan: 來, 去, 進來, 進去",note:"Dasar dari 來/去 diletakkan sebelum teacher's manual L5"},
+{l:"LINGUISTIK",zh:"比較句",py:"bǐjiào jù",pos:"N",id:"comparative sentence — kalimat perbandingan; 很 tanpa perbandingan hanya kopula, bukan intensifier",note:"我忙 (saya sibuk — terkesan membandingkan); 我很忙 (normal)"},
+{l:"LINGUISTIK",zh:"結構助詞",py:"jiégòu zhùcí",pos:"N",id:"structural particle — partikel struktur: 的 (kepemilikan/modifikasi), 得 (komplemen), 地 (adverbial)"},
+{l:"LINGUISTIK",zh:"連接詞",py:"liánjié cí",pos:"N",id:"conjunction — kata penghubung seperti 和, 可是, 因為; 和 hanya menghubungkan kata benda/frasa, bukan kalimat",note:"✓ 我喜歡唱歌和跳舞 ✗ 我喜歡唱歌，和我弟弟也喜歡"},
+{l:"LINGUISTIK",zh:"聲韻組合",py:"shēng yùn zǔhé",pos:"N",id:"initial-final combination — kombinasi konsonan awal + vokal yang ada dalam bahasa Mandarin",note:"Kombinasi yang tidak ada dalam bahasa Mandarin diberi tanda ( ) dalam buku"},
+{l:"LINGUISTIK",zh:"詞群",py:"cí qún",pos:"N",id:"word group/cluster — kelompok kata yang berkaitan secara konsep; dianjurkan diajarkan bersama",note:"Contoh: 哥哥, 姐姐, 弟弟, 妹妹 adalah satu 詞群"},
+{l:"LINGUISTIK",zh:"詞素",py:"císù",pos:"N",id:"morpheme — unit terkecil bermakna dalam kata; komponen pembentuk karakter"},
+{l:"LINGUISTIK",zh:"語素",py:"yǔsù",pos:"N",id:"morpheme — unit terkecil bahasa yang bermakna (setara dengan 詞素)"},
+{l:"LINGUISTIK",zh:"詞義",py:"cíyì",pos:"N",id:"lexical meaning — makna kata; beberapa kata punya banyak makna tergantung konteks",note:"打: memukul (打人), bermain (打網球), mengirim (打電話)"},
+{l:"LINGUISTIK",zh:"分寫",py:"fēnxiě",pos:"",id:"separate writing — menulis komponen verba-objek terpisah dalam pinyin",note:"教書 → jiāo shū (menunjukkan struktur V-O yang bisa dipisah)"},
+{l:"LINGUISTIK",zh:"標準字體",py:"biāozhǔn zìtǐ",pos:"N",id:"standard character form — bentuk karakter standar menurut Kementerian Pendidikan Taiwan (正體字)"},
+
+// ══ ISTILAH PEDAGOGI TAMBAHAN ══
+{l:"PEDAGOGI",zh:"詞群教學",py:"cí qún jiāoxué",pos:"",id:"word-cluster teaching — mengajarkan sekelompok kata yang berkaitan sekaligus untuk memperkuat ingatan",note:"Contoh: ajarkan 哥哥/姐姐/弟弟/妹妹 bersama-sama"},
+{l:"PEDAGOGI",zh:"重點句子",py:"zhòngdiǎn jùzi",pos:"N",id:"key sentences — kalimat-kalimat penting per lesson yang menjadi fokus utama pengajaran"},
+{l:"PEDAGOGI",zh:"補充活動",py:"bǔchōng huódòng",pos:"N",id:"supplementary activity — kegiatan tambahan bagi siswa yang belajar lebih cepat atau tingkat lebih tinggi"},
+{l:"PEDAGOGI",zh:"朗讀",py:"lǎng dú",pos:"V",id:"read aloud — membaca keras-keras; tujuan: kelancaran ucapan dan pengucapan yang benar"},
+{l:"PEDAGOGI",zh:"識讀",py:"shí dú",pos:"V",id:"character recognition reading — mengenali dan membaca karakter tanpa bantuan pinyin/bopomofo"},
+{l:"PEDAGOGI",zh:"填空",py:"tián kòng",pos:"",id:"fill in the blanks — mengisi bagian yang kosong dalam dialog/kalimat"},
+{l:"PEDAGOGI",zh:"短語整組教學",py:"duǎnyǔ zhěng zǔ jiāoxué",pos:"",id:"phrase-as-unit teaching — mengajarkan frasa pendek sebagai satu kesatuan tanpa menjelaskan setiap kata",note:"Contoh: 貴姓 diajarkan sebagai satu unit, bukan 貴+姓 terpisah"},
+{l:"PEDAGOGI",zh:"課堂用語",py:"kètáng yòngyǔ",pos:"N",id:"classroom expressions — ungkapan bahasa Mandarin yang digunakan di dalam kelas (老師好, 開始上課 dll)"},
+{l:"PEDAGOGI",zh:"詞類略表",py:"cílèi lüèbiǎo",pos:"N",id:"abbreviations of grammatical terms — tabel singkatan kelas kata (N=名詞, V=動詞, Adv=副詞 dll)"},
+{l:"PEDAGOGI",zh:"聽說讀寫四技",py:"tīng shuō dú xiě sì jì",pos:"",id:"four skills: listening, speaking, reading, writing — empat keterampilan bahasa yang harus dikembangkan seimbang"},
+{l:"PEDAGOGI",zh:"由下而上",py:"yóu xià ér shàng",pos:"",id:"bottom-up — pendekatan dari kata/karakter ke kalimat (kebalikan dari top-down yang dianjurkan buku ini)"},
+
+// ══ GRAMMAR TAMBAHAN — penjelasan partikel ══
+{l:"GRAMMAR",zh:"呢的用法",py:"ne de yòngfǎ",pos:"",id:"Fungsi 呢: diletakkan setelah nama/kata ganti untuk pertanyaan kontekstual pendek — kamu tahu dari konteks apa yang ditanya",note:"我叫小文，您呢？ — tidak perlu ulangi pertanyaan lengkap"},
+{l:"GRAMMAR",zh:"的的用法",py:"de de yòngfǎ",pos:"",id:"Fungsi 的 (kepemilikan): N1 + 的 + N2 — 我的電腦; boleh hilang jika N1 = kata ganti orang + N2 = anggota keluarga",note:"我媽媽 ✓ (tanpa 的); 明文的媽媽 ✗ tidak boleh hilang 的"},
+{l:"GRAMMAR",zh:"了的用法",py:"le de yòngfǎ",pos:"",id:"Fungsi 了 (aspek): menandai kejadian yang sudah selesai atau perubahan keadaan — 她結婚了 / 她畢業了",note:"Kelas 1 tidak mengajarkan grammarnya, langsung sebagai short phrase"},
+{l:"GRAMMAR",zh:"吧的用法",py:"ba de yòngfǎ",pos:"",id:"Fungsi 吧: diletakkan di akhir kalimat untuk membuat saran/ajakan — 我們去喝杯咖啡吧！",note:"Berbeda dari 嗎 (tanya ya/tidak)"},
+{l:"GRAMMAR",zh:"補語",py:"bǔyǔ",pos:"N",id:"complement — elemen setelah 得 yang mendeskripsikan kualitas atau hasil aksi",note:"他說話，說得很好 → 很好 adalah komplemen yang mendeskripsikan cara berbicara"},
+{l:"GRAMMAR",zh:"表示所有",py:"biǎoshì suǒyǒu",pos:"",id:"Pola 的 untuk kepemilikan: X的Y = Y milik X — 我的電腦 (komputer saya) / 明文的老師 (guru Mingwen)"},
+{l:"GRAMMAR",zh:"方向性",py:"fāngxìng",pos:"N",id:"directionality — penggunaan 來/去 bergantung posisi pembicara: 來 = menuju ke tempat pembicara; 去 = meninggalkan tempat pembicara"},
+{l:"GRAMMAR",zh:"二 vs 兩的區別",py:"èr vs liǎng de qūbié",pos:"",id:"Kapan pakai 二 vs 兩: 二 untuk berhitung (一二三); 兩 wajib dipakai sebelum kata bantu bilangan (兩個, 兩雙); 200 boleh keduanya",note:"Teacher's manual: jangan jelaskan perbedaan di L2, ajarkan alami dulu 兩+量詞"},
+
+// ══ KESALAHAN UMUM TAMBAHAN ══
+{l:"KESALAHAN",zh:"✗ 她說法文得很好",py:"tā shuō Fǎwén de hěn hǎo",pos:"",id:"SALAH: 得 diletakkan setelah seluruh frasa verba-objek",note:"✓ 她說法文，說得很好 — verba harus diulang sebelum 得"},
+{l:"KESALAHAN",zh:"✗ 我和也喜歡",py:"wǒ hàn yě xǐhuān",pos:"",id:"SALAH: 和 menghubungkan kalimat (seharusnya hanya kata benda/frasa)",note:"✓ 我也喜歡 ATAU 我哥哥和我都喜歡"},
+{l:"KESALAHAN",zh:"✗ 我做唱歌",py:"wǒ zuò chànggē",pos:"",id:"SALAH: menambahkan 做 di depan aktivitas yang sudah punya verba",note:"✓ 我唱歌 / 我喜歡唱歌 — 唱歌 sudah verba"},
+{l:"KESALAHAN",zh:"✗ 學生可能把在放錯",py:"xuéshēng bǎ zài fàng cuò",pos:"",id:"Kesalahan umum: siswa menaruh frasa lokasi (在+tempat) di akhir kalimat karena pengaruh bahasa ibu",note:"✓ 我在銀行工作 ✗ 我工作在銀行"},
+
+// ══ CATATAN BUDAYA TAMBAHAN ══
+{l:"BUDAYA",zh:"打招呼方式",py:"dǎ zhāohu fāngshì",pos:"N",id:"ways of greeting — cara menyapa di budaya Taiwan, terutama 明知故問 untuk orang yang sudah dikenal"},
+{l:"BUDAYA",zh:"熟識的家人朋友",py:"shúshí de jiārén péngyǒu",pos:"",id:"familiar family and friends — orang-orang yang sudah dikenal; menggunakan 明知故問 untuk menyapa"},
+{l:"BUDAYA",zh:"正式場合",py:"zhèngshì chǎnghé",pos:"N",id:"formal occasion — situasi formal; 你好 lebih cocok untuk perkenalan pertama atau acara resmi"},
+{l:"BUDAYA",zh:"千萬不要覺得奇怪",py:"qiānwàn bú yào juéde qíguài",pos:"",id:"don't be surprised at all — pesan untuk orang asing: jangan heran jika disapa dengan pertanyaan 明知故問",note:"Contoh respons: 是啊！對啊！— singkat saja"},
+{l:"BUDAYA",zh:"臺灣/台灣",py:"Táiwān",pos:"N",id:"Taiwan — dua penulisan diterima: 臺灣 (formal/standar) dan 台灣 (lebih umum); buku menggunakan keduanya",note:"Guru bisa pilih salah satu sesuai kebutuhan"},
+{l:"BUDAYA",zh:"姊姊/姐姐",py:"jiějie",pos:"N",id:"kakak perempuan — dua penulisan: 姊姊 (formal/standar buku) dan 姐姐 (lebih umum); 姐 juga muncul di 小姐",note:"Buku pakai 姊姊 di teks utama; guru bisa pilih sesuai situasi"},
+{l:"BUDAYA",zh:"哪裡/哪兒",py:"nǎlǐ / nǎr",pos:"QPr",id:"di mana — dua bentuk: 哪裡 (formal/umum) dan 哪兒 (lebih kasual/Beijing); makna dan penggunaan sama"},
+
+// ══ KALIMAT CONTOH TAMBAHAN DARI MANUAL ══
+{l:"KALIMAT",zh:"我是老師。",py:"Wǒ shì lǎoshī.",pos:"",id:"Saya adalah guru. (penggunaan 是 untuk profesi)"},
+{l:"KALIMAT",zh:"和都是學生。",py:"___hàn___ dōu shì xuéshēng.",pos:"",id:"___ dan ___ keduanya adalah pelajar. (pola 都 dengan subjek jamak)"},
+{l:"KALIMAT",zh:"她大學畢業了。",py:"Tā dàxué bìyè le.",pos:"",id:"Dia sudah lulus universitas. (短語 bìyè le langsung dipakai tanpa jelaskan 了)"},
+{l:"KALIMAT",zh:"他在大學教法文。",py:"Tā zài dàxué jiāo Fǎwén.",pos:"",id:"Dia mengajar bahasa Prancis di universitas. (pola 在+tempat+V)"},
+{l:"KALIMAT",zh:"我想去法國念書。",py:"Wǒ xiǎng qù Fǎguó niànshū.",pos:"",id:"Saya ingin pergi ke Prancis untuk belajar. (pola 想+去+tempat+V)"},
+{l:"KALIMAT",zh:"你喜歡不喜歡運動？",py:"Nǐ xǐhuān bù xǐhuān yùndòng?",pos:"",id:"Kamu suka olahraga tidak? (pola A不A)"},
+{l:"KALIMAT",zh:"王明文上午在公園打網球。",py:"Wáng Míngwén shàngwǔ zài gōngyuán dǎ wǎngqiú.",pos:"",id:"Mingwen pagi hari bermain tenis di taman. (pola waktu+在+tempat+V)",note:"JANGAN: 在公園打網球上午 (waktu di akhir salah)"},
+{l:"KALIMAT",zh:"我們都沒有弟弟。",py:"Wǒmen dōu méiyǒu dìdi.",pos:"",id:"Kita semua tidak punya adik laki-laki. (pola 都+沒有)"},
+{l:"KALIMAT",zh:"給明文打電話。",py:"Gěi Míngwén dǎ diànhuà.",pos:"",id:"Telepon Mingwen. (pola 給+orang+打電話)"},
+{l:"KALIMAT",zh:"李小姐聽音樂以後，常常去跑步。",py:"Lǐ xiǎojiě tīng yīnyuè yǐhòu, chángcháng qù pǎobù.",pos:"",id:"Setelah Nona Li mendengarkan musik, dia sering jogging. (pola 以後)"},
+{l:"KALIMAT",zh:"明天是八月十一號。",py:"Míngtiān shì bāyuè shíyī hào.",pos:"",id:"Besok tanggal 11 Agustus. (pola tanggal: 月+號)"},
+{l:"KALIMAT",zh:"祝你生日快樂！",py:"Zhù nǐ shēngrì kuàilè!",pos:"",id:"Selamat ulang tahun! (祝+kamu+ucapan selamat)"},
+{l:"KALIMAT",zh:"今天是幾月幾號？",py:"Jīntiān shì jǐ yuè jǐ hào?",pos:"",id:"Hari ini tanggal berapa bulan berapa? (pola tanya tanggal)"},
+{l:"KALIMAT",zh:"你今年幾歲？",py:"Nǐ jīnnián jǐ suì?",pos:"",id:"Tahun ini kamu berapa tahun? (pola tanya usia)"},
+{l:"KALIMAT",zh:"你要不要跟我們一起去？",py:"Nǐ yào bù yào gēn wǒmen yīqǐ qù?",pos:"",id:"Mau ikut pergi bersama kami tidak? (pola A不A + 跟+一起)"},
+{l:"KALIMAT",zh:"那家餐廳的牛肉麵最好吃。",py:"Nà jiā cāntīng de niúròumiàn zuì hǎochī.",pos:"",id:"Mie daging sapi restoran itu paling enak. (pola 最+adj)"},
+{l:"KALIMAT",zh:"我覺得自己學得不錯。",py:"Wǒ juéde zìjǐ xué de búcuò.",pos:"",id:"Saya merasa belajar saya cukup bagus. (pola 覺得+V+得+komplemen)"},
+{l:"KALIMAT",zh:"你會寫多少字？",py:"Nǐ huì xiě duōshǎo zì?",pos:"",id:"Kamu bisa menulis berapa karakter? (pola 會+V + 多少+M+N)"},
+{l:"KALIMAT",zh:"和都在銀行工作。",py:"___hàn___ dōu zài yínháng gōngzuò.",pos:"",id:"___ dan ___ keduanya bekerja di bank. (pola 都 + 在+tempat+V)"},
+
+// ══ ISTILAH PEDAGOGI LANJUTAN ══
+{l:"PEDAGOGI",zh:"彈性增減",py:"tánxìng zēngjiǎn",pos:"",id:"flexible addition/reduction — guru bisa menambah atau mengurangi konten sesuai tingkat kemampuan dan situasi siswa"},
+{l:"PEDAGOGI",zh:"補充詞彙",py:"bǔchōng cíhuì",pos:"N",id:"supplementary vocabulary — kosakata tambahan di luar daftar utama; memperluas materi atau mendukung latihan kelas"},
+{l:"PEDAGOGI",zh:"課室用語",py:"kèshì yòngyǔ",pos:"N",id:"classroom language — ungkapan untuk komunikasi di dalam kelas (sama dengan 課堂用語)"},
+{l:"PEDAGOGI",zh:"書寫活動",py:"shūxiě huódòng",pos:"N",id:"writing activity — kegiatan menulis; bisa pakai karakter atau pinyin sesuai tingkat siswa"},py:"shuōhuà huódòng",pos:"N",id:"speaking activity — kegiatan berbicara; latihan percakapan dan produksi lisan"},
+{l:"PEDAGOGI",zh:"閱讀活動",py:"yuèdú huódòng",pos:"N",id:"reading activity — kegiatan membaca; termasuk membaca bahan asli seperti kartu nama, poster, kalender"},
+{l:"PEDAGOGI",zh:"寫卡片",py:"xiě kǎpiàn",pos:"",id:"writing a card — menulis kartu ucapan; kegiatan produktif menulis kartu ulang tahun dsb. dalam bahasa Mandarin"},
+{l:"PEDAGOGI",zh:"生詞表",py:"shēngcí biǎo",pos:"N",id:"vocabulary list — daftar kosakata baru per lesson"},
+{l:"PEDAGOGI",zh:"詞彙表",py:"cíhuì biǎo",pos:"N",id:"vocabulary index — indeks kosakata lengkap seluruh buku (di halaman belakang)"},
+
+// ══ ISTILAH LINGUISTIK LANJUTAN ══
+{l:"LINGUISTIK",zh:"句型",py:"jùxíng",pos:"N",id:"sentence pattern — pola kalimat yang dipakai berulang; dasar latihan substitusi",note:"Contoh: S+在+處所+V adalah satu 句型"},
+{l:"LINGUISTIK",zh:"語序",py:"yǔxù",pos:"N",id:"word order — urutan kata dalam kalimat; urutan Mandarin berbeda dari bahasa Eropa",note:"Kunci: waktu > lokasi > verba; tanya pakai urutan SAMA dengan pernyataan"},
+{l:"LINGUISTIK",zh:"結構",py:"jiégòu",pos:"N",id:"structure — struktur gramatikal suatu kata atau kalimat",note:"Contoh: 貴姓 = 貴+姓; 教書 = 教+書 (動賓結構)"},
+{l:"LINGUISTIK",zh:"詞性",py:"cíxìng",pos:"N",id:"part of speech — kelas kata: N (名詞), V (動詞), Vs (狀態動詞), Adv (副詞) dll"},
+{l:"LINGUISTIK",zh:"英譯",py:"yīng yì",pos:"N",id:"English translation — terjemahan bahasa Inggris; buku ini mencantumkan terjemahan Inggris untuk seluruh kosakata"},
+{l:"LINGUISTIK",zh:"整詞",py:"zhěng cí",pos:"N",id:"whole word — mengajarkan kata secara utuh tanpa memecah komponen; cocok untuk 離合詞 yang tidak sering dipisah",note:"Contoh: 教書, 跑步, 說話 diajarkan sebagai satu unit"},
+{l:"LINGUISTIK",zh:"合寫",py:"hé xiě",pos:"",id:"written together — penulisan pinyin yang digabung untuk kata majemuk",note:"Lawan dari 分寫 (ditulis terpisah); buku pakai 分寫 untuk 離合詞"},
+{l:"LINGUISTIK",zh:"限定詞",py:"xiàndìngcí",pos:"N",id:"determiner — kata penentu seperti 這 (ini), 那 (itu); bukan kata sifat, bukan kata ganti"},
+{l:"LINGUISTIK",zh:"主詞",py:"zhǔcí",pos:"N",id:"subject — subjek kalimat; dalam Mandarin adverb selalu SETELAH subjek"},
+{l:"LINGUISTIK",zh:"動詞",py:"dòngcí",pos:"N",id:"verb — kata kerja; dalam Mandarin adverb dan frasa preposisi selalu SEBELUM verba"},
+{l:"LINGUISTIK",zh:"名詞",py:"míngcí",pos:"N",id:"noun — kata benda; kata bantu bilangan harus muncul antara angka dan kata benda"},
+{l:"LINGUISTIK",zh:"代名詞",py:"dàimíngcí",pos:"N",id:"pronoun — kata ganti orang: 我 你/妳 他/她 我們 你們 他們"},
+{l:"LINGUISTIK",zh:"疑問代名詞",py:"yíwèn dàimíngcí",pos:"N",id:"interrogative pronoun — kata tanya: 什麼 哪裡 誰 幾 多少; posisi dalam kalimat sama dengan kata yang digantikan"},
+{l:"LINGUISTIK",zh:"句尾",py:"jù wěi",pos:"N",id:"end of sentence — akhir kalimat; partikel 嗎, 呢, 吧 diletakkan di sini"},
+{l:"LINGUISTIK",zh:"句首",py:"jù shǒu",pos:"N",id:"beginning of sentence — awal kalimat; kata waktu bisa di sini atau setelah subjek, TIDAK di akhir"},
+{l:"LINGUISTIK",zh:"詞序",py:"cí xù",pos:"N",id:"word order — urutan kata; sama dengan 語序"},
+{l:"LINGUISTIK",zh:"介詞片語",py:"jiècí piànyǔ",pos:"N",id:"prepositional phrase — frasa preposisi: 在銀行, 給明文, 跟朋友; selalu SEBELUM verba dalam Mandarin"},
+{l:"LINGUISTIK",zh:"助動詞順序",py:"zhùdòngcí shùnxù",pos:"",id:"auxiliary verb order — semua kata bantu (想, 要, 會, 喜歡) diletakkan sebelum verba utama; negasi 不 di depan kata bantu"},
+
+// ══ GRAMMAR LANJUTAN ══
+{l:"GRAMMAR",zh:"嗎的用法",py:"ma de yòngfǎ",pos:"",id:"Fungsi 嗎: mengubah pernyataan menjadi pertanyaan ya/tidak — 你是美國人嗎？; sering mengandung asumsi jawaban",note:"Berbeda dengan A不A yang lebih netral"},
+{l:"GRAMMAR",zh:"領屬關係",py:"lǐngshǔ guānxi",pos:"",id:"possessive relationship — hubungan kepemilikan yang dinyatakan dengan 的; boleh dihilangkan jika pemilik = kata ganti orang + objek = keluarga",note:"我媽媽 ✓ (tanpa 的) | 明文的媽媽 ✗ tidak boleh hilang"},
+
+// ══ KESALAHAN UMUM LANJUTAN ══
+{l:"KESALAHAN",zh:"✗ 我是美國的人",py:"wǒ shì Měiguó de rén",pos:"",id:"SALAH: menambahkan 的 antara negara dan 人",note:"✓ 我是美國人 — tidak ada 的 dalam pola kebangsaan"},
+{l:"KESALAHAN",zh:"✗ 把也放在句首",py:"bǎ yě fàng zài jù shǒu",pos:"",id:"SALAH: meletakkan 也 di awal kalimat",note:"✓ 我也是臺灣人 ✗ 也我是臺灣人 — 也 selalu setelah subjek"},
+
+// ══ CATATAN BUDAYA LANJUTAN ══
+{l:"BUDAYA",zh:"華人打招呼",py:"Huárén dǎ zhāohu",pos:"",id:"how Chinese greet — budaya sapaan unik Tionghoa; gunakan 明知故問 untuk orang yang sudah dikenal"},
+{l:"BUDAYA",zh:"熟識的家人",py:"shúshí de jiārén",pos:"",id:"familiar family members — orang yang sudah dikenal; menggunakan 明知故問 bukan 你好 untuk menyapa"},
+{l:"BUDAYA",zh:"千萬不要",py:"qiānwàn bú yào",pos:"",id:"don't ever... — ungkapan peringatan kuat; 千萬不要覺得奇怪 = jangan heran sama sekali"},
+{l:"BUDAYA",zh:"表示關心",py:"biǎoshì guānxīn",pos:"",id:"expressing concern/care — tujuan sebenarnya dari sapaan 明知故問: bukan pertanyaan tapi ungkapan perhatian"},
+{l:"PEDAGOGI",zh:"說話活動",py:"shuōhuà huódòng",pos:"N",id:"speaking activity — kegiatan berbicara; latihan percakapan dan produksi lisan"},
+{l:"PEDAGOGI",zh:"書寫",py:"shūxiě",pos:"V",id:"writing practice — kegiatan menulis karakter; bisa diganti pinyin jika siswa belum bisa karakter"},
+{l:"LINGUISTIK",zh:"前面",py:"qiánmiàn",pos:"N",id:"in front of / before — posisi relatif dalam grammar; 副詞放在動詞前面 = adverb diletakkan sebelum verba"},
+{l:"LINGUISTIK",zh:"後面",py:"hòumiàn",pos:"N",id:"behind / after — posisi relatif dalam grammar; 助詞放在句子後面 = partikel diletakkan di akhir kalimat"},
 ];
 
 // GAME LOGIC
