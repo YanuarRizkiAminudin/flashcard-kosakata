@@ -1,357 +1,567 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="id">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>林動 · 荒宮 — Drama Flashcard</title>
+<title>林動 · 荒宮 — Kosakata Drama</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
-body{background:#1a1023;font-family:"DM Sans",sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px 12px 40px;}
+body{background:#eef2f7;font-family:"DM Sans",sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px 12px 40px;}
 #app{width:100%;max-width:540px;}
-h1{font-size:15px;font-weight:700;color:#e2d9f3;text-align:center;margin-bottom:3px;}
-.sub{font-size:12px;color:#9d8fc4;text-align:center;margin-bottom:10px;}
-.mode-sw{display:flex;background:#2a1a3e;border:1px solid #4a3a6e;border-radius:99px;padding:3px;gap:2px;margin-bottom:10px;}
-.mode-sw label{flex:1;text-align:center;font-size:11px;font-weight:600;cursor:pointer;padding:6px 8px;border-radius:99px;color:#9d8fc4;transition:all .2s;user-select:none;}
+h1{font-size:15px;font-weight:700;color:#1a1814;text-align:center;margin-bottom:3px;}
+.sub{font-size:12px;color:#8a8478;text-align:center;margin-bottom:10px;}
+.mode-sw{display:flex;background:#fff;border:1px solid #e8e4dc;border-radius:99px;padding:3px;gap:2px;margin-bottom:10px;}
+.mode-sw label{flex:1;text-align:center;font-size:11px;font-weight:600;cursor:pointer;padding:6px 8px;border-radius:99px;color:#8a8478;transition:all .2s;user-select:none;}
 .mode-sw input[type=radio]{display:none;}
-.mode-sw input[type=radio]:checked+label{background:linear-gradient(135deg,#7c3aed,#c026d3);color:#fff;box-shadow:0 2px 8px rgba(124,58,237,.4);}
+.mode-sw input[type=radio]:checked+label{background:linear-gradient(135deg,#be185d,#9d174d);color:#fff;box-shadow:0 2px 8px rgba(190,24,93,.3);}
 .filters{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-bottom:8px;}
-.fb{padding:5px 11px;border-radius:99px;border:1px solid #4a3a6e;background:#2a1a3e;color:#9d8fc4;font-size:11px;font-weight:600;cursor:pointer;transition:all .15s;}
-.fb:hover{border-color:#a855f7;color:#a855f7;}
-.fb.on{background:#7c3aed;color:#fff;border-color:#7c3aed;}
+.fb{padding:5px 11px;border-radius:99px;border:1px solid #e8e4dc;background:#fff;color:#8a8478;font-size:11px;font-weight:600;cursor:pointer;transition:all .15s;}
+.fb:hover{border-color:#be185d;color:#be185d;}
+.fb.on{background:#9d174d;color:#fff;border-color:#9d174d;}
 .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;}
-.badge{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:3px 11px;border-radius:99px;background:#2a1a3e;color:#a855f7;}
-.ctr{font-size:13px;color:#9d8fc4;}
-.pbar-bg{height:4px;background:#2a1a3e;border-radius:99px;margin-bottom:.4rem;}
-.pbar{height:4px;background:linear-gradient(90deg,#7c3aed,#c026d3);border-radius:99px;transition:width .4s;}
-.plabels{display:flex;justify-content:space-between;font-size:11px;color:#9d8fc4;margin-bottom:.7rem;}
+.badge{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:3px 11px;border-radius:99px;background:#fce7f3;color:#9d174d;}
+.ctr{font-size:13px;color:#8a8478;}
+.pbar-bg{height:4px;background:#e8e4dc;border-radius:99px;margin-bottom:.4rem;}
+.pbar{height:4px;background:linear-gradient(90deg,#be185d,#9d174d);border-radius:99px;transition:width .4s;}
+.plabels{display:flex;justify-content:space-between;font-size:11px;color:#8a8478;margin-bottom:.7rem;}
 .pills{display:flex;gap:6px;margin-bottom:.8rem;}
 .pill{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;padding:6px 4px;border-radius:99px;border:1px solid;font-size:12px;font-weight:500;}
-.pl-p{background:#0f2a1a;border-color:#22c55e;color:#4ade80;}
-.pl-h{background:#2a1a0a;border-color:#f59e0b;color:#fbbf24;}
-.pl-b{background:#2a0a0a;border-color:#ef4444;color:#f87171;}
+.pl-p{background:#f0fdf4;border-color:#86efac;color:#15803d;}
+.pl-h{background:#fef3e2;border-color:#f5c97a;color:#a05c00;}
+.pl-b{background:#fff1f2;border-color:#fca5a5;color:#dc2626;}
 .dot{width:6px;height:6px;border-radius:50%;display:inline-block;}
-.dp{background:#4ade80;}.dh{background:#fbbf24;}.db{background:#f87171;}
-.card{background:#221535;border:1px solid #4a3a6e;border-radius:20px;box-shadow:0 4px 24px rgba(124,58,237,.2);min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.8rem 1.4rem;margin-bottom:.8rem;cursor:pointer;position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s;}
-.card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--acc,linear-gradient(90deg,#7c3aed,#c026d3));}
-.card:hover:not(.done){transform:translateY(-2px);box-shadow:0 8px 28px rgba(124,58,237,.35);}
+.dp{background:#15803d;}.dh{background:#a05c00;}.db{background:#dc2626;}
+.card{background:#fff;border:1px solid #e8e4dc;border-radius:20px;box-shadow:0 4px 20px rgba(190,24,93,.08);min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.6rem 1.4rem;margin-bottom:.8rem;cursor:pointer;position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s;}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--acc,linear-gradient(90deg,#be185d,#9d174d));}
+.card:hover:not(.done){transform:translateY(-2px);box-shadow:0 8px 28px rgba(190,24,93,.15);}
 .card-badges{display:flex;gap:6px;margin-bottom:.8rem;flex-wrap:wrap;justify-content:center;}
-.card-num{font-size:10px;font-weight:600;color:#9d8fc4;background:#2a1a3e;border:1px solid #4a3a6e;border-radius:99px;padding:2px 8px;}
+.card-num{font-size:10px;font-weight:600;color:#a0aec0;background:#f7f8fa;border:1px solid #e8e4dc;border-radius:99px;padding:2px 8px;}
 .cat-badge{font-size:10px;font-weight:700;border-radius:99px;padding:2px 10px;}
-.zh-line{font-family:"Noto Serif TC",serif;font-size:20px;font-weight:700;color:#e2d9f3;text-align:center;line-height:1.65;width:100%;}
-.id-front{font-size:15px;font-weight:600;color:#e2d9f3;text-align:center;line-height:1.65;width:100%;background:#2a1a3e;border:1.5px solid #7c3aed;border-radius:12px;padding:12px 14px;}
-.tap{font-size:12px;color:#6b5a8c;margin-top:1rem;display:flex;align-items:center;gap:5px;}
+.zh-big{font-family:"Noto Serif TC",serif;font-size:52px;font-weight:700;color:#1a1814;text-align:center;line-height:1.2;letter-spacing:4px;}
+.zh-hint{font-size:12px;color:#b0a0b4;text-align:center;margin-top:6px;}
+.id-front{font-size:16px;font-weight:600;color:#1a1814;text-align:center;line-height:1.7;width:100%;background:#fce7f3;border:1.5px solid #fbcfe8;border-radius:12px;padding:12px 14px;}
+.tap{font-size:12px;color:#b0a0b4;margin-top:1rem;display:flex;align-items:center;gap:5px;}
 .ans{margin-top:.8rem;width:100%;animation:fup .25s ease;}
 @keyframes fup{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
-.dl{width:36px;height:1px;background:#4a3a6e;margin:0 auto .7rem;}
-.atag{font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#6b5a8c;margin-bottom:4px;text-align:center;}
-.ans-id-box{background:#2a1a3e;border:1.5px solid #7c3aed;border-radius:12px;padding:12px 16px;width:100%;text-align:center;}
-.ans-id-text{font-size:15px;font-weight:600;color:#e2d9f3;line-height:1.7;}
-.ans-zh-rev{font-family:"Noto Serif TC",serif;font-size:20px;font-weight:700;color:#e2d9f3;text-align:center;background:#2a1a3e;border:1.5px solid #a855f7;border-radius:12px;padding:14px 16px;width:100%;line-height:1.65;}
-.ans-note{font-size:11px;color:#fbbf24;background:#2a1a0a;border-radius:8px;padding:6px 12px;margin-top:8px;font-style:italic;text-align:center;}
+.dl{width:36px;height:1px;background:#e8e4dc;margin:0 auto .7rem;}
+.atag{font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#b0a0b4;margin-bottom:4px;text-align:center;}
+.ans-box{background:#fdf2f8;border:1.5px solid #fbcfe8;border-radius:12px;padding:12px 16px;width:100%;text-align:center;}
+.ans-py{font-size:18px;font-weight:700;color:#be185d;margin-bottom:4px;}
+.ans-id{font-size:14px;font-weight:600;color:#1a1814;margin-bottom:4px;}
+.ans-pos{font-size:11px;color:#8a8478;font-style:italic;}
+.ans-zh-rev{font-family:"Noto Serif TC",serif;font-size:36px;font-weight:700;color:#1a1814;text-align:center;background:#fdf2f8;border:1.5px solid #fbcfe8;border-radius:12px;padding:12px 16px;width:100%;}
+.ans-note{font-size:11px;color:#a05c00;background:#fef3e2;border-radius:8px;padding:6px 12px;margin-top:8px;font-style:italic;text-align:center;}
 .btnrow{display:flex;gap:7px;margin-bottom:.7rem;}
 .cb{flex:1;padding:10px 5px;border-radius:13px;border:1.5px solid;font-family:"DM Sans",sans-serif;font-size:11px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:all .14s;}
 .cb-ico{font-size:17px;}.cb-sub{font-size:9px;font-weight:500;opacity:.7;}
-.cb-p{background:#0f2a1a;border-color:#22c55e;color:#4ade80;}.cb-p:hover{background:#0d3520;}
-.cb-h{background:#2a1a0a;border-color:#f59e0b;color:#fbbf24;}.cb-h:hover{background:#3a2a0a;}
-.cb-b{background:#2a0a0a;border-color:#ef4444;color:#f87171;}.cb-b:hover{background:#3a0a0a;}
+.cb-p{background:#f0fdf4;border-color:#86efac;color:#15803d;}.cb-p:hover{background:#dcfce7;}
+.cb-h{background:#fef3e2;border-color:#f5c97a;color:#a05c00;}.cb-h:hover{background:#fde8c2;}
+.cb-b{background:#fff1f2;border-color:#fca5a5;color:#dc2626;}.cb-b:hover{background:#fee2e2;}
 .res{text-align:center;padding:.8rem 0;}
 .res-ico{font-size:52px;margin-bottom:.7rem;}
-.res-title{font-size:20px;font-weight:700;color:#e2d9f3;margin-bottom:.3rem;}
-.res-sub{font-size:13px;color:#9d8fc4;margin-bottom:1.2rem;line-height:1.6;}
+.res-title{font-size:20px;font-weight:700;color:#1a1814;margin-bottom:.3rem;}
+.res-sub{font-size:13px;color:#8a8478;margin-bottom:1.2rem;line-height:1.6;}
 .srow{display:flex;gap:7px;margin-bottom:1.2rem;}
 .sbox{flex:1;padding:10px 5px;border-radius:13px;border:1px solid;text-align:center;}
 .sn{font-size:22px;font-weight:700;}.sl{font-size:10px;margin-top:2px;font-weight:500;}
-.sbp{background:#0f2a1a;border-color:#22c55e;color:#4ade80;}
-.sbh{background:#2a1a0a;border-color:#f59e0b;color:#fbbf24;}
-.sbb{background:#2a0a0a;border-color:#ef4444;color:#f87171;}
+.sbp{background:#f0fdf4;border-color:#86efac;color:#15803d;}
+.sbh{background:#fef3e2;border-color:#f5c97a;color:#a05c00;}
+.sbb{background:#fff1f2;border-color:#fca5a5;color:#dc2626;}
 .rlist-wrap{text-align:left;margin-bottom:1rem;}
-.rlist-ttl{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#9d8fc4;margin-bottom:6px;}
-.rlist{border:1px solid #4a3a6e;border-radius:13px;overflow:hidden;max-height:220px;overflow-y:auto;}
-.ri{display:flex;align-items:flex-start;gap:8px;padding:8px 12px;border-bottom:1px solid #2a1a3e;background:#221535;}
+.rlist-ttl{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#8a8478;margin-bottom:6px;}
+.rlist{border:1px solid #e8e4dc;border-radius:13px;overflow:hidden;max-height:200px;overflow-y:auto;}
+.ri{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid #f0f0f0;background:#fff;}
 .ri:last-child{border-bottom:none;}
-.ri-zh{font-family:"Noto Serif TC",serif;font-size:14px;color:#e2d9f3;flex:1;line-height:1.5;}
-.ri-score{font-size:10px;font-weight:700;border-radius:99px;padding:2px 7px;background:#2a0a0a;color:#f87171;flex-shrink:0;}
+.ri-zh{font-family:"Noto Serif TC",serif;font-size:16px;font-weight:700;color:#be185d;min-width:40px;}
+.ri-info{flex:1;font-size:12px;color:#374151;}
+.ri-score{font-size:10px;font-weight:700;border-radius:99px;padding:2px 7px;background:#fff1f2;color:#dc2626;}
 .btnbig{width:100%;padding:13px;border-radius:13px;font-family:"DM Sans",sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:opacity .2s;margin-bottom:8px;border:none;}
-.btn-purple{background:linear-gradient(135deg,#7c3aed,#c026d3);color:#fff;box-shadow:0 3px 10px rgba(124,58,237,.35);}
-.btn-purple:hover{opacity:.9;}
-.btn-ghost{background:transparent;border:1.5px solid #4a3a6e!important;color:#9d8fc4;}
-.btn-ghost:hover{background:#2a1a3e;}
+.btn-pink{background:linear-gradient(135deg,#be185d,#9d174d);color:#fff;box-shadow:0 3px 10px rgba(190,24,93,.25);}
+.btn-pink:hover{opacity:.9;}
+.btn-ghost{background:transparent;border:1.5px solid #e8e4dc!important;color:#8a8478;}
+.btn-ghost:hover{background:#fdf2f8;}
 .final{text-align:center;padding:2.5rem 0;}
 </style>
 </head>
 <body>
 <div id="app">
-  <h1>⚔️ 林動 · 荒宮 Drama</h1>
-  <p class="sub">大主宰 · subtitle per kalimat · Mandarin ↔ Indonesia</p>
+  <h1>⚔️ 林動 · 荒宮 — Kosakata Drama</h1>
+  <p class="sub">大主宰 · subtitle kosakata tunggal · satu kartu = satu kata</p>
 
-  <div style="font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#9d8fc4;text-align:center;margin-bottom:5px;">MODE</div>
+  <div style="font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#8a8478;text-align:center;margin-bottom:5px;">MODE</div>
   <div class="mode-sw">
     <input type="radio" name="mode" id="m-zh" value="zh" checked>
-    <label for="m-zh">🀄 中文 → Tebak Arti</label>
+    <label for="m-zh">🀄 Karakter → Tebak Arti</label>
     <input type="radio" name="mode" id="m-id" value="id">
-    <label for="m-id">🇮🇩 Arti → Tebak 中文</label>
+    <label for="m-id">🔁 Arti → Tebak Karakter</label>
   </div>
 
   <div class="filters" id="filters">
-    <button class="fb on" onclick="setFilter('ALL',this)">全部</button>
-    <button class="fb" onclick="setFilter('PERTARUNGAN',this)">⚔️ Pertarungan</button>
-    <button class="fb" onclick="setFilter('DIALOG',this)">💬 Dialog</button>
-    <button class="fb" onclick="setFilter('MISI',this)">🗺️ Misi</button>
-    <button class="fb" onclick="setFilter('KARAKTER',this)">👤 Karakter</button>
-    <button class="fb" onclick="setFilter('KULTIVASI',this)">🌀 Kultivasi</button>
+    <button class="fb on" onclick="setFilter('ALL',this)">Semua</button>
+    <button class="fb" onclick="setFilter('AKSI',this)">⚡ Aksi</button>
+    <button class="fb" onclick="setFilter('SIFAT',this)">✨ Sifat</button>
+    <button class="fb" onclick="setFilter('BENDA',this)">📦 Benda</button>
+    <button class="fb" onclick="setFilter('JURUS',this)">🐉 Jurus</button>
+    <button class="fb" onclick="setFilter('EKSPRESI',this)">💬 Ekspresi</button>
   </div>
 
   <div id="qv">
-    <div class="topbar"><span class="badge" id="rb">第 1 輪</span><span class="ctr" id="ctr">1/--</span></div>
+    <div class="topbar">
+      <span class="badge" id="rb">Ronde 1</span>
+      <span class="ctr" id="ctr">1/--</span>
+    </div>
     <div class="pbar-bg"><div class="pbar" id="pb" style="width:0%"></div></div>
-    <div class="plabels"><span id="pl">0 完成</span><span id="pr">-- 句</span></div>
+    <div class="plabels"><span id="pl">0 selesai</span><span id="pr">-- kartu</span></div>
     <div class="pills">
-      <div class="pill pl-p"><span class="dot dp"></span>&nbsp;<span id="sp">0</span>&nbsp;會了</div>
-      <div class="pill pl-h"><span class="dot dh"></span>&nbsp;<span id="sh">0</span>&nbsp;差一點</div>
-      <div class="pill pl-b"><span class="dot db"></span>&nbsp;<span id="sb">0</span>&nbsp;不會</div>
+      <div class="pill pl-p"><span class="dot dp"></span>&nbsp;<span id="sp">0</span>&nbsp;Paham</div>
+      <div class="pill pl-h"><span class="dot dh"></span>&nbsp;<span id="sh">0</span>&nbsp;Hampir</div>
+      <div class="pill pl-b"><span class="dot db"></span>&nbsp;<span id="sb">0</span>&nbsp;Belum</div>
     </div>
     <div class="card" id="card" onclick="reveal()">
       <div class="card-badges">
         <span class="card-num" id="cn">#1</span>
         <span class="cat-badge" id="ctb"></span>
       </div>
-      <div class="zh-line" id="front-zh"></div>
+      <div id="front-zh">
+        <div class="zh-big" id="zh-disp"></div>
+        <div class="zh-hint" id="zh-hint"></div>
+      </div>
       <div class="id-front" id="front-id" style="display:none"></div>
-      <div class="tap" id="tap"><span>👆</span>點擊查看答案</div>
+      <div class="tap" id="tap"><span>👆</span>Ketuk untuk jawaban</div>
       <div class="ans" id="ans" style="display:none">
         <div class="dl"></div>
         <div id="ans-zh-wrap">
-          <div class="atag">🇮🇩 ARTI</div>
-          <div class="ans-id-box"><div class="ans-id-text" id="ans-id"></div></div>
+          <div class="atag">🔊 PINYIN &amp; ARTI</div>
+          <div class="ans-box">
+            <div class="ans-py" id="ans-py"></div>
+            <div class="ans-id" id="ans-id"></div>
+            <div class="ans-pos" id="ans-pos"></div>
+          </div>
         </div>
         <div id="ans-id-wrap" style="display:none">
-          <div class="atag">🀄 中文</div>
+          <div class="atag">🀄 KARAKTER</div>
           <div class="ans-zh-rev" id="ans-zh-rev"></div>
+          <div style="margin-top:6px;" class="atag">PINYIN</div>
+          <div class="ans-py" id="ans-py2" style="text-align:center;font-size:16px;font-weight:700;color:#be185d;margin-top:4px;"></div>
         </div>
         <div class="ans-note" id="ans-note" style="display:none"></div>
       </div>
     </div>
     <div class="btnrow" id="ba" style="display:none">
-      <button class="cb cb-b" onclick="rate(0)"><span class="cb-ico">😵</span><span>不會</span><span class="cb-sub">再來</span></button>
-      <button class="cb cb-h" onclick="rate(1)"><span class="cb-ico">🤔</span><span>差一點</span><span class="cb-sub">再來</span></button>
-      <button class="cb cb-p" onclick="rate(2)"><span class="cb-ico">✅</span><span>會了</span><span class="cb-sub">下一句</span></button>
+      <button class="cb cb-b" onclick="rate(0)"><span class="cb-ico">😵</span><span>Belum</span><span class="cb-sub">Ulang</span></button>
+      <button class="cb cb-h" onclick="rate(1)"><span class="cb-ico">🤔</span><span>Hampir</span><span class="cb-sub">Ulang</span></button>
+      <button class="cb cb-p" onclick="rate(2)"><span class="cb-ico">✅</span><span>Paham</span><span class="cb-sub">Lanjut</span></button>
     </div>
   </div>
 
   <div id="rv" style="display:none">
     <div class="res">
       <div class="res-ico" id="ri2">🌟</div>
-      <div class="res-title" id="rt">第 1 輪完成！</div>
+      <div class="res-title" id="rt">Selesai Ronde 1!</div>
       <div class="res-sub" id="rs"></div>
       <div class="srow">
-        <div class="sbox sbp"><div class="sn" id="rp">0</div><div class="sl">會了</div></div>
-        <div class="sbox sbh"><div class="sn" id="rh">0</div><div class="sl">差一點</div></div>
-        <div class="sbox sbb"><div class="sn" id="rbb">0</div><div class="sl">不會</div></div>
+        <div class="sbox sbp"><div class="sn" id="rp">0</div><div class="sl">Paham</div></div>
+        <div class="sbox sbh"><div class="sn" id="rh">0</div><div class="sl">Hampir</div></div>
+        <div class="sbox sbb"><div class="sn" id="rbb">0</div><div class="sl">Belum</div></div>
       </div>
       <div class="rlist-wrap" id="rlw" style="display:none">
-        <div class="rlist-ttl">需要複習</div>
+        <div class="rlist-ttl">Yang perlu diulang</div>
         <div class="rlist" id="rl"></div>
       </div>
-      <button class="btnbig btn-purple" id="nb" onclick="nextRonde()">複習不會的</button>
-      <button class="btnbig btn-ghost" onclick="restartAll()">從頭開始</button>
+      <button class="btnbig btn-pink" id="nb" onclick="nextRonde()">Ulangi yang belum</button>
+      <button class="btnbig btn-ghost" onclick="restartAll()">Mulai dari awal</button>
     </div>
   </div>
 
   <div id="fv3" style="display:none">
     <div class="final">
-      <div style="font-size:60px;margin-bottom:1rem;">⚔️</div>
-      <div style="font-size:22px;font-weight:700;color:#e2d9f3;margin-bottom:.5rem;">全部學會了！</div>
-      <div style="font-size:14px;color:#9d8fc4;margin-bottom:1.5rem;">林動的所有台詞都記住了 🏆</div>
-      <button class="btnbig btn-purple" onclick="restartAll()">再練一遍</button>
+      <div style="font-size:60px;margin-bottom:1rem;">🏆</div>
+      <div style="font-size:22px;font-weight:700;color:#1a1814;margin-bottom:.5rem;">Sempurna!</div>
+      <div style="font-size:14px;color:#8a8478;margin-bottom:1.5rem;">Semua kosakata drama sudah dikuasai 💪</div>
+      <button class="btnbig btn-pink" onclick="restartAll()">Ulangi dari awal</button>
     </div>
   </div>
 </div>
 
 <script>
 var LCFG = {
-  PERTARUNGAN:{label:"⚔️ Pertarungan",bg:"#2a0a0a",fg:"#f87171",acc:"linear-gradient(90deg,#dc2626,#f87171)"},
-  DIALOG:     {label:"💬 Dialog",     bg:"#2a1a3e",fg:"#a855f7",acc:"linear-gradient(90deg,#7c3aed,#a855f7)"},
-  MISI:       {label:"🗺️ Misi",       bg:"#0f1a2a",fg:"#38bdf8",acc:"linear-gradient(90deg,#0891b2,#38bdf8)"},
-  KARAKTER:   {label:"👤 Karakter",   bg:"#1a2a0f",fg:"#4ade80",acc:"linear-gradient(90deg,#15803d,#4ade80)"},
-  KULTIVASI:  {label:"🌀 Kultivasi",  bg:"#1a0a2a",fg:"#c084fc",acc:"linear-gradient(90deg,#9333ea,#c084fc)"},
+  AKSI:    {label:"⚡ Aksi",      bg:"#fce7f3", fg:"#9d174d", acc:"linear-gradient(90deg,#be185d,#9d174d)"},
+  SIFAT:   {label:"✨ Sifat",     bg:"#fdf4ff", fg:"#7e22ce", acc:"linear-gradient(90deg,#a21caf,#7e22ce)"},
+  BENDA:   {label:"📦 Benda",     bg:"#fff7ed", fg:"#c2410c", acc:"linear-gradient(90deg,#c2410c,#ea580c)"},
+  JURUS:   {label:"🐉 Jurus",     bg:"#f0fdf4", fg:"#15803d", acc:"linear-gradient(90deg,#15803d,#16a34a)"},
+  EKSPRESI:{label:"💬 Ekspresi",  bg:"#eff6ff", fg:"#1d4ed8", acc:"linear-gradient(90deg,#1d4ed8,#2563eb)"},
 };
 
+// ===========================================================
+// DATA — 180+ kosakata tunggal dari subtitle drama 林動/大主宰
+// format: {l:"KATEGORI", zh:"字", py:"pīnyīn", pos:"词类", id:"arti Indonesia"}
+// ===========================================================
 var V = [
-// ── KARAKTER ─────────────────────────────────────────────────────────────────
-{l:"KARAKTER",zh:"林動進入了荒涼的宮殿",          id:"Lin Dong memasuki istana yang sepi/荒涼"},
-{l:"KARAKTER",zh:"畢竟，他是我弟弟",               id:"Bagaimanapun juga, dia adalah adikku"},
-{l:"KARAKTER",zh:"但他畢竟是個新人",               id:"Tapi bagaimanapun, dia masih orang baru"},
-{l:"KARAKTER",zh:"我欽佩他能在丹河邊堅持這麼久",   id:"Saya kagum dia bisa bertahan begitu lama di tepi Sungai Dan"},
-{l:"KARAKTER",zh:"江昊師兄已達第七涅槃境",         id:"Kakak senior Jiang Hao sudah mencapai tingkat Nirwana ketujuh"},
-{l:"KARAKTER",zh:"考慮到林動的性格",               id:"Mempertimbangkan sifat/karakter Lin Dong"},
-{l:"KARAKTER",zh:"我絕不會缺席關鍵時刻",           id:"Aku tidak akan pernah absen di momen kritis"},
-{l:"KARAKTER",zh:"荒宮最年長的弟子",               id:"Murid tertua di Istana Huang (荒宮)"},
-{l:"KARAKTER",zh:"我見過兩位宮主",                 id:"Aku telah bertemu kedua pemimpin istana"},
-{l:"KARAKTER",zh:"林東師弟",                       id:"Adik seperguruan Lin Dong"},
-{l:"KARAKTER",zh:"身為資深人士",                   id:"Sebagai orang yang lebih senior/berpengalaman"},
-{l:"KARAKTER",zh:"雖然我反對你被破格提拔為私人門徒",id:"Meskipun aku menentang kamu dipromosikan secara istimewa sebagai murid pribadi"},
-{l:"KARAKTER",zh:"但我從未低估過你的潛力",         id:"Tapi aku tidak pernah meremehkan potensimu"},
-{l:"KARAKTER",zh:"林東師兄，幹得好！",             id:"Kakak senior Lin Dong, bagus sekali!"},
-{l:"KARAKTER",zh:"林東師兄遠未領悟《大荒經》",     id:"Kakak senior Lin Dong masih jauh dari memahami 'Kitab Huang Agung'"},
-{l:"KARAKTER",zh:"弟子林東",                       id:"Murid Lin Dong"},
-{l:"KARAKTER",zh:"我見過武道大師",                 id:"Aku pernah bertemu Master Wudao"},
-{l:"KARAKTER",zh:"你真是個討人喜歡的孩子",         id:"Kamu benar-benar anak yang menyenangkan"},
 
-// ── PERTARUNGAN ───────────────────────────────────────────────────────────────
-{l:"PERTARUNGAN",zh:"行動時要謹慎",               id:"Harus berhati-hati saat bertindak"},
-{l:"PERTARUNGAN",zh:"勝利並不一定光榮",           id:"Kemenangan belum tentu membawa kemuliaan"},
-{l:"PERTARUNGAN",zh:"讓他遭受損失吧",             id:"Biarkan dia menanggung kerugian"},
-{l:"PERTARUNGAN",zh:"控制一下你的脾氣",           id:"Kendalikan emosimu"},
-{l:"PERTARUNGAN",zh:"讓步",                       id:"Mengalah / Mundur selangkah",note:"让步 = konsesi, memberi ruang"},
-{l:"PERTARUNGAN",zh:"你不能對規則一無所知",        id:"Kamu tidak boleh sama sekali tidak tahu aturan"},
-{l:"PERTARUNGAN",zh:"這場比賽真是太精彩了！",      id:"Pertandingan ini benar-benar luar biasa!"},
-{l:"PERTARUNGAN",zh:"打破十回合",                  id:"Menembus / melewati sepuluh babak"},
-{l:"PERTARUNGAN",zh:"這場競爭迫使江浩使出了他的巨星拳",id:"Persaingan ini memaksa Jiang Hao mengeluarkan pukulan Giant Star-nya"},
-{l:"PERTARUNGAN",zh:"來決一死戰吧！",             id:"Mari tentukan semuanya dengan satu pertarungan hidup mati!"},
-{l:"PERTARUNGAN",zh:"我們不能再和他正面對抗了",   id:"Kita tidak bisa lagi berhadapan langsung dengannya"},
-{l:"PERTARUNGAN",zh:"真是個狡猾的策略！",         id:"Sungguh strategi yang licik!"},
-{l:"PERTARUNGAN",zh:"這只是個開始",               id:"Ini baru permulaan"},
-{l:"PERTARUNGAN",zh:"好小夥，良好的強度",         id:"Anak muda yang baik, intensitas yang bagus"},
-{l:"PERTARUNGAN",zh:"放心，師兄不依賴武器的力量",  id:"Tenang, kakak senior tidak bergantung pada kekuatan senjata"},
-{l:"PERTARUNGAN",zh:"既然如此的話",               id:"Kalau begitu / Jika memang demikian"},
-{l:"PERTARUNGAN",zh:"不可能的",                   id:"Tidak mungkin!"},
-{l:"PERTARUNGAN",zh:"我不相信我阻止不了你",        id:"Aku tidak percaya aku tidak bisa menghentikanmu"},
-{l:"PERTARUNGAN",zh:"百朝戰爭冠軍，名副其實",      id:"Juara Perang Seratus Dinasti, benar-benar layak mendapat gelarnya"},
+// ===== AKSI (kata kerja aksi) =====
+{l:"AKSI", zh:"謹慎", py:"jǐnshèn", pos:"V/Adj", id:"berhati-hati, waspada"},
+{l:"AKSI", zh:"欽佩", py:"qīnpèi", pos:"V", id:"mengagumi, mengagungkan"},
+{l:"AKSI", zh:"堅持", py:"jiānchí", pos:"V", id:"bertahan, teguh"},
+{l:"AKSI", zh:"控制", py:"kòngzhì", pos:"V", id:"mengendalikan, mengontrol"},
+{l:"AKSI", zh:"遭受", py:"zāoshòu", pos:"V", id:"menderita, mengalami (kerugian)"},
+{l:"AKSI", zh:"考慮", py:"kǎolǜ", pos:"V", id:"mempertimbangkan"},
+{l:"AKSI", zh:"缺席", py:"quēxí", pos:"V", id:"absen, tidak hadir"},
+{l:"AKSI", zh:"取消", py:"qǔxiāo", pos:"V", id:"membatalkan"},
+{l:"AKSI", zh:"參賽", py:"cānsài", pos:"V", id:"ikut bertanding"},
+{l:"AKSI", zh:"培養", py:"péiyǎng", pos:"V", id:"melatih, memupuk"},
+{l:"AKSI", zh:"掌握", py:"zhǎngwò", pos:"V", id:"menguasai, mengendalikan"},
+{l:"AKSI", zh:"精通", py:"jīngtōng", pos:"V", id:"mahir, sangat ahli"},
+{l:"AKSI", zh:"低估", py:"dīgū", pos:"V", id:"meremehkan, merendahkan"},
+{l:"AKSI", zh:"晉升", py:"jìnshēng", pos:"V", id:"naik pangkat, dipromosikan"},
+{l:"AKSI", zh:"領悟", py:"lǐngwù", pos:"V", id:"memahami, menghayati"},
+{l:"AKSI", zh:"修練", py:"xiūliàn", pos:"V", id:"berlatih, mengkultivasikan"},
+{l:"AKSI", zh:"鍛造", py:"duànzào", pos:"V", id:"menempa, membentuk"},
+{l:"AKSI", zh:"融合", py:"rónghé", pos:"V", id:"menyatu, bergabung"},
+{l:"AKSI", zh:"聯合", py:"liánhé", pos:"V", id:"bersatu, beraliansi"},
+{l:"AKSI", zh:"承認", py:"chéngrèn", pos:"V", id:"mengakui, mengiyakan"},
+{l:"AKSI", zh:"服從", py:"fúcóng", pos:"V", id:"mematuhi, tunduk"},
+{l:"AKSI", zh:"騷擾", py:"sāorǎo", pos:"V", id:"mengganggu, meresahkan"},
+{l:"AKSI", zh:"逃跑", py:"táopǎo", pos:"V", id:"melarikan diri"},
+{l:"AKSI", zh:"清理", py:"qīnglǐ", pos:"V", id:"membersihkan, membereskan"},
+{l:"AKSI", zh:"彌補", py:"míbǔ", pos:"V", id:"menebus, menutupi kekurangan"},
+{l:"AKSI", zh:"察覺", py:"chájué", pos:"V", id:"menyadari, mendeteksi"},
+{l:"AKSI", zh:"阻止", py:"zǔzhǐ", pos:"V", id:"menghentikan, menghalangi"},
+{l:"AKSI", zh:"拒絕", py:"jùjué", pos:"V", id:"menolak"},
+{l:"AKSI", zh:"依賴", py:"yīlài", pos:"V", id:"bergantung pada, mengandalkan"},
+{l:"AKSI", zh:"趕到", py:"gǎndào", pos:"V", id:"tiba tepat waktu, bergegas datang"},
+{l:"AKSI", zh:"打破", py:"dǎpò", pos:"V", id:"memecahkan, menghancurkan"},
+{l:"AKSI", zh:"遵照", py:"zūnzhào", pos:"V", id:"mengikuti, mematuhi (aturan)"},
+{l:"AKSI", zh:"採礦", py:"cǎikuàng", pos:"V", id:"menambang"},
+{l:"AKSI", zh:"擺脫", py:"bǎituō", pos:"V", id:"melepaskan diri, terbebaskan"},
+{l:"AKSI", zh:"藏身", py:"cángshēn", pos:"V", id:"bersembunyi, berlindung"},
+{l:"AKSI", zh:"躲藏", py:"duǒcáng", pos:"V", id:"bersembunyi"},
+{l:"AKSI", zh:"迫使", py:"pòshǐ", pos:"V", id:"memaksa"},
+{l:"AKSI", zh:"領導", py:"lǐngdǎo", pos:"V", id:"memimpin"},
+{l:"AKSI", zh:"執行", py:"zhíxíng", pos:"V", id:"melaksanakan, mengeksekusi"},
+{l:"AKSI", zh:"代表", py:"dàibiǎo", pos:"V", id:"mewakili"},
+{l:"AKSI", zh:"解釋", py:"jiěshì", pos:"V", id:"menjelaskan"},
+{l:"AKSI", zh:"責怪", py:"zéguài", pos:"V", id:"menyalahkan, mengkritik"},
+{l:"AKSI", zh:"感謝", py:"gǎnxiè", pos:"V", id:"berterima kasih"},
+{l:"AKSI", zh:"致敬", py:"zhìjìng", pos:"V", id:"memberi penghormatan"},
+{l:"AKSI", zh:"考察", py:"kǎochá", pos:"V", id:"menginspeksi, menyelidiki"},
+{l:"AKSI", zh:"補償", py:"bǔcháng", pos:"V", id:"mengkompensasi, memberi ganti rugi"},
 
-// ── KULTIVASI ─────────────────────────────────────────────────────────────────
-{l:"KULTIVASI",zh:"青龍變身術",                    id:"Teknik Transformasi Naga Hijau",note:"nama jurus/skill"},
-{l:"KULTIVASI",zh:"蒼龍之咬",                      id:"Gigitan Naga Langit",note:"nama serangan"},
-{l:"KULTIVASI",zh:"巨星拳",                        id:"Pukulan Bintang Raksasa",note:"teknik tempur Jiang Hao"},
-{l:"KULTIVASI",zh:"荒涼的惡魔之眼",               id:"Mata Iblis yang Sunyi/Gersang",note:"kemampuan khusus Lin Dong"},
-{l:"KULTIVASI",zh:"荒宮最年長的弟子",              id:"Murid tertua Istana Huang"},
-{l:"KULTIVASI",zh:"荒蕪的惡魔之眼擁有超乎尋常的殺戮力量",id:"Mata Iblis Gersang memiliki kekuatan pembunuhan yang luar biasa"},
-{l:"KULTIVASI",zh:"荒蕪魔眼",                      id:"Mata Iblis Gersang",note:"versi singkat"},
-{l:"KULTIVASI",zh:"百獸之力",                      id:"Kekuatan Seratus Binatang"},
-{l:"KULTIVASI",zh:"野獸之力",                      id:"Kekuatan Binatang Liar"},
-{l:"KULTIVASI",zh:"第七涅槃境",                    id:"Tingkat Nirwana ketujuh",note:"level kultivasi"},
-{l:"KULTIVASI",zh:"你修練荒魔眼的速度非常快",      id:"Kecepatan kamu melatih Mata Iblis Gersang sangat cepat"},
-{l:"KULTIVASI",zh:"又向前踏了一步",               id:"Sudah selangkah lebih maju lagi"},
-{l:"KULTIVASI",zh:"遠未領悟《大荒經》",            id:"Masih jauh dari memahami Kitab Huang Agung"},
-{l:"KULTIVASI",zh:"它只是荒涼而充滿活力嗎？",      id:"Apakah itu hanya tandus sekaligus penuh vitalitas?"},
-{l:"KULTIVASI",zh:"身體承受的壓力非常大",          id:"Tekanan yang ditanggung tubuh sangat besar"},
-{l:"KULTIVASI",zh:"請謹慎使用",                    id:"Tolong gunakan dengan hati-hati"},
+// ===== SIFAT (kata sifat / deskripsi) =====
+{l:"SIFAT", zh:"謹慎", py:"jǐnshèn", pos:"Adj", id:"hati-hati, cermat"},
+{l:"SIFAT", zh:"稚嫩", py:"zhìnèn", pos:"Adj", id:"mentah, belum berpengalaman"},
+{l:"SIFAT", zh:"狡猾", py:"jiǎohuá", pos:"Adj", id:"licik, cerdik"},
+{l:"SIFAT", zh:"強大", py:"qiángdà", pos:"Adj", id:"kuat, dahsyat"},
+{l:"SIFAT", zh:"荒涼", py:"huāngliáng", pos:"Adj", id:"tandus, sepi, gersang"},
+{l:"SIFAT", zh:"精彩", py:"jīngcǎi", pos:"Adj", id:"luar biasa, menakjubkan"},
+{l:"SIFAT", zh:"光榮", py:"guāngróng", pos:"Adj", id:"mulia, terhormat"},
+{l:"SIFAT", zh:"魯莽", py:"lǔmǎng", pos:"Adj", id:"ceroboh, sembrono"},
+{l:"SIFAT", zh:"冷酷", py:"lěngkù", pos:"Adj", id:"dingin, kejam"},
+{l:"SIFAT", zh:"稀有", py:"xīyǒu", pos:"Adj", id:"langka, jarang ada"},
+{l:"SIFAT", zh:"珍貴", py:"zhēnguì", pos:"Adj", id:"berharga, langka"},
+{l:"SIFAT", zh:"強烈", py:"qiángliè", pos:"Adj", id:"kuat, intens"},
+{l:"SIFAT", zh:"超乎", py:"chāohū", pos:"Adj", id:"melampaui, luar biasa"},
+{l:"SIFAT", zh:"不孕", py:"bùyùn", pos:"Adj", id:"mandul, tidak subur"},
+{l:"SIFAT", zh:"貧瘠", py:"pínjí", pos:"Adj", id:"tandus, miskin (tanah)"},
+{l:"SIFAT", zh:"無人", py:"wúrén", pos:"Adj", id:"tak berpenghuni, kosong"},
+{l:"SIFAT", zh:"危險", py:"wēixiǎn", pos:"Adj", id:"berbahaya"},
+{l:"SIFAT", zh:"愚蠢", py:"yúchǔn", pos:"Adj", id:"bodoh, tolol"},
+{l:"SIFAT", zh:"頻繁", py:"pínfán", pos:"Adj", id:"sering, kerap"},
+{l:"SIFAT", zh:"年長", py:"niánzhǎng", pos:"Adj", id:"lebih tua, senior"},
+{l:"SIFAT", zh:"資深", py:"zīshēn", pos:"Adj", id:"senior, berpengalaman"},
+{l:"SIFAT", zh:"關鍵", py:"guānjiàn", pos:"Adj", id:"krusial, kunci"},
+{l:"SIFAT", zh:"重要", py:"zhòngyào", pos:"Adj", id:"penting"},
+{l:"SIFAT", zh:"毫髮無傷", py:"háofà wúshāng", pos:"Adj", id:"tidak terluka sedikit pun"},
+{l:"SIFAT", zh:"非常", py:"fēicháng", pos:"Adv", id:"sangat, amat"},
+{l:"SIFAT", zh:"討人喜歡", py:"tǎorén xǐhuān", pos:"Adj", id:"menyenangkan, disukai orang"},
 
-// ── DIALOG ────────────────────────────────────────────────────────────────────
-{l:"DIALOG",zh:"林動應該不會太害怕來吧？",         id:"Lin Dong seharusnya tidak terlalu takut untuk datang, kan?"},
-{l:"DIALOG",zh:"我認為這是有可能的",               id:"Aku rasa itu sangat mungkin"},
-{l:"DIALOG",zh:"長話短說",                         id:"Langsung ke intinya / singkat saja",note:"成語: potong basa-basi"},
-{l:"DIALOG",zh:"請指教",                           id:"Mohon bimbingannya / silakan mengajar saya"},
-{l:"DIALOG",zh:"想成為個人門徒，你還太稚嫩了",    id:"Untuk menjadi murid pribadi, kamu masih terlalu hijau/muda"},
-{l:"DIALOG",zh:"這是有可能的嗎",                   id:"Apakah ini mungkin?"},
-{l:"DIALOG",zh:"如果你能接受",                     id:"Jika kamu bisa menerimanya"},
-{l:"DIALOG",zh:"屆時我將承認你是我的親傳弟子",     id:"Saat itu aku akan mengakui kamu sebagai murid langsung/tunggalku"},
-{l:"DIALOG",zh:"我聲明",                           id:"Aku menyatakan / dengan ini saya nyatakan"},
-{l:"DIALOG",zh:"從今天開始",                       id:"Mulai dari hari ini"},
-{l:"DIALOG",zh:"林動正式晉升為荒宮最年長的弟子",   id:"Lin Dong resmi dipromosikan menjadi murid tertua Istana Huang"},
-{l:"DIALOG",zh:"言不由衷",                         id:"Bicara tidak dari hati / berkata tapi tidak tulus",note:"成語: kata-kata tidak mencerminkan isi hati"},
-{l:"DIALOG",zh:"既然你已經結束了隱居生活",         id:"Karena kamu sudah mengakhiri masa pengurungan diri"},
-{l:"DIALOG",zh:"恰好我需要你離開這個宗門",         id:"Kebetulan aku butuh kamu meninggalkan perguruan ini"},
-{l:"DIALOG",zh:"去完成一項任務",                   id:"Pergi menyelesaikan sebuah misi"},
-{l:"DIALOG",zh:"無需任何手續",                     id:"Tanpa memerlukan prosedur apapun"},
-{l:"DIALOG",zh:"我一開始沒認出你們所有人",          id:"Awalnya aku tidak mengenali kalian semua"},
-{l:"DIALOG",zh:"這次我就原諒你了",                 id:"Kali ini aku maafkan kamu"},
-{l:"DIALOG",zh:"感謝大家一路以來的辛苦付出",        id:"Terima kasih atas kerja keras semua orang selama ini"},
-{l:"DIALOG",zh:"我無法判斷",                       id:"Aku tidak bisa menilai / memutuskan"},
-{l:"DIALOG",zh:"別緊張",                           id:"Jangan gugup / santai saja"},
-{l:"DIALOG",zh:"你還是個新手",                     id:"Kamu masih orang baru"},
-{l:"DIALOG",zh:"我會更好地照顧你",                 id:"Aku akan lebih baik menjaga/merawatmu"},
-{l:"DIALOG",zh:"你毫髮無傷地出來了",               id:"Kamu keluar tanpa sehelai rambut pun terluka"},
-{l:"DIALOG",zh:"那麼，我真的要好好感謝師姐",       id:"Kalau begitu, aku benar-benar harus berterima kasih kepada kakak senior perempuan"},
-{l:"DIALOG",zh:"非常危險",                         id:"Sangat berbahaya"},
-{l:"DIALOG",zh:"不要放鬆警戒",                     id:"Jangan lengahkan penjagaan"},
-{l:"DIALOG",zh:"小心駛得萬年船",                   id:"Hati-hati bisa berlayar seribu tahun",note:"成語: kehati-hatian membawa keselamatan jangka panjang"},
-{l:"DIALOG",zh:"我們不能打一場毫無準備的仗",        id:"Kita tidak bisa berperang tanpa persiapan sama sekali"},
-{l:"DIALOG",zh:"找死",                             id:"Mencari kematian / minta mati"},
-{l:"DIALOG",zh:"誰更魯莽？",                       id:"Siapa yang lebih ceroboh?"},
-{l:"DIALOG",zh:"膽敢打破我的魔封印？",             id:"Berani-beraninya menghancurkan Segel Iblis-ku?"},
-{l:"DIALOG",zh:"恐怕我已經忘記了",                 id:"Sepertinya aku sudah lupa"},
-{l:"DIALOG",zh:"但無法彌補",                       id:"Tapi tidak bisa diperbaiki / ditebus"},
-{l:"DIALOG",zh:"非常好，現在正是彌補過錯的絕佳機會",id:"Sangat baik, sekarang adalah kesempatan terbaik untuk menebus kesalahan"},
-{l:"DIALOG",zh:"所有先前的錯誤都將被清除",          id:"Semua kesalahan sebelumnya akan dihapus"},
-{l:"DIALOG",zh:"未來重返教派，這並非不可能",        id:"Kembali ke perguruan di masa depan, bukan tidak mungkin"},
-{l:"DIALOG",zh:"請給我一次贖罪的機會",             id:"Tolong beri aku satu kesempatan untuk menebus dosa"},
+// ===== BENDA (kata benda, nama, tempat) =====
+{l:"BENDA", zh:"宮殿", py:"gōngdiàn", pos:"N", id:"istana, palace"},
+{l:"BENDA", zh:"弟子", py:"dìzǐ", pos:"N", id:"murid, pengikut"},
+{l:"BENDA", zh:"涅槃", py:"nièpán", pos:"N", id:"nirwana; tingkatan kultivasi"},
+{l:"BENDA", zh:"境界", py:"jìngjiè", pos:"N", id:"tingkatan, ranah (kultivasi)"},
+{l:"BENDA", zh:"性格", py:"xìnggé", pos:"N", id:"watak, karakter"},
+{l:"BENDA", zh:"潛力", py:"qiánlì", pos:"N", id:"potensi, kemampuan tersembunyi"},
+{l:"BENDA", zh:"差距", py:"chājù", pos:"N", id:"kesenjangan, perbedaan level"},
+{l:"BENDA", zh:"損失", py:"sǔnshī", pos:"N", id:"kerugian, kehilangan"},
+{l:"BENDA", zh:"脾氣", py:"píqì", pos:"N", id:"temperamen, amarah"},
+{l:"BENDA", zh:"規則", py:"guīzé", pos:"N", id:"aturan, peraturan"},
+{l:"BENDA", zh:"門徒", py:"méntú", pos:"N", id:"murid, pengikut (resmi)"},
+{l:"BENDA", zh:"師兄", py:"shīxiōng", pos:"N", id:"kakak seperguruan (laki)"},
+{l:"BENDA", zh:"師弟", py:"shīdì", pos:"N", id:"adik seperguruan (laki)"},
+{l:"BENDA", zh:"師姐", py:"shījiě", pos:"N", id:"kakak seperguruan (perempuan)"},
+{l:"BENDA", zh:"宗門", py:"zōngmén", pos:"N", id:"sekte, perguruan"},
+{l:"BENDA", zh:"宗主", py:"zōngzhǔ", pos:"N", id:"pemimpin sekte"},
+{l:"BENDA", zh:"教派", py:"jiàopài", pos:"N", id:"sekte agama / aliran"},
+{l:"BENDA", zh:"武道", py:"wǔdào", pos:"N", id:"jalan seni bela diri"},
+{l:"BENDA", zh:"大師", py:"dàshī", pos:"N", id:"master, ahli besar"},
+{l:"BENDA", zh:"任務", py:"rènwù", pos:"N", id:"misi, tugas"},
+{l:"BENDA", zh:"血岩", py:"xuèyán", pos:"N", id:"bebatuan darah (nama tempat)"},
+{l:"BENDA", zh:"礦場", py:"kuàngchǎng", pos:"N", id:"area pertambangan"},
+{l:"BENDA", zh:"礦井", py:"kuàngjǐng", pos:"N", id:"sumur tambang"},
+{l:"BENDA", zh:"材料", py:"cáiliào", pos:"N", id:"bahan, material"},
+{l:"BENDA", zh:"印記", py:"yìnjì", pos:"N", id:"segel, tanda"},
+{l:"BENDA", zh:"氏族", py:"shìzú", pos:"N", id:"klan, suku keluarga"},
+{l:"BENDA", zh:"暴君", py:"bàojūn", pos:"N", id:"tiran, penguasa kejam"},
+{l:"BENDA", zh:"通緝犯", py:"tōngjīfàn", pos:"N", id:"buronan"},
+{l:"BENDA", zh:"隱居", py:"yǐnjū", pos:"N", id:"pertapaan, hidup menyepi"},
+{l:"BENDA", zh:"手續", py:"shǒuxù", pos:"N", id:"prosedur, formalitas"},
+{l:"BENDA", zh:"百獸", py:"bǎishòu", pos:"N", id:"seratus hewan, kekuatan hewani"},
+{l:"BENDA", zh:"野獸", py:"yěshòu", pos:"N", id:"binatang buas, kekuatan liar"},
+{l:"BENDA", zh:"猿猴", py:"yuánhóu", pos:"N", id:"kera besar, kera"},
+{l:"BENDA", zh:"怪物", py:"guàiwù", pos:"N", id:"monster, makhluk aneh"},
+{l:"BENDA", zh:"巨星", py:"jùxīng", pos:"N", id:"bintang raksasa, superstar"},
+{l:"BENDA", zh:"惡魔", py:"èmó", pos:"N", id:"setan, iblis"},
+{l:"BENDA", zh:"眼睛", py:"yǎnjīng", pos:"N", id:"mata"},
+{l:"BENDA", zh:"武器", py:"wǔqì", pos:"N", id:"senjata"},
+{l:"BENDA", zh:"武術", py:"wǔshù", pos:"N", id:"seni bela diri"},
+{l:"BENDA", zh:"近戰", py:"jìnzhàn", pos:"N", id:"pertempuran jarak dekat"},
+{l:"BENDA", zh:"回合", py:"huíhé", pos:"N", id:"ronde, babak pertarungan"},
+{l:"BENDA", zh:"比賽", py:"bǐsài", pos:"N", id:"perlombaan, kompetisi"},
+{l:"BENDA", zh:"百朝", py:"bǎicháo", pos:"N", id:"ratusan dinasti (nama turnamen)"},
+{l:"BENDA", zh:"冠軍", py:"guànjūn", pos:"N", id:"juara"},
+{l:"BENDA", zh:"人才", py:"réncái", pos:"N", id:"orang berbakat, talenta"},
+{l:"BENDA", zh:"新人", py:"xīnrén", pos:"N", id:"orang baru, pendatang baru"},
+{l:"BENDA", zh:"前輩", py:"qiánbèi", pos:"N", id:"senior, generasi sebelumnya"},
+{l:"BENDA", zh:"叔叔", py:"shūshu", pos:"N", id:"paman"},
+{l:"BENDA", zh:"同學", py:"tóngxué", pos:"N", id:"teman sekelas / seperguruan"},
+{l:"BENDA", zh:"隊伍", py:"duìwǔ", pos:"N", id:"tim, regu"},
+{l:"BENDA", zh:"採礦隊", py:"cǎikuàng duì", pos:"N", id:"regu penambang"},
+{l:"BENDA", zh:"道教", py:"dàojiào", pos:"N", id:"agama Tao, Taoisme"},
+{l:"BENDA", zh:"大荒經", py:"dà huāng jīng", pos:"N", id:"kitab besar tandus (judul kitab)"},
+{l:"BENDA", zh:"荒魔眼", py:"huāng mó yǎn", pos:"N", id:"mata iblis tandus"},
+{l:"BENDA", zh:"種子", py:"zhǒngzǐ", pos:"N", id:"benih, biji"},
+{l:"BENDA", zh:"壓力", py:"yālì", pos:"N", id:"tekanan, beban"},
+{l:"BENDA", zh:"殺戮", py:"shālù", pos:"N", id:"pembantaian, kekuatan membunuh"},
+{l:"BENDA", zh:"力量", py:"lìliàng", pos:"N", id:"kekuatan, tenaga"},
+{l:"BENDA", zh:"強度", py:"qiángdù", pos:"N", id:"intensitas, kekuatan"},
+{l:"BENDA", zh:"開始", py:"kāishǐ", pos:"N", id:"awal, permulaan"},
+{l:"BENDA", zh:"月", py:"yuè", pos:"N", id:"bulan"},
+{l:"BENDA", zh:"天", py:"tiān", pos:"N", id:"hari, langit"},
+{l:"BENDA", zh:"差別", py:"chābié", pos:"N", id:"perbedaan"},
+{l:"BENDA", zh:"可能", py:"kěnéng", pos:"N", id:"kemungkinan"},
+{l:"BENDA", zh:"機會", py:"jīhuì", pos:"N", id:"kesempatan, peluang"},
+{l:"BENDA", zh:"過錯", py:"guòcuò", pos:"N", id:"kesalahan, kekeliruan"},
+{l:"BENDA", zh:"補償", py:"bǔcháng", pos:"N", id:"kompensasi, penebusan"},
+{l:"BENDA", zh:"消息", py:"xiāoxi", pos:"N", id:"berita, kabar"},
+{l:"BENDA", zh:"安寧", py:"ānníng", pos:"N", id:"ketenangan, kedamaian"},
+{l:"BENDA", zh:"勝利", py:"shènglì", pos:"N", id:"kemenangan"},
+{l:"BENDA", zh:"戰鬥", py:"zhàndòu", pos:"N", id:"pertarungan, pertempuran"},
+{l:"BENDA", zh:"處境", py:"chǔjìng", pos:"N", id:"situasi, kondisi"},
+{l:"BENDA", zh:"策略", py:"cèlüè", pos:"N", id:"strategi, taktik"},
+{l:"BENDA", zh:"指導", py:"zhǐdǎo", pos:"N", id:"bimbingan, petunjuk"},
+{l:"BENDA", zh:"聲明", py:"shēngmíng", pos:"N", id:"pernyataan, deklarasi"},
+{l:"BENDA", zh:"旅途", py:"lǚtú", pos:"N", id:"perjalanan"},
+{l:"BENDA", zh:"方向", py:"fāngxiàng", pos:"N", id:"arah, tujuan"},
+{l:"BENDA", zh:"準備", py:"zhǔnbèi", pos:"N", id:"persiapan"},
+{l:"BENDA", zh:"警戒", py:"jǐngjiè", pos:"N", id:"kewaspadaan, siaga"},
+{l:"BENDA", zh:"入口", py:"rùkǒu", pos:"N", id:"pintu masuk"},
+{l:"BENDA", zh:"年資", py:"niánzī", pos:"N", id:"masa bakti, senioritas"},
 
-// ── MISI ──────────────────────────────────────────────────────────────────────
-{l:"MISI",zh:"你們四人將分別代表天地四大宮殿執行各自的任務",id:"Kalian berempat akan masing-masing mewakili empat istana besar langit dan bumi untuk menjalankan tugasnya"},
-{l:"MISI",zh:"具體任務內容，她會向你解釋的",        id:"Rincian misi, dia yang akan menjelaskan kepadamu"},
-{l:"MISI",zh:"這次依然由歡歡負責",                 id:"Kali ini tetap Huanhuan yang bertanggung jawab"},
-{l:"MISI",zh:"這件事一定會順利完成",               id:"Urusan ini pasti akan selesai dengan lancar"},
-{l:"MISI",zh:"執行任務期間，你必須服從我的命令",    id:"Selama menjalankan misi, kamu harus mematuhi perintahku"},
-{l:"MISI",zh:"我曾帶領團隊對這個教派進行過不下十次的考察",id:"Aku pernah memimpin tim melakukan investigasi ke perguruan ini tidak kurang dari sepuluh kali"},
-{l:"MISI",zh:"經驗是你們這些新手無法比擬的",        id:"Pengalaman adalah sesuatu yang tidak bisa dibandingkan oleh pemula seperti kalian"},
-{l:"MISI",zh:"早點去，早點回來",                   id:"Pergi lebih awal, kembali lebih awal"},
-{l:"MISI",zh:"祝您旅途平安",                       id:"Semoga perjalananmu selamat"},
-{l:"MISI",zh:"這會影響任務嗎？",                   id:"Apakah ini akan mempengaruhi misi?"},
-{l:"MISI",zh:"血岩之地",                           id:"Tanah Batu Darah / Blood Rock Land",note:"lokasi berbahaya dalam drama"},
-{l:"MISI",zh:"這裡位於幾個超級教派的交會處",        id:"Tempat ini berada di persimpangan beberapa perguruan super"},
-{l:"MISI",zh:"這是一片無人區",                     id:"Ini adalah zona tanpa tuan / wilayah tak bertuan"},
-{l:"MISI",zh:"進入血岩之地後，不要放鬆警戒",        id:"Setelah memasuki Tanah Batu Darah, jangan longgarkan kewaspadaan"},
-{l:"MISI",zh:"多年來一直生活在無法無天地區的人們和勢力",id:"Orang-orang dan kekuatan yang telah hidup bertahun-tahun di wilayah tanpa hukum"},
-{l:"MISI",zh:"首先，我們來談談這項重要的任務",       id:"Pertama-tama, mari kita bicarakan misi penting ini"},
-{l:"MISI",zh:"我們來這裡不就是為了幫你解決這些問題嗎？",id:"Bukankah kami datang ke sini justru untuk membantu menyelesaikan masalah-masalah ini?"},
-{l:"MISI",zh:"宗主察覺到了",                       id:"Ketua sekte menyadarinya / merasakannya"},
-{l:"MISI",zh:"血岩之地將會出現稀有珍貴的材料",      id:"Di Tanah Batu Darah akan muncul material langka dan berharga"},
-{l:"MISI",zh:"如果你能把這件物品帶回元門的話",       id:"Jika kamu bisa membawa barang ini kembali ke Yuanmen"},
-{l:"MISI",zh:"火晶魔猿",                           id:"Monyet Iblis Kristal Api",note:"nama monster di Blood Rock Land"},
-{l:"MISI",zh:"他們開始頻繁地騷擾我們的採礦隊",      id:"Mereka mulai sering mengganggu tim penambang kami"},
-{l:"MISI",zh:"這種怪物極難對付",                   id:"Monster jenis ini sangat sulit dihadapi"},
-{l:"MISI",zh:"總是成群結隊",                       id:"Selalu bergerak dalam kelompok / gerombolan"},
-{l:"MISI",zh:"為了擺脫它們，事情沒那麼簡單",        id:"Untuk menyingkirkan mereka, urusannya tidak sesederhana itu"},
+// ===== JURUS (nama jurus / teknik / kekuatan) =====
+{l:"JURUS", zh:"青龍", py:"qīnglóng", pos:"N", id:"Naga Biru (jurus/transformasi)"},
+{l:"JURUS", zh:"蒼龍", py:"cānglóng", pos:"N", id:"Naga Langit / Naga Hijau Tua"},
+{l:"JURUS", zh:"變身術", py:"biànshēn shù", pos:"N", id:"teknik transformasi tubuh"},
+{l:"JURUS", zh:"蒼龍之咬", py:"cānglóng zhī yǎo", pos:"N", id:"Gigitan Naga Langit (serangan)"},
+{l:"JURUS", zh:"巨星拳", py:"jùxīng quán", pos:"N", id:"Tinju Bintang Raksasa"},
+{l:"JURUS", zh:"荒蕪魔眼", py:"huāngwú mó yǎn", pos:"N", id:"Mata Iblis Tandus"},
+{l:"JURUS", zh:"荒涼魔眼", py:"huāngliáng mó yǎn", pos:"N", id:"Mata Iblis Gersang"},
+{l:"JURUS", zh:"百獸之力", py:"bǎishòu zhī lì", pos:"N", id:"Kekuatan Seratus Hewan"},
+{l:"JURUS", zh:"野獸之力", py:"yěshòu zhī lì", pos:"N", id:"Kekuatan Binatang Buas"},
+{l:"JURUS", zh:"魔封印", py:"mó fēngyìn", pos:"N", id:"Segel Iblis (teknik segel)"},
+{l:"JURUS", zh:"魔封氏族", py:"mó fēng shìzú", pos:"N", id:"Klan Segel Iblis"},
+{l:"JURUS", zh:"魔印", py:"mó yìn", pos:"N", id:"segel iblis, stempel setan"},
+{l:"JURUS", zh:"大荒經", py:"dà huāng jīng", pos:"N", id:"Kitab Besar Tandus"},
+{l:"JURUS", zh:"近戰能力", py:"jìnzhàn nénglì", pos:"N", id:"kemampuan bertarung jarak dekat"},
+{l:"JURUS", zh:"七涅槃境", py:"qī nièpán jìng", pos:"N", id:"tingkat nirwana ketujuh"},
+{l:"JURUS", zh:"培養", py:"péiyǎng", pos:"N", id:"latihan kultivasi, mengembangkan kemampuan"},
+{l:"JURUS", zh:"火晶魔猿", py:"huǒ jīng mó yuán", pos:"N", id:"Kera Iblis Kristal Api"},
+{l:"JURUS", zh:"決一死戰", py:"jué yī sǐzhàn", pos:"N", id:"pertarungan hidup-mati"},
+{l:"JURUS", zh:"四大武術", py:"sì dà wǔshù", pos:"N", id:"empat seni bela diri agung"},
+
+// ===== EKSPRESI (frasa, ungkapan pendek) =====
+{l:"EKSPRESI", zh:"讓步", py:"ràngbù", pos:"Expr", id:"mengalah, memberi konsesi"},
+{l:"EKSPRESI", zh:"找死", py:"zhǎosǐ", pos:"Expr", id:"mencari kematian, nekad"},
+{l:"EKSPRESI", zh:"言不由衷", py:"yán bù yóu zhōng", pos:"Idiom", id:"bicara tidak dari hati, munafik"},
+{l:"EKSPRESI", zh:"名副其實", py:"míng fù qí shí", pos:"Idiom", id:"sesuai nama dan kenyataan, benar-benar layak"},
+{l:"EKSPRESI", zh:"小心駛得萬年船", py:"xiǎoxīn shǐ dé wàn nián chuán", pos:"Proverb", id:"kehati-hatian membawa keselamatan jangka panjang"},
+{l:"EKSPRESI", zh:"放鬆警戒", py:"fàngsōng jǐngjiè", pos:"Expr", id:"mengendurkan kewaspadaan"},
+{l:"EKSPRESI", zh:"毫髮無傷", py:"háofà wúshāng", pos:"Idiom", id:"tidak terluka sedikit pun"},
+{l:"EKSPRESI", zh:"請指教", py:"qǐng zhǐjiào", pos:"Expr", id:"mohon petunjuk / bimbingan"},
+{l:"EKSPRESI", zh:"長話短說", py:"cháng huà duǎn shuō", pos:"Idiom", id:"singkat kata, langsung ke inti"},
+{l:"EKSPRESI", zh:"喜憂參半", py:"xǐ yōu cān bàn", pos:"Idiom", id:"setengah gembira setengah khawatir"},
+{l:"EKSPRESI", zh:"讓他遭受損失", py:"ràng tā zāoshòu sǔnshī", pos:"Expr", id:"buat dia menderita kerugian"},
+{l:"EKSPRESI", zh:"打破十回合", py:"dǎpò shí huíhé", pos:"Expr", id:"melewati sepuluh ronde"},
+{l:"EKSPRESI", zh:"好小夥", py:"hǎo xiǎohuǒ", pos:"Expr", id:"anak muda yang hebat, bravo!"},
+{l:"EKSPRESI", zh:"既然如此", py:"jìrán rúcǐ", pos:"Expr", id:"kalau begitu, jika memang demikian"},
+{l:"EKSPRESI", zh:"放心", py:"fàngxīn", pos:"Expr", id:"tenang saja, jangan khawatir"},
+{l:"EKSPRESI", zh:"真是巧合", py:"zhēnshi qiǎohé", pos:"Expr", id:"sungguh kebetulan"},
+{l:"EKSPRESI", zh:"不可能", py:"bù kěnéng", pos:"Expr", id:"tidak mungkin"},
+{l:"EKSPRESI", zh:"住口", py:"zhùkǒu", pos:"Expr", id:"tutup mulut!, diam!"},
+{l:"EKSPRESI", zh:"請勿打擾", py:"qǐng wù dǎrǎo", pos:"Expr", id:"mohon jangan diganggu"},
+{l:"EKSPRESI", zh:"早點去早點回", py:"zǎo diǎn qù zǎo diǎn huí", pos:"Expr", id:"pergi lebih awal, kembali lebih awal"},
+{l:"EKSPRESI", zh:"祝您旅途平安", py:"zhù nín lǚtú píng'ān", pos:"Expr", id:"semoga perjalanan Anda aman"},
+{l:"EKSPRESI", zh:"對不起", py:"duìbuqǐ", pos:"Expr", id:"maaf, minta maaf"},
+{l:"EKSPRESI", zh:"立即停止", py:"lìjí tíngzhǐ", pos:"Expr", id:"berhenti segera"},
+{l:"EKSPRESI", zh:"自己人", py:"zìjǐ rén", pos:"Expr", id:"orang sendiri, kawan kita"},
+{l:"EKSPRESI", zh:"我絕不會", py:"wǒ jué bù huì", pos:"Expr", id:"saya tidak akan pernah"},
+{l:"EKSPRESI", zh:"讓我感謝", py:"ràng wǒ gǎnxiè", pos:"Expr", id:"izinkan saya berterima kasih"},
+{l:"EKSPRESI", zh:"給我一次機會", py:"gěi wǒ yī cì jīhuì", pos:"Expr", id:"beri saya satu kesempatan"},
+{l:"EKSPRESI", zh:"下個月", py:"xià gè yuè", pos:"Expr", id:"bulan depan"},
+{l:"EKSPRESI", zh:"僅僅五天", py:"jǐnjǐn wǔ tiān", pos:"Expr", id:"hanya lima hari"},
+{l:"EKSPRESI", zh:"打破紀錄", py:"dǎpò jìlù", pos:"Expr", id:"memecahkan rekor"},
 ];
 
-// ── GAME LOGIC ────────────────────────────────────────────────────────────────
-var deck=[],idx=0,cp=0,ch=0,cbv=0,toRev=[],ronde=1,rev=false,activeFilter="ALL";
+// ===========================================================
+var activeFilter="ALL", deck=[], idx=0, rev=false;
+var cp=0, ch=0, cbv=0, toRev=[], ronde=1;
+
 function getMode(){return document.querySelector('input[name="mode"]:checked').value;}
-function shuffle(a){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=b[i];b[i]=b[j];b[j]=t;}return b;}
-function setFilter(f,btn){activeFilter=f;document.querySelectorAll(".fb").forEach(function(b){b.classList.remove("on");});btn.classList.add("on");restartAll();}
-function buildDeck(src){var base=activeFilter==="ALL"?src.slice():src.filter(function(c){return c.l===activeFilter;});return shuffle(base);}
-function restartAll(){cp=0;ch=0;cbv=0;toRev=[];ronde=1;idx=0;V.forEach(function(c){delete c._h;delete c._b;});deck=buildDeck(V);document.getElementById("qv").style.display="";document.getElementById("rv").style.display="none";document.getElementById("fv3").style.display="none";document.getElementById("rb").textContent="第 1 輪";upStats();showCard();}
-function nextRonde(){ronde++;deck=shuffle(toRev.slice());toRev=[];idx=0;document.getElementById("rv").style.display="none";document.getElementById("qv").style.display="";document.getElementById("rb").textContent="第 "+ronde+" 輪";upStats();showCard();}
+
+function shuffle(a){
+  var arr=a.slice();
+  for(var i=arr.length-1;i>0;i--){
+    var j=Math.floor(Math.random()*(i+1));
+    var t=arr[i];arr[i]=arr[j];arr[j]=t;
+  }
+  return arr;
+}
+
+function setFilter(f,btn){
+  activeFilter=f;
+  document.querySelectorAll(".fb").forEach(function(b){b.classList.remove("on");});
+  btn.classList.add("on");
+  restartAll();
+}
+
+function buildDeck(source){
+  var base=activeFilter==="ALL"?source.slice():source.filter(function(c){return c.l===activeFilter;});
+  return shuffle(base);
+}
+
+function restartAll(){
+  cp=0;ch=0;cbv=0;toRev=[];ronde=1;idx=0;
+  V.forEach(function(c){delete c._h;delete c._b;});
+  deck=buildDeck(V);
+  document.getElementById("qv").style.display="";
+  document.getElementById("rv").style.display="none";
+  document.getElementById("fv3").style.display="none";
+  document.getElementById("rb").textContent="Ronde 1";
+  upStats();showCard();
+}
+
+function nextRonde(){
+  ronde++;
+  deck=shuffle(toRev.slice());toRev=[];idx=0;
+  document.getElementById("rv").style.display="none";
+  document.getElementById("qv").style.display="";
+  document.getElementById("rb").textContent="Ronde "+ronde;
+  upStats();showCard();
+}
+
 function showCard(){
-  rev=false;var c=deck[idx],cfg=LCFG[c.l],mode=getMode();
+  rev=false;
+  var c=deck[idx];
+  var cfg=LCFG[c.l];
+  var mode=getMode();
   document.getElementById("card").style.setProperty("--acc",cfg.acc);
   document.getElementById("cn").textContent="#"+(idx+1);
-  var ctb=document.getElementById("ctb");ctb.textContent=cfg.label;ctb.style.background=cfg.bg;ctb.style.color=cfg.fg;
+  var ctb=document.getElementById("ctb");
+  ctb.textContent=cfg.label;ctb.style.background=cfg.bg;ctb.style.color=cfg.fg;
+
   if(mode==="zh"){
-    document.getElementById("front-zh").textContent=c.zh;document.getElementById("front-zh").style.display="";document.getElementById("front-id").style.display="none";
-    document.getElementById("ans-zh-wrap").style.display="";document.getElementById("ans-id-wrap").style.display="none";
+    document.getElementById("front-zh").style.display="";
+    document.getElementById("front-id").style.display="none";
+    document.getElementById("zh-disp").textContent=c.zh;
+    document.getElementById("zh-hint").textContent=c.pos?c.pos+" — artinya?":"artinya?";
+    document.getElementById("ans-zh-wrap").style.display="";
+    document.getElementById("ans-id-wrap").style.display="none";
+    document.getElementById("ans-py").textContent=c.py;
     document.getElementById("ans-id").textContent=c.id;
+    document.getElementById("ans-pos").textContent=c.pos||"";
   } else {
-    document.getElementById("front-id").textContent=c.id;document.getElementById("front-id").style.display="";document.getElementById("front-zh").style.display="none";
-    document.getElementById("ans-zh-wrap").style.display="none";document.getElementById("ans-id-wrap").style.display="";
+    document.getElementById("front-zh").style.display="none";
+    document.getElementById("front-id").style.display="";
+    document.getElementById("front-id").textContent=c.id;
+    document.getElementById("ans-zh-wrap").style.display="none";
+    document.getElementById("ans-id-wrap").style.display="";
     document.getElementById("ans-zh-rev").textContent=c.zh;
+    document.getElementById("ans-py2").textContent=c.py;
   }
+
   var noteEl=document.getElementById("ans-note");
-  if(c.note){noteEl.textContent="💡 "+c.note;noteEl.style.display="";}else{noteEl.style.display="none";}
-  document.getElementById("ans").style.display="none";document.getElementById("tap").style.display="";document.getElementById("ba").style.display="none";document.getElementById("card").className="card";
+  if(c.note){noteEl.textContent="💡 "+c.note;noteEl.style.display="";}
+  else{noteEl.style.display="none";}
+
+  document.getElementById("ans").style.display="none";
+  document.getElementById("tap").style.display="";
+  document.getElementById("ba").style.display="none";
+  document.getElementById("card").className="card";
   document.getElementById("ctr").textContent=(idx+1)+"/"+deck.length;
-  var pct=Math.round(idx/deck.length*100);document.getElementById("pb").style.width=pct+"%";
-  document.getElementById("pl").textContent=idx+" 完成";document.getElementById("pr").textContent=deck.length+" 句";
+  var pct=Math.round(idx/deck.length*100);
+  document.getElementById("pb").style.width=pct+"%";
+  document.getElementById("pl").textContent=idx+" selesai";
+  document.getElementById("pr").textContent=deck.length+" kartu";
 }
-function reveal(){if(rev)return;rev=true;document.getElementById("ans").style.display="";document.getElementById("tap").style.display="none";document.getElementById("ba").style.display="";document.getElementById("card").className="card done";}
-function rate(r){var c=deck[idx];if(r===2)cp++;else if(r===1){ch++;c._h=(c._h||0)+1;toRev.push(c);}else{cbv++;c._b=(c._b||0)+1;toRev.push(c);}upStats();idx++;if(idx>=deck.length){showResult();return;}showCard();}
-function upStats(){document.getElementById("sp").textContent=cp;document.getElementById("sh").textContent=ch;document.getElementById("sb").textContent=cbv;}
+
+function reveal(){
+  if(rev)return;rev=true;
+  document.getElementById("ans").style.display="";
+  document.getElementById("tap").style.display="none";
+  document.getElementById("ba").style.display="";
+  document.getElementById("card").className="card done";
+}
+
+function rate(r){
+  var c=deck[idx];
+  if(r===2)cp++;
+  else if(r===1){ch++;c._h=(c._h||0)+1;toRev.push(c);}
+  else{cbv++;c._b=(c._b||0)+1;toRev.push(c);}
+  upStats();idx++;
+  if(idx>=deck.length){showResult();return;}
+  showCard();
+}
+
+function upStats(){
+  document.getElementById("sp").textContent=cp;
+  document.getElementById("sh").textContent=ch;
+  document.getElementById("sb").textContent=cbv;
+}
+
 function showResult(){
-  document.getElementById("pb").style.width="100%";document.getElementById("qv").style.display="none";
+  document.getElementById("pb").style.width="100%";
+  document.getElementById("qv").style.display="none";
   if(toRev.length===0){document.getElementById("fv3").style.display="";return;}
-  document.getElementById("rv").style.display="";document.getElementById("rp").textContent=cp;document.getElementById("rh").textContent=ch;document.getElementById("rbb").textContent=cbv;
+  document.getElementById("rv").style.display="";
+  document.getElementById("rp").textContent=cp;
+  document.getElementById("rh").textContent=ch;
+  document.getElementById("rbb").textContent=cbv;
   var pct=Math.round(cp/deck.length*100);
   document.getElementById("ri2").textContent=pct>=90?"🏆":pct>=70?"🌟":pct>=50?"💪":"😤";
-  document.getElementById("rt").textContent="第 "+ronde+" 輪完成！";
-  document.getElementById("rs").textContent=pct>=90?"幾乎完美！還剩 "+toRev.length+" 句。":pct>=70?"不錯！還有 "+toRev.length+" 句需要複習。":"加油！"+toRev.length+" 句等你拿下。";
-  document.getElementById("nb").textContent="複習 "+toRev.length+" 句不會的";
+  document.getElementById("rt").textContent="Selesai Ronde "+ronde+"!";
+  document.getElementById("rs").textContent=
+    pct>=90?"Hampir sempurna! "+toRev.length+" kata tersisa.":
+    pct>=70?"Bagus! "+toRev.length+" kata perlu diulang.":
+    "Semangat! "+toRev.length+" kata menunggumu.";
+  document.getElementById("nb").textContent="Ulangi "+toRev.length+" kata yang belum";
   var rl=document.getElementById("rl");rl.innerHTML="";
-  var bl=toRev.filter(function(v){return (v._b||0)>0;});
-  if(bl.length===0){rl.innerHTML="<div style='padding:10px 12px;font-size:12px;color:#9d8fc4;text-align:center'>沒有難倒你的 🎉</div>";}
-  else{bl.forEach(function(v){var d=document.createElement("div");d.className="ri";d.innerHTML="<span class='ri-zh'>"+v.zh+"</span><span class='ri-score'>✗"+(v._b||0)+"</span>";rl.appendChild(d);});document.getElementById("rlw").style.display="";}
+  var belumList=toRev.filter(function(v){return (v._b||0)>0;});
+  if(belumList.length===0){
+    rl.innerHTML="<div style='padding:10px 12px;font-size:12px;color:#8a8478;text-align:center'>Tidak ada yang sulit 🎉</div>";
+  } else {
+    belumList.forEach(function(v){
+      var d=document.createElement("div");d.className="ri";
+      d.innerHTML="<span class='ri-zh'>"+v.zh+"</span><span class='ri-info'>"+v.py+" — "+v.id+"</span><span class='ri-score'>✗"+(v._b||0)+"</span>";
+      rl.appendChild(d);
+    });
+    document.getElementById("rlw").style.display="";
+  }
 }
-document.querySelectorAll('input[name="mode"]').forEach(function(r){r.addEventListener("change",function(){if(!rev)showCard();});});
+
+document.querySelectorAll('input[name="mode"]').forEach(function(r){
+  r.addEventListener("change",function(){if(!rev)showCard();});
+});
+
 restartAll();
 </script>
 </body>
