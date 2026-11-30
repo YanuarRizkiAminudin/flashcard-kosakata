@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>來！學華語 — 教師手冊</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#eef2f7;font-family:"DM Sans",sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px 12px 40px;}
+#app{width:100%;max-width:540px;}
+h1{font-size:15px;font-weight:700;color:#1a1814;text-align:center;margin-bottom:3px;}
+.sub{font-size:12px;color:#8a8478;text-align:center;margin-bottom:10px;}
+.mode-sw{display:flex;background:#fff;border:1px solid #e8e4dc;border-radius:99px;padding:3px;gap:2px;margin-bottom:10px;}
+.mode-sw label{flex:1;text-align:center;font-size:11px;font-weight:600;cursor:pointer;padding:6px 8px;border-radius:99px;color:#8a8478;transition:all .2s;user-select:none;}
+.mode-sw input[type=radio]{display:none;}
+.mode-sw input[type=radio]:checked+label{background:linear-gradient(135deg,#0891b2,#0e7490);color:#fff;box-shadow:0 2px 8px rgba(8,145,178,.3);}
+.filters{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-bottom:8px;}
+.fb{padding:5px 11px;border-radius:99px;border:1px solid #e8e4dc;background:#fff;color:#8a8478;font-size:11px;font-weight:600;cursor:pointer;transition:all .15s;}
+.fb:hover{border-color:#0891b2;color:#0891b2;}
+.fb.on{background:#0891b2;color:#fff;border-color:#0891b2;}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;}
+.badge{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:3px 11px;border-radius:99px;background:#ecfeff;color:#0891b2;}
+.ctr{font-size:13px;color:#8a8478;}
+.pbar-bg{height:4px;background:#e8e4dc;border-radius:99px;margin-bottom:.4rem;}
+.pbar{height:4px;background:linear-gradient(90deg,#0891b2,#0e7490);border-radius:99px;transition:width .4s;}
+.plabels{display:flex;justify-content:space-between;font-size:11px;color:#8a8478;margin-bottom:.7rem;}
+.pills{display:flex;gap:6px;margin-bottom:.8rem;}
+.pill{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;padding:6px 4px;border-radius:99px;border:1px solid;font-size:12px;font-weight:500;}
+.pl-p{background:#f0fdf4;border-color:#86efac;color:#15803d;}
+.pl-h{background:#fef3e2;border-color:#f5c97a;color:#a05c00;}
+.pl-b{background:#fff1f2;border-color:#fca5a5;color:#dc2626;}
+.dot{width:6px;height:6px;border-radius:50%;display:inline-block;}
+.dp{background:#15803d;}.dh{background:#a05c00;}.db{background:#dc2626;}
+.card{background:#fff;border:1px solid #e8e4dc;border-radius:20px;box-shadow:0 4px 20px rgba(8,145,178,.08);min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.6rem 1.4rem;margin-bottom:.8rem;cursor:pointer;position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s;}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--acc,linear-gradient(90deg,#0891b2,#0e7490));}
+.card:hover:not(.done){transform:translateY(-2px);box-shadow:0 8px 28px rgba(8,145,178,.15);}
+.card-badges{display:flex;gap:6px;margin-bottom:.8rem;flex-wrap:wrap;justify-content:center;}
+.card-num{font-size:10px;font-weight:600;color:#a0aec0;background:#f7f8fa;border:1px solid #e8e4dc;border-radius:99px;padding:2px 8px;}
+.cat-badge{font-size:10px;font-weight:700;border-radius:99px;padding:2px 10px;}
+.zh-display{font-family:"Noto Serif TC",serif;font-weight:700;color:#1a1814;text-align:center;line-height:1.4;width:100%;}
+.zh-hint{font-size:12px;color:#b0a8c4;text-align:center;margin-top:6px;}
+.id-front{font-size:15px;font-weight:600;color:#1a1814;text-align:center;line-height:1.65;width:100%;background:#ecfeff;border:1.5px solid #a5f3fc;border-radius:12px;padding:12px 14px;}
+.tap{font-size:12px;color:#b0a8c4;margin-top:1rem;display:flex;align-items:center;gap:5px;}
+.ans{margin-top:.8rem;width:100%;animation:fup .25s ease;}
+@keyframes fup{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+.dl{width:36px;height:1px;background:#e8e4dc;margin:0 auto .7rem;}
+.atag{font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#b0a8c4;margin-bottom:4px;text-align:center;}
+.ans-box{background:#ecfeff;border:1.5px solid #a5f3fc;border-radius:12px;padding:12px 16px;width:100%;text-align:center;}
+.ans-py{font-size:18px;font-weight:700;color:#0891b2;margin-bottom:4px;}
+.ans-id{font-size:14px;font-weight:600;color:#1a1814;margin-bottom:4px;}
+.ans-pos{font-size:11px;color:#8a8478;font-style:italic;}
+.ans-zh-rev{font-family:"Noto Serif TC",serif;font-weight:700;color:#1a1814;text-align:center;background:#ecfeff;border:1.5px solid #a5f3fc;border-radius:12px;padding:12px 16px;width:100%;line-height:1.5;}
+.ans-note{font-size:11px;color:#a05c00;background:#fef3e2;border-radius:8px;padding:6px 12px;margin-top:8px;font-style:italic;text-align:center;}
+.btnrow{display:flex;gap:7px;margin-bottom:.7rem;}
+.cb{flex:1;padding:10px 5px;border-radius:13px;border:1.5px solid;font-family:"DM Sans",sans-serif;font-size:11px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:all .14s;}
+.cb-ico{font-size:17px;}.cb-sub{font-size:9px;font-weight:500;opacity:.7;}
+.cb-p{background:#f0fdf4;border-color:#86efac;color:#15803d;}.cb-p:hover{background:#dcfce7;}
+.cb-h{background:#fef3e2;border-color:#f5c97a;color:#a05c00;}.cb-h:hover{background:#fde8c2;}
+.cb-b{background:#fff1f2;border-color:#fca5a5;color:#dc2626;}.cb-b:hover{background:#fee2e2;}
+.res{text-align:center;padding:.8rem 0;}
+.res-ico{font-size:52px;margin-bottom:.7rem;}
+.res-title{font-size:20px;font-weight:700;color:#1a1814;margin-bottom:.3rem;}
+.res-sub{font-size:13px;color:#8a8478;margin-bottom:1.2rem;line-height:1.6;}
+.srow{display:flex;gap:7px;margin-bottom:1.2rem;}
+.sbox{flex:1;padding:10px 5px;border-radius:13px;border:1px solid;text-align:center;}
+.sn{font-size:22px;font-weight:700;}.sl{font-size:10px;margin-top:2px;font-weight:500;}
+.sbp{background:#f0fdf4;border-color:#86efac;color:#15803d;}
+.sbh{background:#fef3e2;border-color:#f5c97a;color:#a05c00;}
+.sbb{background:#fff1f2;border-color:#fca5a5;color:#dc2626;}
+.rlist-wrap{text-align:left;margin-bottom:1rem;}
+.rlist-ttl{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#8a8478;margin-bottom:6px;}
+.rlist{border:1px solid #e8e4dc;border-radius:13px;overflow:hidden;max-height:200px;overflow-y:auto;}
+.ri{display:flex;align-items:flex-start;gap:8px;padding:8px 12px;border-bottom:1px solid #f0f0f0;background:#fff;}
+.ri:last-child{border-bottom:none;}
+.ri-zh{font-family:"Noto Serif TC",serif;font-size:14px;font-weight:700;color:#0891b2;min-width:50px;}
+.ri-info{flex:1;font-size:12px;color:#374151;}
+.ri-score{font-size:10px;font-weight:700;border-radius:99px;padding:2px 7px;background:#fff1f2;color:#dc2626;flex-shrink:0;}
+.btnbig{width:100%;padding:13px;border-radius:13px;font-family:"DM Sans",sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:opacity .2s;margin-bottom:8px;border:none;}
+.btn-teal{background:linear-gradient(135deg,#0891b2,#0e7490);color:#fff;box-shadow:0 3px 10px rgba(8,145,178,.25);}
+.btn-teal:hover{opacity:.9;}
+.btn-ghost{background:transparent;border:1.5px solid #e8e4dc!important;color:#8a8478;}
+.btn-ghost:hover{background:#ecfeff;}
+.final{text-align:center;padding:2.5rem 0;}
+</style>
+</head>
+<body>
+<div id="app">
+  <h1>📚 來！學華語 — 教師手冊</h1>
+  <p class="sub">Istilah Pedagogi · Linguistik · Grammar · Budaya · Kesalahan Umum</p>
+
+  <div style="font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#8a8478;text-align:center;margin-bottom:5px;">MODE</div>
+  <div class="mode-sw">
+    <input type="radio" name="mode" id="m-zh" value="zh" checked>
+    <label for="m-zh">🀄 Istilah → Tebak Arti</label>
+    <input type="radio" name="mode" id="m-id" value="id">
+    <label for="m-id">🔁 Arti → Tebak Istilah</label>
+  </div>
+
+  <div class="filters" id="filters">
+    <button class="fb on" onclick="setFilter('ALL',this)">Semua</button>
+    <button class="fb" onclick="setFilter('PEDAGOGI',this)">🎓 Pedagogi</button>
+    <button class="fb" onclick="setFilter('LINGUISTIK',this)">🔤 Linguistik</button>
+    <button class="fb" onclick="setFilter('GRAMMAR',this)">📐 Grammar</button>
+    <button class="fb" onclick="setFilter('KESALAHAN',this)">⚠️ Kesalahan Umum</button>
+    <button class="fb" onclick="setFilter('BUDAYA',this)">🏮 Budaya</button>
+    <button class="fb" onclick="setFilter('KALIMAT',this)">💬 Kalimat Contoh</button>
+  </div>
+
+  <div id="qv">
+    <div class="topbar"><span class="badge" id="rb">Ronde 1</span><span class="ctr" id="ctr">1/--</span></div>
+    <div class="pbar-bg"><div class="pbar" id="pb" style="width:0%"></div></div>
+    <div class="plabels"><span id="pl">0 selesai</span><span id="pr">-- kartu</span></div>
+    <div class="pills">
+      <div class="pill pl-p"><span class="dot dp"></span>&nbsp;<span id="sp">0</span>&nbsp;Paham</div>
+      <div class="pill pl-h"><span class="dot dh"></span>&nbsp;<span id="sh">0</span>&nbsp;Hampir</div>
+      <div class="pill pl-b"><span class="dot db"></span>&nbsp;<span id="sb">0</span>&nbsp;Belum</div>
+    </div>
+    <div class="card" id="card" onclick="reveal()">
+      <div class="card-badges">
+        <span class="card-num" id="cn">#1</span>
+        <span class="cat-badge" id="ctb"></span>
+      </div>
+      <div id="front-zh">
+        <div class="zh-display" id="zh-disp"></div>
+        <div class="zh-hint" id="zh-hint"></div>
+      </div>
+      <div class="id-front" id="front-id" style="display:none"></div>
+      <div class="tap" id="tap"><span>👆</span>Ketuk untuk jawaban</div>
+      <div class="ans" id="ans" style="display:none">
+        <div class="dl"></div>
+        <div id="ans-zh-wrap">
+          <div class="atag">📖 ARTI &amp; PENJELASAN</div>
+          <div class="ans-box">
+            <div class="ans-py" id="ans-py"></div>
+            <div class="ans-id" id="ans-id"></div>
+            <div class="ans-pos" id="ans-pos"></div>
+          </div>
+        </div>
+        <div id="ans-id-wrap" style="display:none">
+          <div class="atag">🀄 ISTILAH</div>
+          <div class="ans-zh-rev" id="ans-zh-rev"></div>
+          <div class="atag" style="margin-top:6px;">PINYIN</div>
+          <div style="text-align:center;font-size:15px;font-weight:700;color:#0891b2;margin-top:4px;" id="ans-py2"></div>
+        </div>
+        <div class="ans-note" id="ans-note" style="display:none"></div>
+      </div>
+    </div>
+    <div class="btnrow" id="ba" style="display:none">
+      <button class="cb cb-b" onclick="rate(0)"><span class="cb-ico">😵</span><span>Belum</span><span class="cb-sub">Ulang</span></button>
+      <button class="cb cb-h" onclick="rate(1)"><span class="cb-ico">🤔</span><span>Hampir</span><span class="cb-sub">Ulang</span></button>
+      <button class="cb cb-p" onclick="rate(2)"><span class="cb-ico">✅</span><span>Paham</span><span class="cb-sub">Lanjut</span></button>
+    </div>
+  </div>
+
+  <div id="rv" style="display:none">
+    <div class="res">
+      <div class="res-ico" id="ri2">🌟</div>
+      <div class="res-title" id="rt">Selesai Ronde 1!</div>
+      <div class="res-sub" id="rs"></div>
+      <div class="srow">
+        <div class="sbox sbp"><div class="sn" id="rp">0</div><div class="sl">Paham</div></div>
+        <div class="sbox sbh"><div class="sn" id="rh">0</div><div class="sl">Hampir</div></div>
+        <div class="sbox sbb"><div class="sn" id="rbb">0</div><div class="sl">Belum</div></div>
+      </div>
+      <div class="rlist-wrap" id="rlw" style="display:none">
+        <div class="rlist-ttl">Yang perlu diulang</div>
+        <div class="rlist" id="rl"></div>
+      </div>
+      <button class="btnbig btn-teal" id="nb" onclick="nextRonde()">Ulangi yang belum</button>
+      <button class="btnbig btn-ghost" onclick="restartAll()">Mulai dari awal</button>
+    </div>
+  </div>
+
+  <div id="fv3" style="display:none">
+    <div class="final">
+      <div style="font-size:60px;margin-bottom:1rem;">🏆</div>
+      <div style="font-size:22px;font-weight:700;color:#1a1814;margin-bottom:.5rem;">Sempurna!</div>
+      <div style="font-size:14px;color:#8a8478;margin-bottom:1.5rem;">Semua istilah dari buku guru sudah dikuasai 💪</div>
+      <button class="btnbig btn-teal" onclick="restartAll()">Ulangi dari awal</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var LCFG = {
+  PEDAGOGI:   {label:"🎓 Pedagogi",        bg:"#ecfeff",fg:"#0891b2",acc:"linear-gradient(90deg,#0891b2,#22d3ee)"},
+  LINGUISTIK: {label:"🔤 Linguistik",      bg:"#f0fdf4",fg:"#15803d",acc:"linear-gradient(90deg,#15803d,#4ade80)"},
+  GRAMMAR:    {label:"📐 Grammar",          bg:"#f5f3ff",fg:"#7c3aed",acc:"linear-gradient(90deg,#7c3aed,#a855f7)"},
+  KESALAHAN:  {label:"⚠️ Kesalahan Umum",  bg:"#fef2f2",fg:"#dc2626",acc:"linear-gradient(90deg,#dc2626,#f87171)"},
+  BUDAYA:     {label:"🏮 Budaya",           bg:"#fef3e2",fg:"#b45309",acc:"linear-gradient(90deg,#b45309,#f59e0b)"},
+  KALIMAT:    {label:"💬 Kalimat Contoh",   bg:"#fdf4ff",fg:"#9333ea",acc:"linear-gradient(90deg,#9333ea,#c084fc)"},
+};
+
+var V = [
+// ══════════════════════════════════════════════════════════
+// ISTILAH PEDAGOGI — metode dan konsep pengajaran
+// ══════════════════════════════════════════════════════════
+{l:"PEDAGOGI",zh:"學習目標",py:"xuéxí mùbiāo",pos:"N",id:"tujuan pembelajaran — apa yang bisa dilakukan siswa setelah belajar",note:"Setiap lesson punya tema dan learning objectives"},
+{l:"PEDAGOGI",zh:"暖身活動",py:"nuǎnshēn huódòng",pos:"N",id:"warming-up activity — aktivitas pembuka untuk memperkenalkan topik lesson"},
+{l:"PEDAGOGI",zh:"課文教學",py:"kèwén jiāoxué",pos:"N",id:"text/dialogue teaching — mengajarkan dialog utama lesson"},
+{l:"PEDAGOGI",zh:"語法教學",py:"yǔfǎ jiāoxué",pos:"N",id:"grammar teaching — mengajarkan pola tata bahasa"},
+{l:"PEDAGOGI",zh:"詞彙教學",py:"cíhuì jiāoxué",pos:"N",id:"vocabulary teaching — mengajarkan kosakata baru"},
+{l:"PEDAGOGI",zh:"綜合活動",py:"zōnghé huódòng",pos:"N",id:"integrated activities — kegiatan menggabungkan semua skill (membaca, menulis, berbicara, mendengar)"},
+{l:"PEDAGOGI",zh:"課文補充教學",py:"kèwén bǔchōng jiāoxué",pos:"N",id:"supplementary text teaching — materi tambahan untuk latihan ekstra"},
+{l:"PEDAGOGI",zh:"語音教學",py:"yǔyīn jiāoxué",pos:"N",id:"phonetics teaching — mengajarkan sistem bunyi dan pelafalan"},
+{l:"PEDAGOGI",zh:"建議流程",py:"jiànyì liúchéng",pos:"N",id:"suggested teaching flow — urutan langkah pengajaran yang direkomendasikan"},
+{l:"PEDAGOGI",zh:"螺旋往上",py:"luóxuán wǎng shàng",pos:"N",id:"spiral learning — konsep pengajaran di mana materi lama diulang dan diperluas ke materi baru secara bertahap"},
+{l:"PEDAGOGI",zh:"由上而下",py:"yóu shàng ér xià",pos:"",id:"top-down — pendekatan mengajar dari kalimat/konteks dulu, baru kata per kata (bukan sebaliknya)"},
+{l:"PEDAGOGI",zh:"以句子為基礎",py:"yǐ jùzi wéi jīchǔ",pos:"",id:"sentence-based — mengajar kosakata dalam konteks kalimat, bukan terpisah"},
+{l:"PEDAGOGI",zh:"搭配情境",py:"dāpèi qíngjìng",pos:"",id:"with context — mengajar dengan situasi nyata atau gambar untuk mendukung pemahaman"},
+{l:"PEDAGOGI",zh:"代換練習",py:"dàihuàn liànxí",pos:"N",id:"substitution drill — latihan mengganti satu bagian kalimat untuk memperkuat pola grammar"},
+{l:"PEDAGOGI",zh:"角色扮演",py:"juésè bànyǎn",pos:"N",id:"role play — simulasi percakapan dengan peran tertentu"},
+{l:"PEDAGOGI",zh:"分組練習",py:"fēnzǔ liànxí",pos:"N",id:"group practice — latihan berpasangan atau berkelompok"},
+{l:"PEDAGOGI",zh:"領讀",py:"lǐng dú",pos:"V",id:"lead reading — guru memimpin siswa membaca bersama-sama"},
+{l:"PEDAGOGI",zh:"複誦",py:"fùsòng",pos:"V",id:"repeat/choral response — siswa mengulangi setelah guru"},
+{l:"PEDAGOGI",zh:"糾正發音",py:"jiūzhèng fāyīn",pos:"",id:"correct pronunciation — membenarkan pelafalan siswa"},
+{l:"PEDAGOGI",zh:"提問範例",py:"tíwèn fànlì",pos:"N",id:"example questions — contoh pertanyaan yang bisa diajukan guru ke siswa"},
+{l:"PEDAGOGI",zh:"聽力練習",py:"tīnglì liànxí",pos:"N",id:"listening exercise — latihan mendengarkan"},
+{l:"PEDAGOGI",zh:"任務型活動",py:"rènwù xíng huódòng",pos:"N",id:"task-based activity — kegiatan berbasis tugas nyata untuk meningkatkan kemampuan mendengar dan berbicara"},
+{l:"PEDAGOGI",zh:"真實材料",py:"zhēnshí cáiliào",pos:"N",id:"authentic materials — bahan asli seperti kartu nama, kalender, poster untuk melatih kemampuan membaca"},
+{l:"PEDAGOGI",zh:"字卡",py:"zì kǎ",pos:"N",id:"character cards — kartu flash dengan karakter Mandarin"},
+{l:"PEDAGOGI",zh:"圖卡",py:"tú kǎ",pos:"N",id:"picture cards — kartu gambar untuk membantu pemahaman"},
+{l:"PEDAGOGI",zh:"詞卡",py:"cí kǎ",pos:"N",id:"vocabulary cards — kartu kosakata"},
+{l:"PEDAGOGI",zh:"筆順",py:"bǐshùn",pos:"N",id:"stroke order — urutan goresan yang benar saat menulis karakter Mandarin"},
+{l:"PEDAGOGI",zh:"習寫漢字",py:"xí xiě Hànzì",pos:"",id:"character writing practice — latihan menulis karakter Mandarin"},
+{l:"PEDAGOGI",zh:"錄音檔",py:"lùyīn dǎng",pos:"N",id:"audio recording file — file rekaman untuk latihan mendengarkan"},
+{l:"PEDAGOGI",zh:"測驗卷",py:"cèyàn juàn",pos:"N",id:"quiz/test paper — lembar ujian"},
+{l:"PEDAGOGI",zh:"參考解答",py:"cānkǎo jiědá",pos:"N",id:"reference answers — kunci jawaban sebagai referensi"},
+{l:"PEDAGOGI",zh:"聽辨聲調",py:"tīng biàn shēngdiào",pos:"",id:"tone discrimination listening — latihan membedakan nada dengan mendengarkan"},
+{l:"PEDAGOGI",zh:"聽辨字詞",py:"tīng biàn zìcí",pos:"",id:"character/word discrimination listening — latihan membedakan karakter atau kata dengan mendengarkan"},
+{l:"PEDAGOGI",zh:"課文理解",py:"kèwén lǐjiě",pos:"N",id:"text comprehension — pemahaman isi dialog/teks lesson"},
+{l:"PEDAGOGI",zh:"重組練習",py:"chóngzǔ liànxí",pos:"N",id:"rearrangement exercise — latihan menyusun kembali kata/kalimat yang diacak"},
+{l:"PEDAGOGI",zh:"配對練習",py:"pèiduì liànxí",pos:"N",id:"matching exercise — latihan mencocokkan (tanya-jawab)"},
+{l:"PEDAGOGI",zh:"看圖閱讀",py:"kàn tú yuèdú",pos:"",id:"picture-based reading — membaca kalimat berdasarkan gambar"},
+{l:"PEDAGOGI",zh:"翻譯",py:"fānyì",pos:"V/N",id:"translation — menerjemahkan; latihan translasi komprehensif"},
+{l:"PEDAGOGI",zh:"以字本位",py:"yǐ zì běnwèi",pos:"",id:"character-based approach — pendekatan mengajar yang berfokus pada karakter individual (tidak dianjurkan untuk pemula)"},
+{l:"PEDAGOGI",zh:"弹性增减",py:"tánxìng zēngjiǎn",pos:"",id:"flexible addition/reduction — guru bisa menyesuaikan materi sesuai tingkat siswa"},
+
+// ══════════════════════════════════════════════════════════
+// ISTILAH LINGUISTIK — fonetik, grammar, struktur bahasa
+// ══════════════════════════════════════════════════════════
+{l:"LINGUISTIK",zh:"聲調",py:"shēngdiào",pos:"N",id:"tonal mark — tanda nada dalam bahasa Mandarin (4 nada + nada netral)"},
+{l:"LINGUISTIK",zh:"聲母",py:"shēngmǔ",pos:"N",id:"initial consonant — konsonan awal dalam suku kata Mandarin"},
+{l:"LINGUISTIK",zh:"韻母",py:"yùnmǔ",pos:"N",id:"final/vowel — vokal atau akhiran dalam suku kata Mandarin"},
+{l:"LINGUISTIK",zh:"輕聲",py:"qīngshēng",pos:"N",id:"neutral tone — nada ringan/netral, tidak diberi tanda nada, diucapkan pendek dan ringan",note:"Contoh: 哥哥, 妹妹, 謝謝, 什麼, 您呢"},
+{l:"LINGUISTIK",zh:"變調",py:"biàndiào",pos:"N",id:"tone sandhi — perubahan nada dalam konteks tertentu",note:"不+nada4 → bú (nada2); 一 juga berubah mengikuti nada berikutnya"},
+{l:"LINGUISTIK",zh:"三聲變調",py:"sān shēng biàndiào",pos:"",id:"third tone sandhi — dua nada 3 berurutan: yang pertama berubah jadi nada 2",note:"Contoh: 你好 (nǐ hǎo dibaca ní hǎo), 我有 (wǒ yǒu dibaca wó yǒu)"},
+{l:"LINGUISTIK",zh:"不的變調",py:"bù de biàndiào",pos:"",id:"tone change of 不 — 不 biasanya nada 4; di depan nada 4 berubah jadi nada 2 (bú)",note:"不忙 bù máng; 不是 bú shì"},
+{l:"LINGUISTIK",zh:"一的變調",py:"yī de biàndiào",pos:"",id:"tone change of 一 — di depan nada 1,2,3 → nada 4 (yì); di depan nada 4/netral → nada 2 (yí)",note:"一千 yìqiān; 一個 yígè"},
+{l:"LINGUISTIK",zh:"音節",py:"yīnjié",pos:"N",id:"syllable — suku kata; setiap karakter Mandarin = satu suku kata"},
+{l:"LINGUISTIK",zh:"漢語拼音",py:"Hànyǔ Pīnyīn",pos:"N",id:"Hanyu Pinyin — sistem romanisasi resmi Mandarin"},
+{l:"LINGUISTIK",zh:"注音符號",py:"Zhùyīn Fúhào",pos:"N",id:"Bopomofo — sistem fonetik resmi Taiwan (ㄅㄆㄇㄈ)"},
+{l:"LINGUISTIK",zh:"疑問代詞",py:"yíwèn dàicí",pos:"N",id:"interrogative pronoun — kata tanya seperti 什麼, 哪裡, 誰, 幾, 多少"},
+{l:"LINGUISTIK",zh:"陳述句",py:"chénshù jù",pos:"N",id:"declarative sentence — kalimat pernyataan (bukan pertanyaan)"},
+{l:"LINGUISTIK",zh:"疑問句",py:"yíwèn jù",pos:"N",id:"interrogative sentence — kalimat tanya"},
+{l:"LINGUISTIK",zh:"否定句",py:"fǒudìng jù",pos:"N",id:"negative sentence — kalimat negatif menggunakan 不 atau 沒"},
+{l:"LINGUISTIK",zh:"副詞",py:"fùcí",pos:"N",id:"adverb — kata keterangan; dalam Mandarin selalu di antara subjek dan verba",note:"Contoh: 也, 都, 還, 常常, 很"},
+{l:"LINGUISTIK",zh:"介詞",py:"jiècí",pos:"N",id:"preposition — kata depan seperti 在, 給, 跟; membentuk frasa yang diletakkan sebelum verba"},
+{l:"LINGUISTIK",zh:"助詞",py:"zhùcí",pos:"N",id:"particle — partikel gramatikal seperti 嗎, 呢, 吧, 了, 的, 得"},
+{l:"LINGUISTIK",zh:"助動詞",py:"zhùdòngcí",pos:"N",id:"auxiliary verb — kata kerja bantu seperti 想, 要, 會, 喜歡"},
+{l:"LINGUISTIK",zh:"量詞",py:"liàngcí",pos:"N",id:"measure word — kata bantu bilangan; wajib ada antara angka dan kata benda",note:"Contoh: 一個弟弟, 兩雙鞋"},
+{l:"LINGUISTIK",zh:"動賓結構",py:"dòng bīn jiégòu",pos:"N",id:"verb-object structure — struktur kata kerja + objek"},
+{l:"LINGUISTIK",zh:"離合詞",py:"líhécí",pos:"N",id:"separable verb — kata kerja yang bisa dipisah dari objeknya (konsep Prof. Deng Shouxin)",note:"Contoh: 教書→教了一年書; 跑步→跑了步"},
+{l:"LINGUISTIK",zh:"短語",py:"duǎnyǔ",pos:"N",id:"phrase/set expression — beberapa kata yang membentuk satu makna utuh dan langsung bisa dipakai",note:"Contoh: 貴姓, 您呢, 哪國人, 臺灣人"},
+{l:"LINGUISTIK",zh:"陳述句語序",py:"chénshù jù yǔxù",pos:"",id:"declarative sentence word order — kalimat tanya dalam Mandarin memiliki urutan kata yang SAMA dengan kalimat pernyataan",note:"您叫什麼名字？(tanya) = 我叫王明文。(pernyataan) — posisi 什麼 tidak pindah ke depan"},
+{l:"LINGUISTIK",zh:"處所短語",py:"chǔsuǒ duǎnyǔ",pos:"N",id:"locative phrase — frasa lokasi (在+tempat) selalu diletakkan sebelum verba dalam Mandarin",note:"✓我在銀行工作 ✗ 我工作在銀行"},
+{l:"LINGUISTIK",zh:"時間詞",py:"shíjiān cí",pos:"N",id:"time word — kata waktu seperti 今天, 每天, 上午; diletakkan setelah subjek, sebelum verba"},
+{l:"LINGUISTIK",zh:"人稱代詞",py:"rénchēng dàicí",pos:"N",id:"personal pronoun — kata ganti orang: 我, 你/妳, 他/她, 我們, 你們, 他們"},
+{l:"LINGUISTIK",zh:"第三人稱",py:"dì sān rénchēng",pos:"N",id:"third person — 他 (laki-laki), 她 (perempuan); dibaca sama (tā) tapi tulisan berbeda"},
+{l:"LINGUISTIK",zh:"敬稱",py:"jìngchēng",pos:"N",id:"polite form — bentuk sopan; 您 adalah bentuk sopan dari 你"},
+{l:"LINGUISTIK",zh:"破音字",py:"pòyīn zì",pos:"N",id:"polyphonic character — karakter yang punya lebih dari satu pelafalan",note:"Contoh: 樂 bisa dibaca lè (快樂) atau yuè (音樂)"},
+{l:"LINGUISTIK",zh:"主要韻母",py:"zhǔyào yùnmǔ",pos:"N",id:"main vowel — vokal utama tempat tanda nada diletakkan; urutan prioritas: a>o>e>i>u>ü"},
+{l:"LINGUISTIK",zh:"六書",py:"liù shū",pos:"N",id:"Six Principles of Chinese Writing — enam prinsip pembentukan karakter Mandarin (許慎, Shuowen Jiezi)"},
+{l:"LINGUISTIK",zh:"象形字",py:"xiàngxíng zì",pos:"N",id:"pictograph — karakter yang berasal dari gambar benda nyata",note:"Contoh: 日(matahari), 月(bulan), 馬(kuda)"},
+{l:"LINGUISTIK",zh:"指事字",py:"zhǐshì zì",pos:"N",id:"ideograph — karakter yang menggambarkan konsep abstrak dengan simbol",note:"Contoh: 上(atas), 下(bawah)"},
+{l:"LINGUISTIK",zh:"會意字",py:"huìyì zì",pos:"N",id:"compound ideograph — karakter yang terbentuk dari dua atau lebih karakter untuk menciptakan makna baru",note:"Contoh: 休(istirahat) = 人+木; 林(hutan kecil) = 木+木"},
+{l:"LINGUISTIK",zh:"形聲字",py:"xíngshēng zì",pos:"N",id:"phono-semantic compound — karakter yang terdiri dari komponen makna + komponen bunyi; mayoritas karakter Mandarin",note:"Contoh: 媽 = 女(makna: perempuan) + 馬(bunyi: mǎ)"},
+{l:"LINGUISTIK",zh:"轉注字",py:"zhuǎnzhù zì",pos:"N",id:"mutually explanatory characters — karakter sepasang yang berbagi radikal dan makna saling menjelaskan",note:"Contoh: 考-老 (keduanya berkaitan dengan usia/senioritas)"},
+{l:"LINGUISTIK",zh:"假借字",py:"jiǎjiè zì",pos:"N",id:"phonetic loan character — karakter yang dipinjam karena bunyinya sama untuk mewakili kata baru",note:"Contoh: 止(telapak kaki) → dipakai untuk 停止(berhenti)"},
+{l:"LINGUISTIK",zh:"說文解字",py:"Shuōwén Jiězì",pos:"N",id:"Shuowen Jiezi — kamus karakter Tiongkok kuno karya 許慎 (Xu Shen) yang mendefinisikan 六書"},
+
+// ══════════════════════════════════════════════════════════
+// GRAMMAR PATTERNS — pola tata bahasa dari teacher's manual
+// ══════════════════════════════════════════════════════════
+{l:"GRAMMAR",zh:"姓+marga",py:"xìng + xìng",pos:"",id:"Pola 姓: S + 姓 + marga — 我姓王 (saya bermarga Wang); JANGAN: 我姓明文",note:"姓 hanya diikuti marga, bukan nama lengkap"},
+{l:"GRAMMAR",zh:"叫+nama",py:"jiào + míng",pos:"",id:"Pola 叫: S + 叫 + nama/nama lengkap — 我叫明文 / 我叫王明文",note:"叫 bisa diikuti nama depan atau nama lengkap"},
+{l:"GRAMMAR",zh:"是+identitas",py:"shì + shēnfèn",pos:"",id:"Pola 是: S + 是 + nama/nama lengkap/kebangsaan — 我是臺灣人",note:"JANGAN: 我是王 (是 bukan untuk marga)"},
+{l:"GRAMMAR",zh:"什麼+語序",py:"shénme + yǔxù",pos:"",id:"Pola 什麼: urutan kata tanya = urutan kalimat pernyataan — 你叫什麼名字？(tanya) ≈ 我叫王明文。(jawab)",note:"JANGAN gunakan urutan kata bahasa Inggris: ✗ 什麼是你的名字？"},
+{l:"GRAMMAR",zh:"有/沒有",py:"yǒu / méiyǒu",pos:"",id:"Pola 有: S + 有 + O; negasi: S + 沒有 + O — 我有哥哥 / 我沒有哥哥",note:"Negasi 有 selalu 沒有, bukan 不有"},
+{l:"GRAMMAR",zh:"嗎問句",py:"ma wènjù",pos:"",id:"Pola 嗎: pernyataan + 嗎？ = pertanyaan ya/tidak — 你是美國人嗎？",note:"嗎 biasanya sudah mengandung asumsi jawaban; 不 lebih netral"},
+{l:"GRAMMAR",zh:"A不A問句",py:"A bù A wènjù",pos:"",id:"Pola A不A: menggunakan verba/adj positif + 不 + verba/adj yang sama — 你忙不忙？ 你是不是學生？",note:"Lebih netral dari 嗎; JANGAN gabungkan: ✗ 你忙不忙嗎？"},
+{l:"GRAMMAR",zh:"有沒有問句",py:"yǒu méiyǒu wènjù",pos:"",id:"Pola 有沒有: S + 有沒有 + O — 你有沒有電腦？",note:"JANGAN: ✗ 你有沒有電腦嗎？"},
+{l:"GRAMMAR",zh:"副詞位置",py:"fùcí wèizhì",pos:"",id:"Posisi adverb: selalu SETELAH subjek dan SEBELUM verba — 他也有姊姊 ✓ / 也他有姊姊 ✗"},
+{l:"GRAMMAR",zh:"也的位置",py:"yě de wèizhì",pos:"",id:"Posisi 也: S + 也 + V — 我也是臺灣人 ✓ / 也我是臺灣人 ✗",note:"Juga: hindari 我也。(tanpa verba) dan 我也臺灣人 (tanpa 是)"},
+{l:"GRAMMAR",zh:"都的位置",py:"dōu de wèizhì",pos:"",id:"Posisi 都: subjek JAMAK + 都 + V — 他們都是學生; 都指涉上文提到的多數",note:"JANGAN: 都他們不是學生 (都 tidak di awal kalimat)"},
+{l:"GRAMMAR",zh:"也都順序",py:"yě dōu shùnxù",pos:"",id:"Urutan 也 dan 都: 也 selalu di depan 都 — 他們也都喜歡跳舞 ✓ / 他們都也喜歡跳舞 ✗"},
+{l:"GRAMMAR",zh:"不的位置",py:"bù de wèizhì",pos:"",id:"Posisi 不: langsung di depan verba atau adjektif — 我不是學生 / 我不忙 / 我不喜歡跳舞"},
+{l:"GRAMMAR",zh:"在+處所+V",py:"zài + chùsuǒ + V",pos:"",id:"Pola 在 (lokasi): S + 在 + tempat + V — 我在銀行工作 ✓ / 我工作在銀行 ✗",note:"Frasa lokasi selalu SEBELUM verba dalam Mandarin"},
+{l:"GRAMMAR",zh:"這是+名字",py:"zhè shì + míngzi",pos:"",id:"Pola perkenalan: 這是 + hubungan + nama — 這是我弟弟，王家文。 (digunakan saat memperkenalkan orang pertama kali)"},
+{l:"GRAMMAR",zh:"住在+地方",py:"zhù zài + dìfāng",pos:"",id:"Pola 住在: S + 住在 + tempat — 他住在臺灣; bisa ditambah adverb: 他平常住在臺北"},
+{l:"GRAMMAR",zh:"去+地方+V",py:"qù + dìfāng + V",pos:"",id:"Pola 去: S + (助動詞) + 去 + tempat + V — 我想去法國念書 / 我姊姊去國家公園玩"},
+{l:"GRAMMAR",zh:"來/去方向性",py:"lái / qù fāngxìng",pos:"",id:"來 vs 去: bergantung pada posisi pembicara — 我去美國玩 (pembicara tidak di Amerika) / 我來美國玩 (pembicara sudah di Amerika)"},
+{l:"GRAMMAR",zh:"還的用法",py:"hái de yòngfǎ",pos:"",id:"Pola 還: menambahkan informasi yang belum diketahui pendengar — 我喜歡唱歌，還喜歡跳舞 (助動詞 harus diulang)"},
+{l:"GRAMMAR",zh:"時間+在+處所+V",py:"shíjiān + zài + chùsuǒ + V",pos:"",id:"Pola waktu-lokasi-verba: S + 時間 + 在 + 處所 + V — 王明文上午在公園打網球",note:"JANGAN: 把時間詞放在句尾: ✗ 王明文在公園打網球上午"},
+{l:"GRAMMAR",zh:"給+人+打電話",py:"gěi + rén + dǎ diànhuà",pos:"",id:"Pola 給: S + 給 + orang + 打電話 — 她給明文打電話; 也可說: 她打電話給明文 (同義)"},
+{l:"GRAMMAR",zh:"以後連接兩事",py:"yǐhòu liánjié liǎng shì",pos:"",id:"Pola 以後: event1 + 以後 + event2 — 她回來以後給我打電話 (setelah event1, baru event2)"},
+{l:"GRAMMAR",zh:"好不好/可以嗎",py:"hǎo bù hǎo / kěyǐ ma",pos:"",id:"Pola tag question: pernyataan + 好不好？/可以嗎？ — 你請我吃大餐，好不好？",note:"好不好/好嗎 = saran; 可以嗎/可以不可以 = minta izin"},
+{l:"GRAMMAR",zh:"幾月幾號",py:"jǐ yuè jǐ hào",pos:"",id:"Pola tanggal: 數字+月+數字+號/日 — 三月五號; tanya: 今天是幾月幾號？"},
+{l:"GRAMMAR",zh:"幾歲",py:"jǐ suì",pos:"",id:"Pola usia: S + 幾歲？/ S + 數字+歲 — 你幾歲？我十七歲; usia >10 boleh hilangkan 歲; boleh hilangkan 是"},
+{l:"GRAMMAR",zh:"日期語序",py:"rìqī yǔxù",pos:"",id:"Urutan tanggal: dari besar ke kecil — 年→月→號→星期→時間 (二一年九月十八號星期六晚上)"},
+{l:"GRAMMAR",zh:"星期+數字",py:"xīngqī + shùzì",pos:"",id:"Pola hari: 星期幾？tanya hari apa; jawab: 星期+1-6/天; 星期天 ≠ 星期七; 禮拜 sama dengan 星期"},
+{l:"GRAMMAR",zh:"幾點",py:"jǐ diǎn",pos:"",id:"Pola jam: 現在幾點？= jam berapa sekarang; jawab: 數字+點+(數字+分)/半"},
+{l:"GRAMMAR",zh:"跟+人+一起+V",py:"gēn + rén + yīqǐ + V",pos:"",id:"Pola 跟: S + 跟 + orang + 一起 + V — 我常常跟明文一起練習說話",note:"跟 (介詞) selalu sebelum verba utama"},
+{l:"GRAMMAR",zh:"得+補語",py:"de + bǔyǔ",pos:"",id:"Pola 得: V + 得 + (副詞+狀態V) mendeskripsikan kualitas aksi — 他說話，說得很好",note:"JANGAN: 他說話得很好 (得 harus setelah verba, bukan setelah objek)"},
+{l:"GRAMMAR",zh:"有一點+狀態V",py:"yǒu yīdiǎn + zhuàngtài V",pos:"",id:"Pola 有一點: menunjukkan ketidakpuasan/negatif — 寫字有一點難 ✓ / 牛肉麵有一點好吃 ✗ (不可用於正面)"},
+{l:"GRAMMAR",zh:"會+V",py:"huì + V",pos:"",id:"Pola 會 (kemampuan): S + 會 + V — 我會說中文; hanya untuk kemampuan yang diperoleh dari belajar",note:"JANGAN: 我會吃飯 (makan bukan kemampuan yang dipelajari)"},
+{l:"GRAMMAR",zh:"多少 vs 幾",py:"duōshǎo vs jǐ",pos:"",id:"多少: untuk semua kuantitas, boleh tanpa kata bantu bilangan; 幾: untuk <10, WAJIB ada kata bantu bilangan",note:"那學校有多少學生？✓ / 你有幾個孩子？✓"},
+{l:"GRAMMAR",zh:"二 vs 兩",py:"èr vs liǎng",pos:"",id:"二: untuk berhitung tanpa kata bantu (一二三四); 兩: untuk menyatakan jumlah + kata bantu bilangan (兩個妹妹)",note:"200 boleh 兩百 atau 二百"},
+
+// ══════════════════════════════════════════════════════════
+// KESALAHAN UMUM SISWA — dari bagian 學生常見錯誤
+// ══════════════════════════════════════════════════════════
+{l:"KESALAHAN",zh:"✗ 我姓明文",py:"wǒ xìng Míngwén",pos:"",id:"SALAH: 姓 + nama depan/nama lengkap — 姓 hanya untuk marga",note:"✓ 我姓王 / 我叫明文"},
+{l:"KESALAHAN",zh:"✗ 我叫王",py:"wǒ jiào Wáng",pos:"",id:"SALAH: 叫 + marga saja — 叫 harus diikuti nama depan atau nama lengkap",note:"✓ 我叫明文 / 我叫王明文"},
+{l:"KESALAHAN",zh:"✗ 我是王",py:"wǒ shì Wáng",pos:"",id:"SALAH: 是 + marga saja — 是 untuk nama lengkap atau kebangsaan",note:"✓ 我是王明文 / 我是臺灣人"},
+{l:"KESALAHAN",zh:"✗ 什麼是你的名字",py:"shénme shì nǐ de míngzi",pos:"",id:"SALAH: urutan kata bahasa Inggris (What is your name) diterapkan ke Mandarin",note:"✓ 你叫什麼名字？ — urutan sama dengan kalimat biasa"},
+{l:"KESALAHAN",zh:"✗ 我有一弟弟",py:"wǒ yǒu yī dìdi",pos:"",id:"SALAH: angka langsung di depan kata benda tanpa kata bantu bilangan",note:"✓ 我有一個弟弟 — 個 (atau kata bantu lain) WAJIB ada"},
+{l:"KESALAHAN",zh:"✗ 也我是臺灣人",py:"yě wǒ shì Táiwān rén",pos:"",id:"SALAH: 也 di awal kalimat sebelum subjek",note:"✓ 我也是臺灣人 — 也 selalu setelah subjek"},
+{l:"KESALAHAN",zh:"✗ 都他們不是學生",py:"dōu tāmen bú shì xuéshēng",pos:"",id:"SALAH: 都 di awal kalimat sebelum subjek",note:"✓ 他們都不是學生"},
+{l:"KESALAHAN",zh:"✗ 我工作在銀行",py:"wǒ gōngzuò zài yínháng",pos:"",id:"SALAH: frasa lokasi (在+tempat) di belakang verba",note:"✓ 我在銀行工作 — frasa lokasi selalu SEBELUM verba"},
+{l:"KESALAHAN",zh:"✗ 忙不忙嗎",py:"máng bù máng ma",pos:"",id:"SALAH: menggabungkan A不A dengan 嗎 — keduanya tidak boleh bersamaan",note:"✓ 你忙不忙？ ATAU 你忙嗎？"},
+{l:"KESALAHAN",zh:"✗ 有沒有…嗎",py:"yǒu méiyǒu … ma",pos:"",id:"SALAH: menggabungkan 有沒有 dengan 嗎",note:"✓ 你有沒有電腦？ — tidak perlu 嗎"},
+{l:"KESALAHAN",zh:"✗ 我也臺灣人",py:"wǒ yě Táiwān rén",pos:"",id:"SALAH: menghilangkan verba 是 setelah 也",note:"✓ 我也是臺灣人 — 是 tidak boleh dihilangkan"},
+{l:"KESALAHAN",zh:"✗ 我也",py:"wǒ yě",pos:"",id:"SALAH: 也 tanpa verba/kalimat lengkap",note:"✓ 我也有一個姊姊 — harus ada verba setelah 也"},
+{l:"KESALAHAN",zh:"✗ 在公園打網球上午",py:"zài gōngyuán dǎ wǎngqiú shàngwǔ",pos:"",id:"SALAH: kata waktu di akhir kalimat",note:"✓ 上午在公園打網球 — kata waktu di awal atau setelah subjek"},
+{l:"KESALAHAN",zh:"✗ 我喜歡做唱歌",py:"wǒ xǐhuān zuò chànggē",pos:"",id:"SALAH: menambahkan 做 di depan aktivitas yang sudah berverba",note:"✓ 我喜歡唱歌 — 唱歌 sudah verba, tidak perlu 做 lagi"},
+{l:"KESALAHAN",zh:"✗ 我忙",py:"wǒ máng",pos:"",id:"SALAH: adjektif langsung tanpa 很 (kecuali dalam kalimat perbandingan)",note:"✓ 我很忙 — 很 bukan intensifier, tapi kopula yang diperlukan"},
+{l:"KESALAHAN",zh:"✗ 他說話得很好",py:"tā shuōhuà de hěn hǎo",pos:"",id:"SALAH: 得 di belakang objek/setelah seluruh frasa verba-objek",note:"✓ 他說話，說得很好 — verba harus diulang sebelum 得"},
+{l:"KESALAHAN",zh:"✗ 牛肉麵有一點好吃",py:"niúròumiàn yǒu yīdiǎn hǎochī",pos:"",id:"SALAH: 有一點 dipakai untuk adjektif positif",note:"✓ 只用 有一點+負面adj: 有一點難, 有一點忙, 有一點貴"},
+{l:"KESALAHAN",zh:"✗ 一點難",py:"yīdiǎn nán",pos:"",id:"SALAH: menghilangkan 有 dalam 有一點",note:"✓ 有一點難 / 有點難 — 有 tidak boleh dihilangkan"},
+{l:"KESALAHAN",zh:"✗ 我會吃飯",py:"wǒ huì chīfàn",pos:"",id:"SALAH: 會 digunakan untuk kemampuan yang bukan hasil belajar",note:"✓ 我會說中文 / 我會打網球 — 會 hanya untuk skill yang dipelajari"},
+
+// ══════════════════════════════════════════════════════════
+// BUDAYA — dari bagian 文化單元 dan catatan budaya
+// ══════════════════════════════════════════════════════════
+{l:"BUDAYA",zh:"親屬稱謂",py:"qīnshǔ chēngwèi",pos:"N",id:"kinship titles — sebutan kekerabatan yang sangat spesifik dalam budaya Tionghoa",note:"Berbeda antara pihak ayah (堂) dan pihak ibu (表)"},
+{l:"BUDAYA",zh:"堂兄弟姊妹",py:"táng xiōngdì jiěmèi",pos:"N",id:"cousins from father's side — anak paman/bibi dari pihak ayah (伯伯/叔叔)"},
+{l:"BUDAYA",zh:"表兄弟姊妹",py:"biǎo xiōngdì jiěmèi",pos:"N",id:"cousins from mother's side — anak paman/bibi dari pihak ibu (姑姑/舅舅/阿姨)"},
+{l:"BUDAYA",zh:"爺爺",py:"yéye",pos:"N",id:"kakek dari ayah (paternal grandfather)"},
+{l:"BUDAYA",zh:"奶奶",py:"nǎinai",pos:"N",id:"nenek dari ayah (paternal grandmother)"},
+{l:"BUDAYA",zh:"外公",py:"wàigōng",pos:"N",id:"kakek dari ibu (maternal grandfather)"},
+{l:"BUDAYA",zh:"外婆",py:"wàipó",pos:"N",id:"nenek dari ibu (maternal grandmother)"},
+{l:"BUDAYA",zh:"伯伯",py:"bóbo",pos:"N",id:"paman kakak laki-laki ayah (father's older brother)"},
+{l:"BUDAYA",zh:"叔叔",py:"shūshu",pos:"N",id:"paman adik laki-laki ayah (father's younger brother)"},
+{l:"BUDAYA",zh:"姑姑",py:"gūgu",pos:"N",id:"bibi saudara perempuan ayah (father's sister)"},
+{l:"BUDAYA",zh:"舅舅",py:"jiùjiu",pos:"N",id:"paman saudara laki-laki ibu (mother's brother)"},
+{l:"BUDAYA",zh:"阿姨",py:"āyí",pos:"N",id:"bibi saudara perempuan ibu (mother's sister)"},
+{l:"BUDAYA",zh:"明知故問",py:"míng zhī gù wèn",pos:"",id:"asking obvious questions — cara menyapa orang yang sudah dikenal di budaya Taiwan",note:"Contoh: 去上班啊？ Mau pergi kerja ya? — bukan pertanyaan sungguhan, tapi sapaan"},
+{l:"BUDAYA",zh:"去上班啊",py:"qù shàngbān a",pos:"",id:"Are you going to work? — sapaan informal Taiwan saat melihat orang keluar pagi"},
+{l:"BUDAYA",zh:"吃飽啦",py:"chī bǎo la",pos:"",id:"Are you full? — sapaan informal Taiwan di siang/sore hari",note:"Bukan pertanyaan sungguhan — cukup jawab: 是啊！"},
+{l:"BUDAYA",zh:"出去啊",py:"chūqù a",pos:"",id:"Are you going out? — sapaan informal saat melihat orang keluar rumah"},
+{l:"BUDAYA",zh:"回來啦",py:"huílái la",pos:"",id:"You're back! — sapaan saat melihat orang baru pulang"},
+{l:"BUDAYA",zh:"是啊 / 對啊",py:"shì a / duì a",pos:"",id:"Yeah! / Right! — respons singkat untuk sapaan 明知故問",note:"Tidak perlu jawab panjang; cukup 是啊 atau 對啊"},
+{l:"BUDAYA",zh:"貴姓",py:"guìxìng",pos:"",id:"polite way to ask someone's surname — HANYA untuk bertanya, TIDAK untuk memperkenalkan diri sendiri",note:"✓ 您貴姓？ ✗ 我貴姓王 (tidak boleh)"},
+{l:"BUDAYA",zh:"您",py:"nín",pos:"Pron",id:"polite you — bentuk sopan dari 你; digunakan untuk orang yang baru dikenal atau lebih tua/dihormati"},
+{l:"BUDAYA",zh:"長幼輩分",py:"zhǎng yòu bèifèn",pos:"N",id:"seniority hierarchy — pentingnya urutan senioritas dalam keluarga dan hubungan sosial Tionghoa"},
+{l:"BUDAYA",zh:"大家庭",py:"dàjiātíng",pos:"N",id:"extended family — keluarga besar; tradisi Tionghoa kuno semua keluarga tinggal bersama"},
+
+// ══════════════════════════════════════════════════════════
+// KALIMAT CONTOH GRAMMAR — dari bagian contoh lesson manual
+// ══════════════════════════════════════════════════════════
+{l:"KALIMAT",zh:"您貴姓？",py:"Nín guìxìng?",pos:"",id:"Siapa nama marga Anda? (sopan, untuk orang baru dikenal)",note:"貴姓 hanya untuk bertanya, bukan memperkenalkan diri"},
+{l:"KALIMAT",zh:"我姓，叫。",py:"Wǒ xìng ___, jiào ___.",pos:"",id:"Marga saya ___, nama saya ___. (pola perkenalan lengkap)"},
+{l:"KALIMAT",zh:"我是臺灣人。",py:"Wǒ shì Táiwān rén.",pos:"",id:"Saya orang Taiwan."},
+{l:"KALIMAT",zh:"您叫什麼名字？",py:"Nín jiào shénme míngzi?",pos:"",id:"Siapa nama Anda? (formal)"},
+{l:"KALIMAT",zh:"我有一個姊姊，兩個弟弟。",py:"Wǒ yǒu yī gè jiějie, liǎng gè dìdi.",pos:"",id:"Saya punya satu kakak perempuan dan dua adik laki-laki."},
+{l:"KALIMAT",zh:"我沒有哥哥，也沒有弟弟。",py:"Wǒ méiyǒu gēge, yě méiyǒu dìdi.",pos:"",id:"Saya tidak punya kakak laki-laki, juga tidak punya adik laki-laki."},
+{l:"KALIMAT",zh:"她不是學生，她大學畢業了。",py:"Tā bú shì xuéshēng, tā dàxué bìyè le.",pos:"",id:"Dia bukan pelajar, dia sudah lulus universitas."},
+{l:"KALIMAT",zh:"她在銀行工作。",py:"Tā zài yínháng gōngzuò.",pos:"",id:"Dia bekerja di bank. (pola 在+tempat+V)"},
+{l:"KALIMAT",zh:"兩個小孩都在小學念書。",py:"Liǎng gè xiǎohái dōu zài xiǎoxué niànshū.",pos:"",id:"Kedua anak itu semuanya sekolah di SD. (pola 都)"},
+{l:"KALIMAT",zh:"他的工作很忙，他每天都很累。",py:"Tā de gōngzuò hěn máng, tā měitiān dōu hěn lèi.",pos:"",id:"Pekerjaannya sangat sibuk, setiap hari dia sangat lelah."},
+{l:"KALIMAT",zh:"她說教書不累。",py:"Tā shuō jiāoshū bù lèi.",pos:"",id:"Dia bilang mengajar tidak melelahkan."},
+{l:"KALIMAT",zh:"這是我弟弟，王家文。",py:"Zhè shì wǒ dìdi, Wáng Jiāwén.",pos:"",id:"Ini adik laki-laki saya, Wang Jiawen. (pola perkenalan orang)"},
+{l:"KALIMAT",zh:"認識你很高興。",py:"Rènshi nǐ hěn gāoxìng.",pos:"",id:"Senang berkenalan denganmu. (= 很高興認識你)"},
+{l:"KALIMAT",zh:"我平常住在臺灣。",py:"Wǒ píngcháng zhù zài Táiwān.",pos:"",id:"Saya biasanya tinggal di Taiwan."},
+{l:"KALIMAT",zh:"現在學校放假，我來美國玩。",py:"Xiànzài xuéxiào fàngjià, wǒ lái Měiguó wán.",pos:"",id:"Sekarang sekolah libur, saya datang ke Amerika jalan-jalan."},
+{l:"KALIMAT",zh:"我想去迪士尼樂園玩。",py:"Wǒ xiǎng qù Díshìní Lèyuán wán.",pos:"",id:"Saya ingin pergi ke Disneyland. (pola 想+去+tempat+V)"},
+{l:"KALIMAT",zh:"我哥哥和我也喜歡唱歌，可是我們都不喜歡跳舞。",py:"Wǒ gēge hàn wǒ yě xǐhuān chànggē, kěshì wǒmen dōu bù xǐhuān tiàowǔ.",pos:"",id:"Kakak dan saya juga suka menyanyi, tapi kami semua tidak suka menari. (pola 也/都/可是)"},
+{l:"KALIMAT",zh:"我還喜歡看電視，我晚上常常在家看電視。",py:"Wǒ hái xǐhuān kàn diànshì, wǒ wǎnshàng chángcháng zài jiā kàn diànshì.",pos:"",id:"Saya juga suka nonton TV, malam hari saya sering nonton TV di rumah. (pola 還 + waktu+di+tempat+V)"},
+{l:"KALIMAT",zh:"請問您是哪位？",py:"Qǐngwèn nín shì nǎ wèi?",pos:"",id:"Permisi, Anda siapa? (ungkapan telepon formal)"},
+{l:"KALIMAT",zh:"麻煩您，請她回來以後給我打電話。",py:"Máfan nín, qǐng tā huílái yǐhòu gěi wǒ dǎ diànhuà.",pos:"",id:"Merepotkan Anda, tolong minta dia telepon saya setelah kembali. (pola 以後+給+V)"},
+{l:"KALIMAT",zh:"明天是我十七歲的生日。",py:"Míngtiān shì wǒ shíqī suì de shēngrì.",pos:"",id:"Besok adalah ulang tahun saya yang ke-17."},
+{l:"KALIMAT",zh:"我要一雙運動鞋，可以嗎？",py:"Wǒ yào yī shuāng yùndòngxié, kěyǐ ma?",pos:"",id:"Saya mau sepasang sepatu olahraga, boleh? (pola tag question 可以嗎)"},
+{l:"KALIMAT",zh:"星期六不行，星期五怎麼樣？",py:"Xīngqīliù bù xíng, xīngqīwǔ zěnmeyàng?",pos:"",id:"Sabtu tidak bisa, bagaimana kalau Jumat?"},
+{l:"KALIMAT",zh:"我們星期五晚上六點半在餐廳見，怎麼樣？",py:"Wǒmen xīngqīwǔ wǎnshàng liù diǎn bàn zài cāntīng jiàn, zěnmeyàng?",pos:"",id:"Kita ketemu di restoran Jumat malam jam 6:30, bagaimana? (pola urutan tanggal lengkap)"},
+{l:"KALIMAT",zh:"我覺得說話不難，可是寫字有一點難。",py:"Wǒ juéde shuōhuà bù nán, kěshì xiězì yǒu yīdiǎn nán.",pos:"",id:"Saya rasa berbicara tidak sulit, tapi menulis agak sulit. (pola 有一點)"},
+{l:"KALIMAT",zh:"他說中文，說得很好。",py:"Tā shuō Zhōngwén, shuō de hěn hǎo.",pos:"",id:"Dia berbicara bahasa Mandarin dengan sangat baik. (pola 得+補語)"},
+{l:"KALIMAT",zh:"我常常跟明文聊天，練習我的中文。",py:"Wǒ chángcháng gēn Míngwén liáotiān, liànxí wǒ de Zhōngwén.",pos:"",id:"Saya sering ngobrol dengan Mingwen, berlatih Mandarin saya. (pola 跟+人+V)"},
+];
+
+// GAME LOGIC
+var deck=[],idx=0,cp=0,ch=0,cbv=0,toRev=[],ronde=1,rev=false,activeFilter="ALL";
+function getMode(){return document.querySelector('input[name="mode"]:checked').value;}
+function shuffle(a){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=b[i];b[i]=b[j];b[j]=t;}return b;}
+function getFontSize(zh){var l=zh.length;if(l<=2)return "52px";if(l<=6)return "24px";if(l<=12)return "18px";return "14px";}
+function setFilter(f,btn){activeFilter=f;document.querySelectorAll(".fb").forEach(function(b){b.classList.remove("on");});btn.classList.add("on");restartAll();}
+function buildDeck(src){var base=activeFilter==="ALL"?src.slice():src.filter(function(c){return c.l===activeFilter;});return shuffle(base);}
+function restartAll(){cp=0;ch=0;cbv=0;toRev=[];ronde=1;idx=0;V.forEach(function(c){delete c._h;delete c._b;});deck=buildDeck(V);document.getElementById("qv").style.display="";document.getElementById("rv").style.display="none";document.getElementById("fv3").style.display="none";document.getElementById("rb").textContent="Ronde 1";upStats();showCard();}
+function nextRonde(){ronde++;deck=shuffle(toRev.slice());toRev=[];idx=0;document.getElementById("rv").style.display="none";document.getElementById("qv").style.display="";document.getElementById("rb").textContent="Ronde "+ronde;upStats();showCard();}
+function showCard(){
+  rev=false;var c=deck[idx],cfg=LCFG[c.l],mode=getMode();
+  document.getElementById("card").style.setProperty("--acc",cfg.acc);
+  document.getElementById("cn").textContent="#"+(idx+1);
+  var ctb=document.getElementById("ctb");ctb.textContent=cfg.label;ctb.style.background=cfg.bg;ctb.style.color=cfg.fg;
+  if(mode==="zh"){
+    document.getElementById("front-zh").style.display="";document.getElementById("front-id").style.display="none";
+    var el=document.getElementById("zh-disp");el.textContent=c.zh;el.style.fontSize=getFontSize(c.zh);
+    document.getElementById("zh-hint").textContent=c.pos||c.l;
+    document.getElementById("ans-zh-wrap").style.display="";document.getElementById("ans-id-wrap").style.display="none";
+    document.getElementById("ans-py").textContent=c.py;document.getElementById("ans-id").textContent=c.id;document.getElementById("ans-pos").textContent=c.pos||"";
+  } else {
+    document.getElementById("front-zh").style.display="none";document.getElementById("front-id").style.display="";
+    document.getElementById("front-id").textContent=c.id;
+    document.getElementById("ans-zh-wrap").style.display="none";document.getElementById("ans-id-wrap").style.display="";
+    var rev2=document.getElementById("ans-zh-rev");rev2.textContent=c.zh;rev2.style.fontSize=getFontSize(c.zh);
+    document.getElementById("ans-py2").textContent=c.py;
+  }
+  var noteEl=document.getElementById("ans-note");
+  if(c.note){noteEl.textContent="💡 "+c.note;noteEl.style.display="";}else{noteEl.style.display="none";}
+  document.getElementById("ans").style.display="none";document.getElementById("tap").style.display="";document.getElementById("ba").style.display="none";document.getElementById("card").className="card";
+  document.getElementById("ctr").textContent=(idx+1)+"/"+deck.length;
+  var pct=Math.round(idx/deck.length*100);document.getElementById("pb").style.width=pct+"%";
+  document.getElementById("pl").textContent=idx+" selesai";document.getElementById("pr").textContent=deck.length+" kartu";
+}
+function reveal(){if(rev)return;rev=true;document.getElementById("ans").style.display="";document.getElementById("tap").style.display="none";document.getElementById("ba").style.display="";document.getElementById("card").className="card done";}
+function rate(r){var c=deck[idx];if(r===2)cp++;else if(r===1){ch++;c._h=(c._h||0)+1;toRev.push(c);}else{cbv++;c._b=(c._b||0)+1;toRev.push(c);}upStats();idx++;if(idx>=deck.length){showResult();return;}showCard();}
+function upStats(){document.getElementById("sp").textContent=cp;document.getElementById("sh").textContent=ch;document.getElementById("sb").textContent=cbv;}
+function showResult(){
+  document.getElementById("pb").style.width="100%";document.getElementById("qv").style.display="none";
+  if(toRev.length===0){document.getElementById("fv3").style.display="";return;}
+  document.getElementById("rv").style.display="";document.getElementById("rp").textContent=cp;document.getElementById("rh").textContent=ch;document.getElementById("rbb").textContent=cbv;
+  var pct=Math.round(cp/deck.length*100);
+  document.getElementById("ri2").textContent=pct>=90?"🏆":pct>=70?"🌟":pct>=50?"💪":"😤";
+  document.getElementById("rt").textContent="Selesai Ronde "+ronde+"!";
+  document.getElementById("rs").textContent=pct>=90?"Hampir sempurna! "+toRev.length+" kartu tersisa.":pct>=70?"Bagus! "+toRev.length+" kartu perlu diulang.":"Semangat! "+toRev.length+" kartu menunggumu.";
+  document.getElementById("nb").textContent="Ulangi "+toRev.length+" yang belum";
+  var rl=document.getElementById("rl");rl.innerHTML="";
+  var bl=toRev.filter(function(v){return (v._b||0)>0;});
+  if(bl.length===0){rl.innerHTML="<div style='padding:10px 12px;font-size:12px;color:#8a8478;text-align:center'>Tidak ada yang sulit 🎉</div>";}
+  else{bl.forEach(function(v){var d=document.createElement("div");d.className="ri";d.innerHTML="<span class='ri-zh'>"+v.zh+"</span><span class='ri-info'>"+v.py+"</span><span class='ri-score'>✗"+(v._b||0)+"</span>";rl.appendChild(d);});document.getElementById("rlw").style.display="";}
+}
+document.querySelectorAll('input[name="mode"]').forEach(function(r){r.addEventListener("change",function(){if(!rev)showCard();});});
+restartAll();
+</script>
+</body>
+</html>

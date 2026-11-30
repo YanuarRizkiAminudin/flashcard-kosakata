@@ -46,6 +46,16 @@ const flashcards = [
     route: '/game/artisan-slice-zh',
   },
   {
+    id: 'LLMT1',
+    category: 'Mandarin',
+    categoryColor: '#ecfeff', categoryTextColor: '#0891b2',
+    icon: '📚',
+    title: '來！學華語 — 教師手冊',
+    kartu: 181,
+    level: '🎓 Pedagogi · 🔤 Linguistik · 📐 Grammar · ⚠️ Kesalahan Umum · 🏮 Budaya',
+    route: '/game/llm-teacher',
+  },
+  {
     id: 'LLMWB1',
     category: 'Mandarin',
     categoryColor: '#f0fdf4', categoryTextColor: '#15803d',
