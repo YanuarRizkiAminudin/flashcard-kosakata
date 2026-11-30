@@ -40,6 +40,8 @@ function App() {
       <Route path="/game/bopomofo" element={<GamePage file="flashcard_lengkap_intact/bopomofo.html" title="注音符號 Bopomofo — 42 Kartu" />} />
       <Route path="/game/llm-vocab" element={<GamePage file="flashcard_lengkap_intact/llm_vocab.html" title="來！學華語 — 726 Kosakata" />} />
       <Route path="/game/anruiqi-intro-kalimat" element={<GamePage file="flashcard_lengkap_intact/anruiqi_intro_kalimat.html" title="安睿祺 自我介紹 — Per Kata" />} />
+      <Route path="/game/artisan-slice-en" element={<GamePage file="flashcard_lengkap_intact/artisan_slice_en.html" title="Artisan Slice HCI — English" />} />
+      <Route path="/game/artisan-slice-zh" element={<GamePage file="flashcard_lengkap_intact/artisan_slice_zh.html" title="Artisan Slice HCI — 中文" />} />
       <Route path="/game/convenience-store" element={<GamePage file="flashcard_lengkap_intact/convenience_store.html" title="便利商店 — Percakapan Kasir Taiwan" />} />
       <Route path="/game/nfu-group-chat" element={<GamePage file="flashcard_lengkap_intact/nfu_group_chat.html" title="NFU Internship Group Chat" />} />
       <Route path="/game/discourse-markers" element={<GamePage file="flashcard_lengkap_intact/discourse_markers.html" title="Discourse Markers — Kata Penghubung" />} />

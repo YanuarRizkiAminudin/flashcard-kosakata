@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artisan Slice HCI — 中文 Flashcard</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#eef2f7;font-family:"DM Sans",sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px 12px 40px;}
+#app{width:100%;max-width:540px;}
+h1{font-size:15px;font-weight:700;color:#1a1814;text-align:center;margin-bottom:3px;}
+.sub{font-size:12px;color:#8a8478;text-align:center;margin-bottom:10px;}
+.mode-sw{display:flex;background:#fff;border:1px solid #e8e4dc;border-radius:99px;padding:3px;gap:2px;margin-bottom:10px;}
+.mode-sw label{flex:1;text-align:center;font-size:11px;font-weight:600;cursor:pointer;padding:6px 8px;border-radius:99px;color:#8a8478;transition:all .2s;user-select:none;}
+.mode-sw input[type=radio]{display:none;}
+.mode-sw input[type=radio]:checked+label{background:linear-gradient(135deg,#dc2626,#f59e0b);color:#fff;box-shadow:0 2px 8px rgba(220,38,38,.3);}
+.filters{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-bottom:8px;}
+.fb{padding:5px 11px;border-radius:99px;border:1px solid #e8e4dc;background:#fff;color:#8a8478;font-size:11px;font-weight:600;cursor:pointer;transition:all .15s;}
+.fb:hover{border-color:#dc2626;color:#dc2626;}
+.fb.on{background:#dc2626;color:#fff;border-color:#dc2626;}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;}
+.badge{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:3px 11px;border-radius:99px;background:#fef2f2;color:#dc2626;}
+.ctr{font-size:13px;color:#8a8478;}
+.pbar-bg{height:4px;background:#e8e4dc;border-radius:99px;margin-bottom:.4rem;}
+.pbar{height:4px;background:linear-gradient(90deg,#dc2626,#f59e0b);border-radius:99px;transition:width .4s;}
+.plabels{display:flex;justify-content:space-between;font-size:11px;color:#8a8478;margin-bottom:.7rem;}
+.pills{display:flex;gap:6px;margin-bottom:.8rem;}
+.pill{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;padding:6px 4px;border-radius:99px;border:1px solid;font-size:12px;font-weight:500;}
+.pl-p{background:#f0fdf4;border-color:#86efac;color:#15803d;}
+.pl-h{background:#fef3e2;border-color:#f5c97a;color:#a05c00;}
+.pl-b{background:#fff1f2;border-color:#fca5a5;color:#dc2626;}
+.dot{width:6px;height:6px;border-radius:50%;display:inline-block;}
+.dp{background:#15803d;}.dh{background:#a05c00;}.db{background:#dc2626;}
+.card{background:#fff;border:1px solid #e8e4dc;border-radius:20px;box-shadow:0 4px 20px rgba(220,38,38,.08);min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.6rem 1.4rem;margin-bottom:.8rem;cursor:pointer;position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s;}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--acc,linear-gradient(90deg,#dc2626,#f59e0b));}
+.card:hover:not(.done){transform:translateY(-2px);box-shadow:0 8px 28px rgba(220,38,38,.15);}
+.card-badges{display:flex;gap:6px;margin-bottom:.8rem;flex-wrap:wrap;justify-content:center;}
+.card-num{font-size:10px;font-weight:600;color:#a0aec0;background:#f7f8fa;border:1px solid #e8e4dc;border-radius:99px;padding:2px 8px;}
+.cat-badge{font-size:10px;font-weight:700;border-radius:99px;padding:2px 10px;}
+.zh-term{font-family:"Noto Serif TC",serif;font-size:26px;font-weight:700;color:#1a1814;text-align:center;line-height:1.4;}
+.zh-hint{font-size:11px;color:#b0a8c4;text-align:center;margin-top:6px;}
+.def-front{font-size:14px;font-weight:600;color:#1a1814;text-align:center;line-height:1.65;width:100%;background:#fef2f2;border:1.5px solid #fca5a5;border-radius:12px;padding:12px 14px;font-family:"Noto Serif TC",serif;}
+.tap{font-size:12px;color:#b0a8c4;margin-top:1rem;display:flex;align-items:center;gap:5px;}
+.ans{margin-top:.8rem;width:100%;animation:fup .25s ease;}
+@keyframes fup{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+.dl{width:36px;height:1px;background:#e8e4dc;margin:0 auto .7rem;}
+.atag{font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#b0a8c4;margin-bottom:4px;text-align:center;}
+.ans-box{background:#fef2f2;border:1.5px solid #fca5a5;border-radius:12px;padding:12px 16px;width:100%;}
+.ans-def{font-size:14px;font-weight:600;color:#1a1814;line-height:1.75;font-family:"Noto Serif TC",serif;}
+.ans-en{font-size:12px;color:#8a8478;margin-top:6px;font-style:italic;}
+.ans-term{font-family:"Noto Serif TC",serif;font-size:22px;font-weight:700;color:#dc2626;text-align:center;margin-bottom:4px;}
+.ans-note{font-size:11px;color:#a05c00;background:#fef3e2;border-radius:8px;padding:6px 12px;margin-top:8px;font-style:italic;text-align:center;}
+.btnrow{display:flex;gap:7px;margin-bottom:.7rem;}
+.cb{flex:1;padding:10px 5px;border-radius:13px;border:1.5px solid;font-family:"DM Sans",sans-serif;font-size:11px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:all .14s;}
+.cb-ico{font-size:17px;}.cb-sub{font-size:9px;font-weight:500;opacity:.7;}
+.cb-p{background:#f0fdf4;border-color:#86efac;color:#15803d;}.cb-p:hover{background:#dcfce7;}
+.cb-h{background:#fef3e2;border-color:#f5c97a;color:#a05c00;}.cb-h:hover{background:#fde8c2;}
+.cb-b{background:#fff1f2;border-color:#fca5a5;color:#dc2626;}.cb-b:hover{background:#fee2e2;}
+.res{text-align:center;padding:.8rem 0;}
+.res-ico{font-size:52px;margin-bottom:.7rem;}
+.res-title{font-size:20px;font-weight:700;color:#1a1814;margin-bottom:.3rem;}
+.res-sub{font-size:13px;color:#8a8478;margin-bottom:1.2rem;line-height:1.6;}
+.srow{display:flex;gap:7px;margin-bottom:1.2rem;}
+.sbox{flex:1;padding:10px 5px;border-radius:13px;border:1px solid;text-align:center;}
+.sn{font-size:22px;font-weight:700;}.sl{font-size:10px;margin-top:2px;font-weight:500;}
+.sbp{background:#f0fdf4;border-color:#86efac;color:#15803d;}
+.sbh{background:#fef3e2;border-color:#f5c97a;color:#a05c00;}
+.sbb{background:#fff1f2;border-color:#fca5a5;color:#dc2626;}
+.rlist-wrap{text-align:left;margin-bottom:1rem;}
+.rlist-ttl{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#8a8478;margin-bottom:6px;}
+.rlist{border:1px solid #e8e4dc;border-radius:13px;overflow:hidden;max-height:200px;overflow-y:auto;}
+.ri{display:flex;align-items:flex-start;gap:8px;padding:8px 12px;border-bottom:1px solid #f0f0f0;background:#fff;}
+.ri:last-child{border-bottom:none;}
+.ri-term{font-family:"Noto Serif TC",serif;font-size:14px;font-weight:700;color:#dc2626;flex:1;}
+.ri-score{font-size:10px;font-weight:700;border-radius:99px;padding:2px 7px;background:#fff1f2;color:#dc2626;flex-shrink:0;}
+.btnbig{width:100%;padding:13px;border-radius:13px;font-family:"DM Sans",sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:opacity .2s;margin-bottom:8px;border:none;}
+.btn-red{background:linear-gradient(135deg,#dc2626,#f59e0b);color:#fff;box-shadow:0 3px 10px rgba(220,38,38,.25);}
+.btn-red:hover{opacity:.9;}
+.btn-ghost{background:transparent;border:1.5px solid #e8e4dc!important;color:#8a8478;}
+.btn-ghost:hover{background:#fef2f2;}
+.final{text-align:center;padding:2.5rem 0;}
+</style>
+</head>
+<body>
+<div id="app">
+  <h1>🍕 Artisan Slice HCI — 中文</h1>
+  <p class="sub">人機互動碩士研討會 2026 · 沈秀倩教授 · 術語逐條練習</p>
+
+  <div style="font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#8a8478;text-align:center;margin-bottom:5px;">模式</div>
+  <div class="mode-sw">
+    <input type="radio" name="mode" id="m-zh" value="zh" checked>
+    <label for="m-zh">🀄 術語 → 解釋</label>
+    <input type="radio" name="mode" id="m-def" value="def">
+    <label for="m-def">🔁 解釋 → 術語</label>
+  </div>
+
+  <div class="filters" id="filters">
+    <button class="fb on" onclick="setFilter('ALL',this)">全部</button>
+    <button class="fb" onclick="setFilter('PRINCIPLES',this)">⚖️ 設計法則</button>
+    <button class="fb" onclick="setFilter('DELIVERABLES',this)">📦 產出成果</button>
+    <button class="fb" onclick="setFilter('PROCESS',this)">📅 專案流程</button>
+    <button class="fb" onclick="setFilter('TOOLS',this)">🛠 工具</button>
+    <button class="fb" onclick="setFilter('RUBRIC',this)">📊 評分標準</button>
+    <button class="fb" onclick="setFilter('VOCAB',this)">🔤 核心詞彙</button>
+  </div>
+
+  <div id="qv">
+    <div class="topbar"><span class="badge" id="rb">第 1 輪</span><span class="ctr" id="ctr">1/--</span></div>
+    <div class="pbar-bg"><div class="pbar" id="pb" style="width:0%"></div></div>
+    <div class="plabels"><span id="pl">0 完成</span><span id="pr">-- 張</span></div>
+    <div class="pills">
+      <div class="pill pl-p"><span class="dot dp"></span>&nbsp;<span id="sp">0</span>&nbsp;會了</div>
+      <div class="pill pl-h"><span class="dot dh"></span>&nbsp;<span id="sh">0</span>&nbsp;差一點</div>
+      <div class="pill pl-b"><span class="dot db"></span>&nbsp;<span id="sb">0</span>&nbsp;不會</div>
+    </div>
+    <div class="card" id="card" onclick="reveal()">
+      <div class="card-badges">
+        <span class="card-num" id="cn">#1</span>
+        <span class="cat-badge" id="ctb"></span>
+      </div>
+      <div id="front-zh">
+        <div class="zh-term" id="term-disp"></div>
+        <div class="zh-hint" id="term-hint"></div>
+      </div>
+      <div class="def-front" id="front-def" style="display:none"></div>
+      <div class="tap" id="tap"><span>👆</span>點擊查看答案</div>
+      <div class="ans" id="ans" style="display:none">
+        <div class="dl"></div>
+        <div id="ans-zh-wrap">
+          <div class="atag">📖 解釋</div>
+          <div class="ans-box">
+            <div class="ans-def" id="ans-def"></div>
+            <div class="ans-en" id="ans-en"></div>
+          </div>
+        </div>
+        <div id="ans-def-wrap" style="display:none">
+          <div class="atag">✅ 術語</div>
+          <div class="ans-term" id="ans-term"></div>
+        </div>
+        <div class="ans-note" id="ans-note" style="display:none"></div>
+      </div>
+    </div>
+    <div class="btnrow" id="ba" style="display:none">
+      <button class="cb cb-b" onclick="rate(0)"><span class="cb-ico">😵</span><span>不會</span><span class="cb-sub">再來</span></button>
+      <button class="cb cb-h" onclick="rate(1)"><span class="cb-ico">🤔</span><span>差一點</span><span class="cb-sub">再來</span></button>
+      <button class="cb cb-p" onclick="rate(2)"><span class="cb-ico">✅</span><span>會了</span><span class="cb-sub">下一張</span></button>
+    </div>
+  </div>
+
+  <div id="rv" style="display:none">
+    <div class="res">
+      <div class="res-ico" id="ri2">🌟</div>
+      <div class="res-title" id="rt">第 1 輪完成！</div>
+      <div class="res-sub" id="rs"></div>
+      <div class="srow">
+        <div class="sbox sbp"><div class="sn" id="rp">0</div><div class="sl">會了</div></div>
+        <div class="sbox sbh"><div class="sn" id="rh">0</div><div class="sl">差一點</div></div>
+        <div class="sbox sbb"><div class="sn" id="rbb">0</div><div class="sl">不會</div></div>
+      </div>
+      <div class="rlist-wrap" id="rlw" style="display:none">
+        <div class="rlist-ttl">需要複習</div>
+        <div class="rlist" id="rl"></div>
+      </div>
+      <button class="btnbig btn-red" id="nb" onclick="nextRonde()">複習不會的</button>
+      <button class="btnbig btn-ghost" onclick="restartAll()">從頭開始</button>
+    </div>
+  </div>
+
+  <div id="fv3" style="display:none">
+    <div class="final">
+      <div style="font-size:60px;margin-bottom:1rem;">🏆</div>
+      <div style="font-size:22px;font-weight:700;color:#1a1814;margin-bottom:.5rem;">全部學會了！</div>
+      <div style="font-size:14px;color:#8a8478;margin-bottom:1.5rem;">所有 Artisan Slice HCI 術語都掌握了 🍕</div>
+      <button class="btnbig btn-red" onclick="restartAll()">從頭再來一遍</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var LCFG = {
+  PRINCIPLES:  {label:"⚖️ 設計法則",bg:"#fef2f2",fg:"#dc2626",acc:"linear-gradient(90deg,#dc2626,#f87171)"},
+  DELIVERABLES:{label:"📦 產出成果",bg:"#f0fdf4",fg:"#15803d",acc:"linear-gradient(90deg,#15803d,#4ade80)"},
+  PROCESS:     {label:"📅 專案流程",bg:"#eff6ff",fg:"#2563eb",acc:"linear-gradient(90deg,#2563eb,#60a5fa)"},
+  TOOLS:       {label:"🛠 工具",    bg:"#f5f3ff",fg:"#7c3aed",acc:"linear-gradient(90deg,#7c3aed,#a855f7)"},
+  RUBRIC:      {label:"📊 評分標準",bg:"#fdf2f8",fg:"#c026d3",acc:"linear-gradient(90deg,#c026d3,#e879f9)"},
+  VOCAB:       {label:"🔤 核心詞彙",bg:"#ecfeff",fg:"#0891b2",acc:"linear-gradient(90deg,#0891b2,#22d3ee)"},
+};
+
+var V = [
+// ── 設計法則 (Design Principles) ─────────────────────────────────────────────
+{l:"PRINCIPLES",zh:"席克定律",en:"Hick's Law",d:"選項越多，使用者做決定所需的時間越長。應用：將30多種配料分類為視覺卡片（底料、起司、蛋白質），避免決策癱瘓。",note:"菜單選擇過載的解法"},
+{l:"PRINCIPLES",zh:"組塊化",en:"Chunking",d:"將資訊組織成群組，以降低認知負荷。與席克定律搭配使用，防止選項過多造成的決策疲勞。",note:"將配料清單整合為分類區塊"},
+{l:"PRINCIPLES",zh:"漸進式呈現",en:"Progressive Disclosure",d:"逐步揭露進階選項，只在使用者完成前一步驟後才顯示，以保持畫面簡潔。",note:"先選基礎口味，再顯示芝心/焦度/淋醬選項"},
+{l:"PRINCIPLES",zh:"費茲定律",en:"Fitts's Law",d:"到達目標所需的時間取決於其大小和距離。越大、越近的按鈕越易點擊。應用：主要CTA按鈕置於螢幕下方拇指熱區。",note:"手機單手操作人體工學的核心法則"},
+{l:"PRINCIPLES",zh:"限制條件",en:"Constraints",d:"限制使用者可執行的操作，以防止錯誤。例如：以視覺方式禁用不相容的配料組合。",note:"濕性配料上限進度條"},
+{l:"PRINCIPLES",zh:"確認機制",en:"Confirmation",d:"在繼續之前要求使用者驗證的步驟，減少點餐意外錯誤。",note:"與限制條件搭配使用"},
+{l:"PRINCIPLES",zh:"美感即用效應",en:"Aesthetic-Usability Effect",d:"使用者認為美觀的設計更易於使用。精緻的字體排版、留白與美食攝影可建立信任感。",note:"視覺吸引力與品牌信任感的來源"},
+{l:"PRINCIPLES",zh:"系統狀態可見性",en:"Visibility of System Status",d:"透過即時回饋讓使用者隨時了解系統正在發生什麼事。應用：四階段「麵團到餐桌」插畫進度追蹤器。",note:"候餐焦慮感的解法"},
+{l:"PRINCIPLES",zh:"圖像化表徵",en:"Iconic Representation",d:"使用跨文化通用圖示來表達概念，突破語言障礙。應用：辣🌶️、豬肉🐷、素食🥬、清真☪️等飲食標章。",note:"跨文化視覺清晰度的核心"},
+{l:"PRINCIPLES",zh:"心智模型",en:"Mental Model",d:"使用者對系統運作方式的內部認知，受其先前經驗與文化背景影響。應用：份量視覺化對應人數圖示。",note:"個人反思報告的分析重點"},
+{l:"PRINCIPLES",zh:"防呆設計",en:"Poka-Yoke",d:"從設計層面防止錯誤發生的機制，例如以視覺方式禁用無效選項。",note:"Slide 6 的核心法則展示"},
+{l:"PRINCIPLES",zh:"預設用途",en:"Affordance",d:"暗示物件應如何使用的視覺線索。看起來可點擊的按鈕具有強烈的預設用途。",note:"Slide 5 標註重點"},
+{l:"PRINCIPLES",zh:"視覺層級",en:"Visual Hierarchy",d:"透過排列元素的重要性順序，引導使用者的視線流動於介面之中。",note:"Week 4 啟發式評估的評分維度"},
+{l:"PRINCIPLES",zh:"蔡戈尼效應",en:"Zeigarnik Effect",d:"人們對未完成任務的記憶比已完成的更深刻。用於進度追蹤器中，激勵使用者完成流程。",note:"應用於「麵團到餐桌」點餐後視覺體驗"},
+{l:"PRINCIPLES",zh:"推力",en:"Nudge",d:"在不限制自由的情況下，微妙地引導使用者做出更好的選擇。用於跨文化UX設計中。",note:"個人反思報告的分析選項之一"},
+{l:"PRINCIPLES",zh:"圖地關係",en:"Figure-Ground",d:"將視覺元素區分為「前景」（圖）與「背景」（地）的感知傾向。",note:"Week 4 啟發式評估中建議的修正法則"},
+
+// ── 產出成果 (Deliverables) ───────────────────────────────────────────────────
+{l:"DELIVERABLES",zh:"可點擊視覺模型",en:"Clickable Visual Mockup",d:"使用Figma或類似工具製作的互動原型，展示完整使用者操作流程，無需撰寫後端程式碼。",note:"三大關鍵產出之一"},
+{l:"DELIVERABLES",zh:"10頁理論分析簡報",en:"10-Slide Principle Deck",d:"以10頁投影片論證設計決策，使用至少8項《設計的法則》中的原則作為理論依據。",note:"12月31日（週四）當天發表"},
+{l:"DELIVERABLES",zh:"300字個人反思報告",en:"Individual Reflection",d:"分析某一特定《設計的法則》如何幫助跨越視覺介面設計中跨文化易用性鴻溝的個人論述。",note:"12/30晚間11:59前上傳繳交"},
+{l:"DELIVERABLES",zh:"情緒版",en:"Mood Board",d:"定義品牌色彩、字體、風格調性與美學方向的視覺拼貼板。",note:"Slide 2 要求 · 第一週產出"},
+{l:"DELIVERABLES",zh:"8項設計法則對應矩陣",en:"8-Principle Mapping Matrix",d:"將至少8個HCI互動痛點與對應的《設計的法則》原則及視覺應用範例列表呈現。",note:"第一週繳交 · 對應Slide 4"},
+{l:"DELIVERABLES",zh:"低保真線框稿",en:"Low-Fidelity Wireframes",d:"在視覺精修前，粗略呈現導覽結構與版面配置的畫面草圖。",note:"第二週里程碑"},
+{l:"DELIVERABLES",zh:"啟發式評估互評表",en:"Heuristic Audit Form",d:"第四週使用的結構化評估表，各組針對另一組的視覺模型，就6個《設計的法則》維度進行1-5分評分。",note:"12月24日（第四週）同儕互評活動"},
+{l:"DELIVERABLES",zh:"修改前後對比圖",en:"Before vs. After",d:"Slide 9上展示的並排視覺比較圖，呈現根據第四週同儕測試回饋所做的介面改善成果。",note:"易用性走查測試與迭代 (20%) 的評分依據"},
+
+// ── 專案流程 (Project Process) ────────────────────────────────────────────────
+{l:"PROCESS",zh:"第一週：分組與視覺定調",en:"Week 1 — Team Formation",d:"成立跨國團隊，確立品牌視覺情緒版（色彩、字體、風格），並繳交「8項設計法則對應矩陣」。12月3日（週四）。",note:"305研討室，下午1:20–3:50"},
+{l:"PROCESS",zh:"第二週：資訊架構與線框稿",en:"Week 2 — Low-Fi Wireframes",d:"發表畫面動線與低保真線框稿，展示「席克定律」與「漸進式呈現」如何降低視覺雜亂度。12月10日。",note:"305研討室"},
+{l:"PROCESS",zh:"第三週：高質感視覺介面",en:"Week 3 — High-Craft Visual UI",d:"在Figma中完成中高保真視覺畫面（若使用AI初稿須進行人工精修），重點檢視費茲定律與美感即用效應。12月17日。",note:"若使用AI草稿須進行人工精修"},
+{l:"PROCESS",zh:"第四週：視覺走查與啟發式評估",en:"Week 4 — Heuristic Audit",d:"與另一組進行現場可點擊介面走查測試，並填寫「啟發式評估互評表」。12月24日。",note:"同儕視覺評估工作坊"},
+{l:"PROCESS",zh:"第五週：最終提案",en:"Week 5 — Final Pitch",d:"10分鐘現場視覺模型操作展示、10頁法則論證簡報，並繳交300字個人反思報告。12月31日。門戶截止：12/30晚間11:59。",note:"所有最終成果均須在此週繳交"},
+{l:"PROCESS",zh:"設計顧問情境",en:"Consultancy Scenario",d:"你們的團隊扮演國際UX/UI設計顧問公司，為頂級手工披薩旗艦店打造視覺風格與可點擊互動模型。",note:"整個專案的核心情境設定"},
+{l:"PROCESS",zh:"視覺風格",en:"Visual Look & Feel",d:"介面的整體美學印象，涵蓋色彩配置、字體排版、留白與視覺圖像，本專案無需撰寫任何程式碼。",note:"本專案的主要聚焦方向（無需後端）"},
+{l:"PROCESS",zh:"資訊架構",en:"Information Architecture",d:"介面的結構性設計，決定內容如何組織與標示，讓使用者能直覺地導覽。",note:"第二週與Slide 4的重點"},
+{l:"PROCESS",zh:"使用者旅程",en:"User Journey",d:"使用者完成任務所經歷的步驟序列，用於找出互動痛點並改善設計。",note:"Slide 3：標出使用者放棄點餐的斷點"},
+{l:"PROCESS",zh:"互動痛點",en:"Friction Point",d:"使用者體驗中因混亂、過載或設計不良導致猶豫或放棄的時刻。",note:"例如：決策疲勞、候餐焦慮、跨文化困惑"},
+{l:"PROCESS",zh:"跨文化易用性",en:"Cross-Cultural Usability",d:"為來自不同文化背景、飲食習慣與視覺期望的使用者設計直覺友善的介面。",note:"個人反思報告的核心主題"},
+{l:"PROCESS",zh:"易用性走查測試與迭代優化",en:"Usability Iteration",d:"測試設計、收集回饋並進行改善的循環過程，直到解決互動摩擦為止。",note:"佔總分20% · 以修改前後對比圖呈現"},
+{l:"PROCESS",zh:"同儕走查測試",en:"Peer Testing",d:"第四週活動，由一組在不聽取原作者提示的情況下，使用「啟發式評估互評表」測試另一組的可點擊模型。",note:"任務：為3人點一份雙拼披薩"},
+
+// ── 工具 (Tools) ─────────────────────────────────────────────────────────────
+{l:"TOOLS",zh:"Figma",en:"Figma",d:"用於製作線框稿、高保真模型與可點擊原型的主要UI設計工具，支援可編輯圖層匯出。",note:"主要產出工具 · 將AI生成內容匯入此處進行人工精修"},
+{l:"TOOLS",zh:"UX Pilot",en:"UX Pilot",d:"可直接將介面匯出為Figma圖層的AI驅動UI生成工具，用於加速線框稿繪製與視覺風格探索。",note:"推薦用於品牌視覺氛圍與披薩組裝畫面"},
+{l:"TOOLS",zh:"Adobe Firefly",en:"Adobe Firefly",d:"Adobe的AI影像生成器，用於創作客製化的高質感披薩美食攝影圖。",note:"提示詞：俯視角度、暖石盤、自然日光"},
+{l:"TOOLS",zh:"Midjourney",en:"Midjourney",d:"AI影像生成工具，用於製作高品質的食物視覺素材。",note:"提示詞：--ar 1:1，自然日光，暖米色背景"},
+{l:"TOOLS",zh:"AI 為副駕駛",en:"AI as Co-Pilot",d:"課程政策：允許使用AI工具加速設計流程，但所有產出必須在Figma中手動精修，以有意識地落實《設計的法則》。",note:"非自動駕駛 — 必須進行人工精修"},
+{l:"TOOLS",zh:"人機協作核心規範",en:"Human-in-the-Loop",d:"每一張AI生成的畫面都必須手動調整，以滿足費茲定律與席克定律等HCI原則的要求。",note:"AI原始產出通常忽略人體工學"},
+{l:"TOOLS",zh:"透明度要求",en:"Transparency Requirement",d:"在簡報第8或第9頁，揭露所使用的AI工具，並展示團隊針對AI原始草稿所做的至少一項具體人工優化對比。",note:"AI使用規範的一部分"},
+
+// ── 評分標準 (Rubric) ─────────────────────────────────────────────────────────
+{l:"RUBRIC",zh:"設計法則與理論應用 (35%)",en:"Principle Application (35%)",d:"精準且有意識地將8項以上《設計的法則》融入介面排版，對視覺易用性有明確因果改善。",note:"最高比重評分標準 — 35分"},
+{l:"RUBRIC",zh:"視覺美學質感與流程流暢度 (30%)",en:"Visual Craft & Flow (30%)",d:"具高度一致性的專業級視覺風格（字體、色彩、留白），可點擊畫面流程流暢無死角。",note:"30分 — 不可有斷裂的跳轉連結"},
+{l:"RUBRIC",zh:"易用性走查測試與迭代優化 (20%)",en:"Usability Iteration (20%)",d:"具備清晰的「修改前後」視覺優化對比，並有第四週同儕測試回饋支持，含AI草稿改善對比。",note:"20分 — 必須呈現測試證據"},
+{l:"RUBRIC",zh:"跨文化視覺與互動反思 (15%)",en:"Cross-Cultural Reflection (15%)",d:"300字反思報告深入剖析文化飲食習慣與視覺心智模型如何影響介面設計決策。",note:"15分 — 個人繳交"},
+{l:"RUBRIC",zh:"優異 (90–100分)",en:"Exemplary (90–100)",d:"精準融入法則、具備工作室級視覺質感、清晰的修改前後迭代對比，以及深入的跨文化反思報告。",note:"最高評分等級"},
+{l:"RUBRIC",zh:"良好 (80–89分)",en:"Proficient (80–89)",d:"正確使用8項法則，視覺畫面整潔但有輕微瑕疵，有提及同儕回饋，反思內容完整。",note:"中等評分等級"},
+{l:"RUBRIC",zh:"待加強 (70–79分)",en:"Developing (70–79)",d:"過度依賴通用外送App模板，缺乏設計法則論證，僅有粗糙線框稿，無易用性迭代證據。",note:"較低評分等級 — 避免套用通用模板"},
+
+// ── 核心詞彙 (Key Vocabulary) ─────────────────────────────────────────────────
+{l:"VOCAB",zh:"人機互動 (HCI)",en:"Human-Computer Interaction",d:"研究人如何與電腦互動，以及如何設計友善系統的學術領域。",note:"本研討會的核心學科"},
+{l:"VOCAB",zh:"《設計的法則》",en:"Universal Principles of Design",d:"Lidwell、Holden與Butler所著的設計參考書，收錄跨領域通用的125項設計法則。",note:"本專案的核心理論架構"},
+{l:"VOCAB",zh:"職人披薩旗艦店",en:"Artisan Pizza Shop",d:"委託設計的高端手工披薩餐廳，是整個視覺UI模型的設計對象。",note:"手機App或店內自助點餐機二選一"},
+{l:"VOCAB",zh:"決策疲勞",en:"Decision Fatigue",d:"使用者面對過多選項後，決策品質逐漸下降的現象。由席克定律與組塊化來解決。",note:"本專案的關鍵HCI互動痛點之一"},
+{l:"VOCAB",zh:"食材透明度",en:"Ingredient Transparency",d:"清楚傳達每道餐點內含食材的設計目標，透過圖像化表徵與視覺標示來實現。",note:"關鍵HCI互動痛點之一"},
+{l:"VOCAB",zh:"候餐焦慮感",en:"Waiting-Time Anxiety",d:"使用者在等待訂單處理過程中，因不確定性產生的焦慮感。由系統狀態可見性來解決。",note:"關鍵HCI互動痛點 → 「麵團到餐桌」追蹤器"},
+{l:"VOCAB",zh:"視覺雜亂",en:"Visual Clutter",d:"介面中過多元素互相競爭注意力，導致易用性下降的問題。",note:"由席克定律、組塊化、漸進式呈現來解決"},
+{l:"VOCAB",zh:"拇指熱區",en:"Thumb Zone",d:"使用者單手持機時拇指最自然可觸達的螢幕區域。主要CTA按鈕應放置於此。",note:"費茲定律在手機端的應用"},
+{l:"VOCAB",zh:"主要行動按鈕 (CTA)",en:"CTA Button",d:"引導使用者執行主要操作的顯眼互動元件，例如「加入訂單」、「結帳」。",note:"應位於下方拇指熱區，具備高對比度"},
+{l:"VOCAB",zh:"字體排版",en:"Typography",d:"字型選擇、大小、字重與間距的設計藝術，使文字具可讀性並保持視覺一致性。",note:"視覺風格的核心元素"},
+{l:"VOCAB",zh:"色彩心理學",en:"Color Psychology",d:"研究色彩如何影響人類感知、情緒與行為的學問，應用於美感即用效應與Slide 8。",note:"品牌色彩選擇的理論依據"},
+{l:"VOCAB",zh:"留白",en:"Whitespace",d:"設計元素周圍的空白空間，可提升可讀性、視覺層級與設計品質的感知。",note:"雜誌排版/極簡風格的關鍵元素"},
+{l:"VOCAB",zh:"「麵團到餐桌」進度追蹤器",en:"Dough-to-Door Tracker",d:"四階段插畫視覺進度追蹤器：麵團塑形 → 柴燒窯烤 → 裝盒 → 外送。應用「系統狀態可見性」與「蔡戈尼效應」。",note:"點餐後視覺體驗 · Slide 7"},
+{l:"VOCAB",zh:"飲食禁忌圖示標章",en:"Dietary Badge Icons",d:"用於跨文化清晰溝通的通用飲食圖示：辣🌶️、豬肉🐷、素食🥬、清真☪️。",note:"圖像化表徵的應用"},
+{l:"VOCAB",zh:"暖系極簡",en:"Warm Minimalist",d:"目標視覺調性：暖色大地系色調、充足留白、雜誌排版風格，避免雜亂的速食店模板。",note:"AI提示詞的情境關鍵字"},
+{l:"VOCAB",zh:"雙拼披薩",en:"Half-and-Half Pizza",d:"第四週測試任務：點一份一半素食、一半肉類的客製化披薩，測試介面的視覺引導能力。",note:"啟發式評估的情境走查任務"},
+{l:"VOCAB",zh:"貢獻度分配",en:"Workload Percentage",d:"同儕互評表的最終部分，全體組員共同分配100%的專案工作投入比例。",note:"Teammate A + B + C + 本人 = 100%"},
+];
+
+// ── GAME LOGIC ────────────────────────────────────────────────────────────────
+var deck=[],idx=0,cp=0,ch=0,cbv=0,toRev=[],ronde=1,rev=false,activeFilter="ALL";
+function getMode(){return document.querySelector('input[name="mode"]:checked').value;}
+function shuffle(a){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=b[i];b[i]=b[j];b[j]=t;}return b;}
+function setFilter(f,btn){activeFilter=f;document.querySelectorAll(".fb").forEach(function(b){b.classList.remove("on");});btn.classList.add("on");restartAll();}
+function buildDeck(src){var base=activeFilter==="ALL"?src.slice():src.filter(function(c){return c.l===activeFilter;});return shuffle(base);}
+function restartAll(){cp=0;ch=0;cbv=0;toRev=[];ronde=1;idx=0;V.forEach(function(c){delete c._h;delete c._b;});deck=buildDeck(V);document.getElementById("qv").style.display="";document.getElementById("rv").style.display="none";document.getElementById("fv3").style.display="none";document.getElementById("rb").textContent="第 1 輪";upStats();showCard();}
+function nextRonde(){ronde++;deck=shuffle(toRev.slice());toRev=[];idx=0;document.getElementById("rv").style.display="none";document.getElementById("qv").style.display="";document.getElementById("rb").textContent="第 "+ronde+" 輪";upStats();showCard();}
+function showCard(){
+  rev=false;
+  var c=deck[idx],cfg=LCFG[c.l],mode=getMode();
+  document.getElementById("card").style.setProperty("--acc",cfg.acc);
+  document.getElementById("cn").textContent="#"+(idx+1);
+  var ctb=document.getElementById("ctb");ctb.textContent=cfg.label;ctb.style.background=cfg.bg;ctb.style.color=cfg.fg;
+  if(mode==="zh"){
+    document.getElementById("front-zh").style.display="";document.getElementById("front-def").style.display="none";
+    document.getElementById("term-disp").textContent=c.zh;document.getElementById("term-hint").textContent=c.l+" — 這個詞是什麼意思？";
+    document.getElementById("ans-zh-wrap").style.display="";document.getElementById("ans-def-wrap").style.display="none";
+    document.getElementById("ans-def").textContent=c.d;document.getElementById("ans-en").textContent="English: "+c.en;
+  } else {
+    document.getElementById("front-zh").style.display="none";document.getElementById("front-def").style.display="";
+    document.getElementById("front-def").textContent=c.d;
+    document.getElementById("ans-zh-wrap").style.display="none";document.getElementById("ans-def-wrap").style.display="";
+    document.getElementById("ans-term").textContent=c.zh+" ("+c.en+")";
+  }
+  var noteEl=document.getElementById("ans-note");
+  if(c.note){noteEl.textContent="💡 "+c.note;noteEl.style.display="";}else{noteEl.style.display="none";}
+  document.getElementById("ans").style.display="none";document.getElementById("tap").style.display="";document.getElementById("ba").style.display="none";document.getElementById("card").className="card";
+  document.getElementById("ctr").textContent=(idx+1)+"/"+deck.length;
+  var pct=Math.round(idx/deck.length*100);document.getElementById("pb").style.width=pct+"%";
+  document.getElementById("pl").textContent=idx+" 完成";document.getElementById("pr").textContent=deck.length+" 張";
+}
+function reveal(){if(rev)return;rev=true;document.getElementById("ans").style.display="";document.getElementById("tap").style.display="none";document.getElementById("ba").style.display="";document.getElementById("card").className="card done";}
+function rate(r){var c=deck[idx];if(r===2)cp++;else if(r===1){ch++;c._h=(c._h||0)+1;toRev.push(c);}else{cbv++;c._b=(c._b||0)+1;toRev.push(c);}upStats();idx++;if(idx>=deck.length){showResult();return;}showCard();}
+function upStats(){document.getElementById("sp").textContent=cp;document.getElementById("sh").textContent=ch;document.getElementById("sb").textContent=cbv;}
+function showResult(){
+  document.getElementById("pb").style.width="100%";document.getElementById("qv").style.display="none";
+  if(toRev.length===0){document.getElementById("fv3").style.display="";return;}
+  document.getElementById("rv").style.display="";document.getElementById("rp").textContent=cp;document.getElementById("rh").textContent=ch;document.getElementById("rbb").textContent=cbv;
+  var pct=Math.round(cp/deck.length*100);
+  document.getElementById("ri2").textContent=pct>=90?"🏆":pct>=70?"🌟":pct>=50?"💪":"😤";
+  document.getElementById("rt").textContent="第 "+ronde+" 輪完成！";
+  document.getElementById("rs").textContent=pct>=90?"幾乎完美！還剩 "+toRev.length+" 張。":pct>=70?"不錯！還有 "+toRev.length+" 張需要複習。":"加油！"+toRev.length+" 張等你拿下。";
+  document.getElementById("nb").textContent="複習 "+toRev.length+" 張不會的";
+  var rl=document.getElementById("rl");rl.innerHTML="";
+  var bl=toRev.filter(function(v){return (v._b||0)>0;});
+  if(bl.length===0){rl.innerHTML="<div style='padding:10px 12px;font-size:12px;color:#8a8478;text-align:center'>沒有難倒你的題目 🎉</div>";}
+  else{bl.forEach(function(v){var d=document.createElement("div");d.className="ri";d.innerHTML="<span class='ri-term'>"+v.zh+"</span><span class='ri-score'>✗"+(v._b||0)+"</span>";rl.appendChild(d);});document.getElementById("rlw").style.display="";}
+}
+document.querySelectorAll('input[name="mode"]').forEach(function(r){r.addEventListener("change",function(){if(!rev)showCard();});});
+restartAll();
+</script>
+</body>
+</html>

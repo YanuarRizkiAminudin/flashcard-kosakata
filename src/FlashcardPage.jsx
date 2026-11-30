@@ -6,6 +6,26 @@ const flashcards = [
   // MANDARIN
   // ══════════════════════════════════════════
   {
+    id: 'ASE1',
+    category: 'English',
+    categoryColor: '#fef3e2', categoryTextColor: '#b45309',
+    icon: '🍕',
+    title: 'Artisan Slice HCI — English',
+    kartu: 60,
+    level: 'Principles · Deliverables · Process · Tools · Rubric',
+    route: '/game/artisan-slice-en',
+  },
+  {
+    id: 'ASZ1',
+    category: 'Mandarin',
+    categoryColor: '#fce7f3', categoryTextColor: '#9d174d',
+    icon: '🍕',
+    title: 'Artisan Slice HCI — 中文',
+    kartu: 60,
+    level: '設計法則 · 產出成果 · 流程 · 工具 · 評分',
+    route: '/game/artisan-slice-zh',
+  },
+  {
     id: 'LLM1',
     category: 'Mandarin',
     categoryColor: '#fce7f3', categoryTextColor: '#9d174d',

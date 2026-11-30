@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artisan Slice HCI — English Flashcard</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#eef2f7;font-family:"DM Sans",sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px 12px 40px;}
+#app{width:100%;max-width:540px;}
+h1{font-size:15px;font-weight:700;color:#1a1814;text-align:center;margin-bottom:3px;}
+.sub{font-size:12px;color:#8a8478;text-align:center;margin-bottom:10px;}
+.mode-sw{display:flex;background:#fff;border:1px solid #e8e4dc;border-radius:99px;padding:3px;gap:2px;margin-bottom:10px;}
+.mode-sw label{flex:1;text-align:center;font-size:11px;font-weight:600;cursor:pointer;padding:6px 8px;border-radius:99px;color:#8a8478;transition:all .2s;user-select:none;}
+.mode-sw input[type=radio]{display:none;}
+.mode-sw input[type=radio]:checked+label{background:linear-gradient(135deg,#b45309,#f59e0b);color:#fff;box-shadow:0 2px 8px rgba(180,83,9,.3);}
+.filters{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-bottom:8px;}
+.fb{padding:5px 11px;border-radius:99px;border:1px solid #e8e4dc;background:#fff;color:#8a8478;font-size:11px;font-weight:600;cursor:pointer;transition:all .15s;}
+.fb:hover{border-color:#b45309;color:#b45309;}
+.fb.on{background:#b45309;color:#fff;border-color:#b45309;}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;}
+.badge{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:3px 11px;border-radius:99px;background:#fef3e2;color:#b45309;}
+.ctr{font-size:13px;color:#8a8478;}
+.pbar-bg{height:4px;background:#e8e4dc;border-radius:99px;margin-bottom:.4rem;}
+.pbar{height:4px;background:linear-gradient(90deg,#b45309,#f59e0b);border-radius:99px;transition:width .4s;}
+.plabels{display:flex;justify-content:space-between;font-size:11px;color:#8a8478;margin-bottom:.7rem;}
+.pills{display:flex;gap:6px;margin-bottom:.8rem;}
+.pill{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;padding:6px 4px;border-radius:99px;border:1px solid;font-size:12px;font-weight:500;}
+.pl-p{background:#f0fdf4;border-color:#86efac;color:#15803d;}
+.pl-h{background:#fef3e2;border-color:#f5c97a;color:#a05c00;}
+.pl-b{background:#fff1f2;border-color:#fca5a5;color:#dc2626;}
+.dot{width:6px;height:6px;border-radius:50%;display:inline-block;}
+.dp{background:#15803d;}.dh{background:#a05c00;}.db{background:#dc2626;}
+.card{background:#fff;border:1px solid #e8e4dc;border-radius:20px;box-shadow:0 4px 20px rgba(180,83,9,.08);min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.6rem 1.4rem;margin-bottom:.8rem;cursor:pointer;position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s;}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--acc,linear-gradient(90deg,#b45309,#f59e0b));}
+.card:hover:not(.done){transform:translateY(-2px);box-shadow:0 8px 28px rgba(180,83,9,.15);}
+.card-badges{display:flex;gap:6px;margin-bottom:.8rem;flex-wrap:wrap;justify-content:center;}
+.card-num{font-size:10px;font-weight:600;color:#a0aec0;background:#f7f8fa;border:1px solid #e8e4dc;border-radius:99px;padding:2px 8px;}
+.cat-badge{font-size:10px;font-weight:700;border-radius:99px;padding:2px 10px;}
+.term{font-size:22px;font-weight:700;color:#1a1814;text-align:center;line-height:1.3;}
+.term-hint{font-size:11px;color:#b0a8c4;text-align:center;margin-top:6px;}
+.def-front{font-size:15px;font-weight:600;color:#1a1814;text-align:center;line-height:1.6;width:100%;background:#fef3e2;border:1.5px solid #fcd34d;border-radius:12px;padding:12px 14px;}
+.tap{font-size:12px;color:#b0a8c4;margin-top:1rem;display:flex;align-items:center;gap:5px;}
+.ans{margin-top:.8rem;width:100%;animation:fup .25s ease;}
+@keyframes fup{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+.dl{width:36px;height:1px;background:#e8e4dc;margin:0 auto .7rem;}
+.atag{font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#b0a8c4;margin-bottom:4px;text-align:center;}
+.ans-box{background:#fef3e2;border:1.5px solid #fcd34d;border-radius:12px;padding:12px 16px;width:100%;}
+.ans-def{font-size:14px;font-weight:600;color:#1a1814;line-height:1.7;}
+.ans-term{font-size:20px;font-weight:700;color:#b45309;text-align:center;margin-bottom:6px;}
+.ans-note{font-size:11px;color:#a05c00;background:#fef3e2;border-radius:8px;padding:6px 12px;margin-top:8px;font-style:italic;text-align:center;}
+.btnrow{display:flex;gap:7px;margin-bottom:.7rem;}
+.cb{flex:1;padding:10px 5px;border-radius:13px;border:1.5px solid;font-family:"DM Sans",sans-serif;font-size:11px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:all .14s;}
+.cb-ico{font-size:17px;}.cb-sub{font-size:9px;font-weight:500;opacity:.7;}
+.cb-p{background:#f0fdf4;border-color:#86efac;color:#15803d;}.cb-p:hover{background:#dcfce7;}
+.cb-h{background:#fef3e2;border-color:#f5c97a;color:#a05c00;}.cb-h:hover{background:#fde8c2;}
+.cb-b{background:#fff1f2;border-color:#fca5a5;color:#dc2626;}.cb-b:hover{background:#fee2e2;}
+.res{text-align:center;padding:.8rem 0;}
+.res-ico{font-size:52px;margin-bottom:.7rem;}
+.res-title{font-size:20px;font-weight:700;color:#1a1814;margin-bottom:.3rem;}
+.res-sub{font-size:13px;color:#8a8478;margin-bottom:1.2rem;line-height:1.6;}
+.srow{display:flex;gap:7px;margin-bottom:1.2rem;}
+.sbox{flex:1;padding:10px 5px;border-radius:13px;border:1px solid;text-align:center;}
+.sn{font-size:22px;font-weight:700;}.sl{font-size:10px;margin-top:2px;font-weight:500;}
+.sbp{background:#f0fdf4;border-color:#86efac;color:#15803d;}
+.sbh{background:#fef3e2;border-color:#f5c97a;color:#a05c00;}
+.sbb{background:#fff1f2;border-color:#fca5a5;color:#dc2626;}
+.rlist-wrap{text-align:left;margin-bottom:1rem;}
+.rlist-ttl{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#8a8478;margin-bottom:6px;}
+.rlist{border:1px solid #e8e4dc;border-radius:13px;overflow:hidden;max-height:200px;overflow-y:auto;}
+.ri{display:flex;align-items:flex-start;gap:8px;padding:8px 12px;border-bottom:1px solid #f0f0f0;background:#fff;}
+.ri:last-child{border-bottom:none;}
+.ri-term{font-size:13px;font-weight:700;color:#b45309;flex:1;}
+.ri-score{font-size:10px;font-weight:700;border-radius:99px;padding:2px 7px;background:#fff1f2;color:#dc2626;flex-shrink:0;}
+.btnbig{width:100%;padding:13px;border-radius:13px;font-family:"DM Sans",sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:opacity .2s;margin-bottom:8px;border:none;}
+.btn-orange{background:linear-gradient(135deg,#b45309,#f59e0b);color:#fff;box-shadow:0 3px 10px rgba(180,83,9,.25);}
+.btn-orange:hover{opacity:.9;}
+.btn-ghost{background:transparent;border:1.5px solid #e8e4dc!important;color:#8a8478;}
+.btn-ghost:hover{background:#fef3e2;}
+.final{text-align:center;padding:2.5rem 0;}
+</style>
+</head>
+<body>
+<div id="app">
+  <h1>🍕 Artisan Slice HCI — English</h1>
+  <p class="sub">HCI Master's Seminar 2026 · Prof. Siu-Tsen Shen · per term</p>
+
+  <div style="font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#8a8478;text-align:center;margin-bottom:5px;">MODE</div>
+  <div class="mode-sw">
+    <input type="radio" name="mode" id="m-en" value="en" checked>
+    <label for="m-en">📖 Term → Definition</label>
+    <input type="radio" name="mode" id="m-def" value="def">
+    <label for="m-def">🔁 Definition → Term</label>
+  </div>
+
+  <div class="filters" id="filters">
+    <button class="fb on" onclick="setFilter('ALL',this)">All</button>
+    <button class="fb" onclick="setFilter('PRINCIPLES',this)">⚖️ Principles</button>
+    <button class="fb" onclick="setFilter('DELIVERABLES',this)">📦 Deliverables</button>
+    <button class="fb" onclick="setFilter('PROCESS',this)">📅 Process</button>
+    <button class="fb" onclick="setFilter('TOOLS',this)">🛠 Tools</button>
+    <button class="fb" onclick="setFilter('RUBRIC',this)">📊 Rubric</button>
+    <button class="fb" onclick="setFilter('VOCAB',this)">🔤 Key Vocab</button>
+  </div>
+
+  <div id="qv">
+    <div class="topbar"><span class="badge" id="rb">Round 1</span><span class="ctr" id="ctr">1/--</span></div>
+    <div class="pbar-bg"><div class="pbar" id="pb" style="width:0%"></div></div>
+    <div class="plabels"><span id="pl">0 done</span><span id="pr">-- cards</span></div>
+    <div class="pills">
+      <div class="pill pl-p"><span class="dot dp"></span>&nbsp;<span id="sp">0</span>&nbsp;Got it</div>
+      <div class="pill pl-h"><span class="dot dh"></span>&nbsp;<span id="sh">0</span>&nbsp;Almost</div>
+      <div class="pill pl-b"><span class="dot db"></span>&nbsp;<span id="sb">0</span>&nbsp;Miss</div>
+    </div>
+    <div class="card" id="card" onclick="reveal()">
+      <div class="card-badges">
+        <span class="card-num" id="cn">#1</span>
+        <span class="cat-badge" id="ctb"></span>
+      </div>
+      <div id="front-en">
+        <div class="term" id="term-disp"></div>
+        <div class="term-hint" id="term-hint"></div>
+      </div>
+      <div class="def-front" id="front-def" style="display:none"></div>
+      <div class="tap" id="tap"><span>👆</span>Tap for answer</div>
+      <div class="ans" id="ans" style="display:none">
+        <div class="dl"></div>
+        <div id="ans-en-wrap">
+          <div class="atag">📖 DEFINITION</div>
+          <div class="ans-box"><div class="ans-def" id="ans-def"></div></div>
+        </div>
+        <div id="ans-def-wrap" style="display:none">
+          <div class="atag">✅ TERM</div>
+          <div class="ans-term" id="ans-term"></div>
+        </div>
+        <div class="ans-note" id="ans-note" style="display:none"></div>
+      </div>
+    </div>
+    <div class="btnrow" id="ba" style="display:none">
+      <button class="cb cb-b" onclick="rate(0)"><span class="cb-ico">😵</span><span>Miss</span><span class="cb-sub">Retry</span></button>
+      <button class="cb cb-h" onclick="rate(1)"><span class="cb-ico">🤔</span><span>Almost</span><span class="cb-sub">Retry</span></button>
+      <button class="cb cb-p" onclick="rate(2)"><span class="cb-ico">✅</span><span>Got it</span><span class="cb-sub">Next</span></button>
+    </div>
+  </div>
+
+  <div id="rv" style="display:none">
+    <div class="res">
+      <div class="res-ico" id="ri2">🌟</div>
+      <div class="res-title" id="rt">Round 1 Done!</div>
+      <div class="res-sub" id="rs"></div>
+      <div class="srow">
+        <div class="sbox sbp"><div class="sn" id="rp">0</div><div class="sl">Got it</div></div>
+        <div class="sbox sbh"><div class="sn" id="rh">0</div><div class="sl">Almost</div></div>
+        <div class="sbox sbb"><div class="sn" id="rbb">0</div><div class="sl">Miss</div></div>
+      </div>
+      <div class="rlist-wrap" id="rlw" style="display:none">
+        <div class="rlist-ttl">Review these</div>
+        <div class="rlist" id="rl"></div>
+      </div>
+      <button class="btnbig btn-orange" id="nb" onclick="nextRonde()">Retry missed cards</button>
+      <button class="btnbig btn-ghost" onclick="restartAll()">Start over</button>
+    </div>
+  </div>
+
+  <div id="fv3" style="display:none">
+    <div class="final">
+      <div style="font-size:60px;margin-bottom:1rem;">🏆</div>
+      <div style="font-size:22px;font-weight:700;color:#1a1814;margin-bottom:.5rem;">Perfect!</div>
+      <div style="font-size:14px;color:#8a8478;margin-bottom:1.5rem;">You nailed all Artisan Slice HCI terms 🍕</div>
+      <button class="btnbig btn-orange" onclick="restartAll()">Start over</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var LCFG = {
+  PRINCIPLES:  {label:"⚖️ Principles",  bg:"#fef3e2",fg:"#b45309",acc:"linear-gradient(90deg,#b45309,#f59e0b)"},
+  DELIVERABLES:{label:"📦 Deliverables",bg:"#f0fdf4",fg:"#15803d",acc:"linear-gradient(90deg,#15803d,#4ade80)"},
+  PROCESS:     {label:"📅 Process",     bg:"#eff6ff",fg:"#2563eb",acc:"linear-gradient(90deg,#2563eb,#60a5fa)"},
+  TOOLS:       {label:"🛠 Tools",       bg:"#f5f3ff",fg:"#7c3aed",acc:"linear-gradient(90deg,#7c3aed,#a855f7)"},
+  RUBRIC:      {label:"📊 Rubric",      bg:"#fdf2f8",fg:"#c026d3",acc:"linear-gradient(90deg,#c026d3,#e879f9)"},
+  VOCAB:       {label:"🔤 Key Vocab",   bg:"#ecfeff",fg:"#0891b2",acc:"linear-gradient(90deg,#0891b2,#22d3ee)"},
+};
+
+var V = [
+// ── LIDWELL PRINCIPLES ───────────────────────────────────────────────────────
+{l:"PRINCIPLES",t:"Hick's Law",d:"The more choices presented, the longer it takes to make a decision. Used to reduce menu overload by grouping toppings into clean visual cards.",note:"Applied: group 30+ toppings → Bases / Cheeses / Proteins"},
+{l:"PRINCIPLES",t:"Chunking",d:"Organizing information into groups or chunks to reduce cognitive load. Pairs with Hick's Law to prevent decision paralysis.",note:"Applied: ingredient categories instead of one long text list"},
+{l:"PRINCIPLES",t:"Progressive Disclosure",d:"Revealing advanced options step by step, only after the user completes a prior step, to prevent screen clutter.",note:"Applied: show crust stuffing & drizzle only after base pizza selected"},
+{l:"PRINCIPLES",t:"Fitts's Law",d:"The time to reach a target depends on its size and distance. Larger, closer buttons = easier to tap on mobile.",note:"Applied: primary CTA buttons in bottom thumb zone with generous padding"},
+{l:"PRINCIPLES",t:"Constraints",d:"Limiting the actions users can take to prevent errors. E.g., visually graying out incompatible topping combinations.",note:"Applied: max 3 wet toppings meter with visual feedback"},
+{l:"PRINCIPLES",t:"Confirmation",d:"A step requiring user to verify before proceeding, reducing accidental errors in an order.",note:"Applied: paired with Constraints to prevent order mistakes"},
+{l:"PRINCIPLES",t:"Aesthetic-Usability Effect",d:"Users perceive aesthetically pleasing designs as easier to use. Editorial typography, whitespace, and food photography build trust.",note:"Applied: cohesive visual look & feel = effortless interface"},
+{l:"PRINCIPLES",t:"Visibility of System Status",d:"Keeping users informed about what is happening in the system through timely feedback.",note:"Applied: 4-stage 'Dough-to-Door' illustrated progress tracker"},
+{l:"PRINCIPLES",t:"Iconic Representation",d:"Using universally recognized icons to represent concepts across cultures and languages.",note:"Applied: spicy 🌶️, pork 🐷, vegetarian 🥬, halal ☪️ dietary badges"},
+{l:"PRINCIPLES",t:"Mental Model",d:"A user's internal representation of how a system works, shaped by prior experience and cultural background.",note:"Applied: visual slice-size diagrams mapped to people icons"},
+{l:"PRINCIPLES",t:"Poka-Yoke",d:"Design feature that prevents errors from occurring in the first place, e.g., disabling invalid options visually.",note:"Applied: incompatible topping combinations visually disabled"},
+{l:"PRINCIPLES",t:"Affordance",d:"Visual cues that suggest how an object should be used. Buttons that look clickable have strong affordance.",note:"Applied: annotated UI mockups showing clear clickable affordances"},
+{l:"PRINCIPLES",t:"Visual Hierarchy",d:"Arranging elements to show their order of importance, guiding the user's eye through the interface.",note:"Week 4 audit dimension"},
+{l:"PRINCIPLES",t:"Figure-Ground",d:"The perceptual tendency to separate elements into 'figure' (foreground) and 'ground' (background).",note:"Suggested fix principle in Week 4 Heuristic Audit"},
+{l:"PRINCIPLES",t:"Zeigarnik Effect",d:"People remember uncompleted tasks better than completed ones. Used in progress trackers to motivate users to finish.",note:"Applied: 'Dough-to-Door' post-order visual tracker"},
+{l:"PRINCIPLES",t:"Nudge",d:"Subtly steering users toward better choices without restricting freedom. Used in cross-cultural UX design.",note:"Individual reflection prompt: how nudge bridges cultural usability gaps"},
+
+// ── DELIVERABLES ─────────────────────────────────────────────────────────────
+{l:"DELIVERABLES",t:"Clickable Visual Mockup",d:"An interactive prototype in Figma or similar tool showing full user flow — no backend coding required.",note:"Key deliverable 1 of 3"},
+{l:"DELIVERABLES",t:"10-Slide Principle Deck",d:"A presentation deck of 10 slides justifying design choices using at least 8 Lidwell principles.",note:"Key deliverable 2 — due Thu Dec 31"},
+{l:"DELIVERABLES",t:"Individual Reflection (300 words)",d:"A personal essay analyzing how one Lidwell principle helped bridge a cross-cultural usability gap in the pizza interface.",note:"Due Wed Dec 30, 11:59 PM portal upload"},
+{l:"DELIVERABLES",t:"Mood Board",d:"A visual collage defining the brand's color palette, typography, tone, and aesthetic direction for the pizza app.",note:"Slide 2 requirement — Week 1 deliverable"},
+{l:"DELIVERABLES",t:"8-Principle Mapping Matrix",d:"A table mapping at least 8 HCI friction points to their corresponding Lidwell principles and visual UI applications.",note:"Week 1 submission + Slide 4"},
+{l:"DELIVERABLES",t:"Low-Fidelity Wireframes",d:"Rough screen sketches showing navigation structure and layout before visual refinement.",note:"Week 2 milestone"},
+{l:"DELIVERABLES",t:"Heuristic Audit Form",d:"A structured evaluation form used in Week 4 where teams rate another team's visual mockup on 6 Lidwell dimensions.",note:"Week 4 peer-review activity"},
+{l:"DELIVERABLES",t:"Before vs. After",d:"A side-by-side visual comparison on Slide 9 showing UI improvements made based on Week 4 peer testing feedback.",note:"Slide 9 requirement — graded under Usability Iteration (20%)"},
+
+// ── PROJECT PROCESS ───────────────────────────────────────────────────────────
+{l:"PROCESS",t:"Week 1 — Team Formation",d:"Form international teams, define brand visual mood board, and submit the 8-Principle Mapping Matrix. Thu Dec 3.",note:"Room 305, 1:20–3:50 PM"},
+{l:"PROCESS",t:"Week 2 — Low-Fi Wireframes",d:"Present screen flows and wireframes demonstrating Hick's Law and Progressive Disclosure to reduce visual clutter. Thu Dec 10.",note:"Room 305"},
+{l:"PROCESS",t:"Week 3 — High-Craft Visual UI",d:"Complete mid-to-high fidelity visual screens in Figma focusing on Fitts's Law and Aesthetic-Usability Effect. Thu Dec 17.",note:"Refine from AI drafts if used"},
+{l:"PROCESS",t:"Week 4 — Heuristic Audit",d:"Pair with another team, walk through clickable UI flows, and complete the Heuristic Audit Form. Thu Dec 24.",note:"Peer visual evaluation session"},
+{l:"PROCESS",t:"Week 5 — Final Pitch",d:"10-minute live visual mockup walkthrough, 10-slide deck, and 300-word reflection. Thu Dec 31. Portal deadline: Wed Dec 30, 11:59 PM.",note:"Final deliverables all due"},
+{l:"PROCESS",t:"Consultancy Scenario",d:"Your team acts as an international UX/UI design consultancy creating a visual look & feel for a flagship artisan pizza shop.",note:"Core framing of the whole project"},
+{l:"PROCESS",t:"Visual Look & Feel",d:"The overall aesthetic impression of a UI — including color palette, typography, spacing, and imagery — without any coding.",note:"The primary focus of this project (no backend required)"},
+{l:"PROCESS",t:"Information Architecture",d:"The structural design of a UI — how content is organized and labeled so users can navigate intuitively.",note:"Week 2 and Slide 4 focus"},
+{l:"PROCESS",t:"User Journey",d:"The sequence of steps a user takes to complete a task, used to identify friction points and improve design.",note:"Slide 3: pinpoint where users abandon orders"},
+{l:"PROCESS",t:"Friction Point",d:"A moment in the user experience where confusion, overload, or poor design causes hesitation or abandonment.",note:"E.g., decision fatigue, waiting anxiety, cross-cultural confusion"},
+{l:"PROCESS",t:"Cross-Cultural Usability",d:"Designing interfaces that work intuitively for users from different cultural backgrounds, dining norms, and visual expectations.",note:"Core theme of individual reflection"},
+{l:"PROCESS",t:"Usability Iteration",d:"The process of testing a design, gathering feedback, and making improvements — repeated until friction is resolved.",note:"Worth 20% of grade; shown via Before vs. After"},
+{l:"PROCESS",t:"Peer Testing",d:"Week 4 activity where one team tests another's clickable mockup using the Heuristic Audit Form without hints from creators.",note:"Task: order a half-and-half pizza for 3 people"},
+
+// ── TOOLS ─────────────────────────────────────────────────────────────────────
+{l:"TOOLS",t:"Figma",d:"Primary UI design tool for creating wireframes, high-fidelity mockups, and clickable prototypes with editable layers.",note:"Main deliverable tool — export AI output here for manual refinement"},
+{l:"TOOLS",t:"UX Pilot",d:"AI-powered UI generator that exports directly to Figma frames — used to accelerate wireframing and visual exploration.",note:"Recommended for brand look & feel + pizza builder screens"},
+{l:"TOOLS",t:"Uizard",d:"AI UI mockup tool for rapid prototyping from text prompts or sketches.",note:"Alternative to UX Pilot"},
+{l:"TOOLS",t:"Adobe Firefly",d:"Adobe's AI image generator — used to create custom appetizing pizza photography for the interface.",note:"Prompt: top-down studio food photography, warm stone plate"},
+{l:"TOOLS",t:"Midjourney",d:"AI image generation tool — used to produce high-craft food visuals for the pizza app.",note:"Prompt: --ar 1:1, natural daylight, neutral warm beige background"},
+{l:"TOOLS",t:"AI as Co-Pilot",d:"The course policy: AI tools are permitted to accelerate design, but all output must be manually refined in Figma to intentionally apply Lidwell principles.",note:"NOT autopilot — human refinement is required"},
+{l:"TOOLS",t:"Human-in-the-Loop",d:"The requirement that every AI-generated screen be manually adjusted to satisfy HCI principles such as Fitts's Law and Hick's Law.",note:"Raw AI output ignores ergonomics — you must fix it"},
+{l:"TOOLS",t:"Transparency Requirement",d:"On Slide 8 or 9 of your deck, disclose which AI tools were used and show one specific manual improvement over the raw AI draft.",note:"Part of the AI usage policy"},
+
+// ── GRADING RUBRIC ────────────────────────────────────────────────────────────
+{l:"RUBRIC",t:"Principle Application (35%)",d:"Masterful, intentional integration of 8+ Lidwell principles into the UI layout with clear cause-and-effect on visual usability.",note:"Highest-weighted criterion — 35 points"},
+{l:"RUBRIC",t:"Visual Craft & Flow (30%)",d:"Cohesive, studio-grade visual look & feel (typography, color, whitespace) with seamless clickable screen flow.",note:"30 points — no broken click-through screens"},
+{l:"RUBRIC",t:"Usability Iteration (20%)",d:"Clear 'Before vs. After' visual refinements backed by Week 4 peer testing feedback, including AI draft improvements.",note:"20 points — must show evidence of testing"},
+{l:"RUBRIC",t:"Cross-Cultural Reflection (15%)",d:"Deep 300-word analysis of how cultural dining norms and visual mental models shaped the UI decisions.",note:"15 points — individual submission"},
+{l:"RUBRIC",t:"Exemplary (90–100)",d:"Masterful principle integration, cohesive studio-grade visuals, clear Before/After iteration, and deep cultural reflection.",note:"Top grade band"},
+{l:"RUBRIC",t:"Proficient (80–89)",d:"Accurate use of 8 principles, clean visuals with minor flaws, mentions peer feedback, solid reflection.",note:"Mid grade band"},
+{l:"RUBRIC",t:"Developing (70–79)",d:"Relies on generic templates without clear theoretical justification, unpolished wireframes, no visible iteration.",note:"Lower grade band — avoid generic food-app templates"},
+
+// ── KEY VOCABULARY ────────────────────────────────────────────────────────────
+{l:"VOCAB",t:"HCI",d:"Human-Computer Interaction — the study of how people interact with computers and how to design user-friendly systems.",note:"Core field of this seminar"},
+{l:"VOCAB",t:"UX / UI",d:"UX = User Experience (overall feel of using a product). UI = User Interface (visual layout and controls).",note:"UX/UI design consultancy is the team's role"},
+{l:"VOCAB",t:"Universal Principles of Design",d:"A reference book by Lidwell, Holden & Butler documenting 125 design principles applicable across disciplines.",note:"Core framework of this project"},
+{l:"VOCAB",t:"Artisan Pizza Shop",d:"A flagship craft pizza restaurant — the client for whom the team designs the visual UI mockup.",note:"Mobile app or in-store self-service kiosk"},
+{l:"VOCAB",t:"Self-Service Kiosk",d:"An in-store touchscreen ordering system — one of two target platforms for the visual mockup.",note:"Alternative to mobile app"},
+{l:"VOCAB",t:"Decision Fatigue",d:"The deteriorating quality of decisions after a user is presented with too many choices — addressed by Hick's Law & Chunking.",note:"Key HCI friction point in this project"},
+{l:"VOCAB",t:"Ingredient Transparency",d:"Clearly communicating what is in each food item — addressed via Iconic Representation and clear visual labeling.",note:"Key HCI friction point"},
+{l:"VOCAB",t:"Waiting-Time Anxiety",d:"User stress caused by uncertainty during order processing — addressed by Visibility of System Status.",note:"Key HCI friction point → 'Dough-to-Door' tracker"},
+{l:"VOCAB",t:"Visual Clutter",d:"An overcrowded interface where too many elements compete for attention, reducing usability.",note:"Reduced by Hick's Law, Chunking, Progressive Disclosure"},
+{l:"VOCAB",t:"Thumb Zone",d:"The area of a mobile screen most easily reached by the thumb during one-handed use — primary CTA buttons placed here.",note:"Fitts's Law application on mobile"},
+{l:"VOCAB",t:"CTA Button",d:"Call-To-Action button — a prominent interactive element that prompts the user to take a primary action (e.g., 'Add to Order', 'Checkout').",note:"Should be in bottom thumb zone with high contrast"},
+{l:"VOCAB",t:"Typography",d:"The art of arranging type — font choice, size, weight, and spacing — to make text readable and aesthetically consistent.",note:"Core element of visual look & feel"},
+{l:"VOCAB",t:"Color Psychology",d:"The study of how colors influence human perception, emotion, and behavior in design.",note:"Applied in Aesthetic-Usability Effect and Slide 8"},
+{l:"VOCAB",t:"Whitespace",d:"Empty space around design elements that improves readability, visual hierarchy, and perceived quality.",note:"Key component of editorial / minimalist aesthetic"},
+{l:"VOCAB",t:"Half-and-Half Pizza",d:"The test task in Week 4: order one pizza where one half is vegetarian and one half is meat.",note:"Audit scenario — tests visual clarity of customization flow"},
+{l:"VOCAB",t:"Dough-to-Door Tracker",d:"A 4-stage illustrated progress tracker: Stretching → Wood-Fired Oven → Boxing → Delivery. Applies Visibility of System Status.",note:"Post-order visual experience — Slide 7"},
+{l:"VOCAB",t:"Dietary Badge Icons",d:"Universal visual icons for dietary restrictions: spicy 🌶️, pork 🐷, vegetarian 🥬, halal ☪️ — used for cross-cultural clarity.",note:"Iconic Representation application"},
+{l:"VOCAB",t:"Oatmeal and Terracotta",d:"The recommended warm minimalist color palette for the artisan pizza brand identity.",note:"From AI prompt template: 'oatmeal and terracotta color palette'"},
+{l:"VOCAB",t:"Warm Minimalist",d:"The target aesthetic vibe: warm earthy tones, generous whitespace, and editorial typography — avoiding cluttered fast-food templates.",note:"Mood keyword for AI prompts"},
+{l:"VOCAB",t:"Peer Evaluation Form",d:"A confidential form submitted on Dec 31 rating teammates 1–5 on principle rigor, visual execution, iteration, communication, and impact.",note:"Viewed only by instructor"},
+{l:"VOCAB",t:"Workload Percentage",d:"The final section of the peer evaluation where the team allocates 100% of project effort across all members.",note:"Member 1 + Member 2 + Member 3 + Self = 100%"},
+];
+
+// ── GAME LOGIC ────────────────────────────────────────────────────────────────
+var deck=[],idx=0,cp=0,ch=0,cbv=0,toRev=[],ronde=1,rev=false,activeFilter="ALL";
+function getMode(){return document.querySelector('input[name="mode"]:checked').value;}
+function shuffle(a){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=b[i];b[i]=b[j];b[j]=t;}return b;}
+function setFilter(f,btn){activeFilter=f;document.querySelectorAll(".fb").forEach(function(b){b.classList.remove("on");});btn.classList.add("on");restartAll();}
+function buildDeck(src){var base=activeFilter==="ALL"?src.slice():src.filter(function(c){return c.l===activeFilter;});return shuffle(base);}
+function restartAll(){cp=0;ch=0;cbv=0;toRev=[];ronde=1;idx=0;V.forEach(function(c){delete c._h;delete c._b;});deck=buildDeck(V);document.getElementById("qv").style.display="";document.getElementById("rv").style.display="none";document.getElementById("fv3").style.display="none";document.getElementById("rb").textContent="Round 1";upStats();showCard();}
+function nextRonde(){ronde++;deck=shuffle(toRev.slice());toRev=[];idx=0;document.getElementById("rv").style.display="none";document.getElementById("qv").style.display="";document.getElementById("rb").textContent="Round "+ronde;upStats();showCard();}
+function showCard(){
+  rev=false;
+  var c=deck[idx],cfg=LCFG[c.l],mode=getMode();
+  document.getElementById("card").style.setProperty("--acc",cfg.acc);
+  document.getElementById("cn").textContent="#"+(idx+1);
+  var ctb=document.getElementById("ctb");ctb.textContent=cfg.label;ctb.style.background=cfg.bg;ctb.style.color=cfg.fg;
+  if(mode==="en"){
+    document.getElementById("front-en").style.display="";document.getElementById("front-def").style.display="none";
+    document.getElementById("term-disp").textContent=c.t;document.getElementById("term-hint").textContent=c.l+" — what does it mean?";
+    document.getElementById("ans-en-wrap").style.display="";document.getElementById("ans-def-wrap").style.display="none";
+    document.getElementById("ans-def").textContent=c.d;
+  } else {
+    document.getElementById("front-en").style.display="none";document.getElementById("front-def").style.display="";
+    document.getElementById("front-def").textContent=c.d;
+    document.getElementById("ans-en-wrap").style.display="none";document.getElementById("ans-def-wrap").style.display="";
+    document.getElementById("ans-term").textContent=c.t;
+  }
+  var noteEl=document.getElementById("ans-note");
+  if(c.note){noteEl.textContent="💡 "+c.note;noteEl.style.display="";}else{noteEl.style.display="none";}
+  document.getElementById("ans").style.display="none";document.getElementById("tap").style.display="";document.getElementById("ba").style.display="none";document.getElementById("card").className="card";
+  document.getElementById("ctr").textContent=(idx+1)+"/"+deck.length;
+  var pct=Math.round(idx/deck.length*100);document.getElementById("pb").style.width=pct+"%";
+  document.getElementById("pl").textContent=idx+" done";document.getElementById("pr").textContent=deck.length+" cards";
+}
+function reveal(){if(rev)return;rev=true;document.getElementById("ans").style.display="";document.getElementById("tap").style.display="none";document.getElementById("ba").style.display="";document.getElementById("card").className="card done";}
+function rate(r){var c=deck[idx];if(r===2)cp++;else if(r===1){ch++;c._h=(c._h||0)+1;toRev.push(c);}else{cbv++;c._b=(c._b||0)+1;toRev.push(c);}upStats();idx++;if(idx>=deck.length){showResult();return;}showCard();}
+function upStats(){document.getElementById("sp").textContent=cp;document.getElementById("sh").textContent=ch;document.getElementById("sb").textContent=cbv;}
+function showResult(){
+  document.getElementById("pb").style.width="100%";document.getElementById("qv").style.display="none";
+  if(toRev.length===0){document.getElementById("fv3").style.display="";return;}
+  document.getElementById("rv").style.display="";document.getElementById("rp").textContent=cp;document.getElementById("rh").textContent=ch;document.getElementById("rbb").textContent=cbv;
+  var pct=Math.round(cp/deck.length*100);
+  document.getElementById("ri2").textContent=pct>=90?"🏆":pct>=70?"🌟":pct>=50?"💪":"😤";
+  document.getElementById("rt").textContent="Round "+ronde+" Done!";
+  document.getElementById("rs").textContent=pct>=90?"Almost perfect! "+toRev.length+" left.":pct>=70?"Good! "+toRev.length+" to review.":"Keep going! "+toRev.length+" to retry.";
+  document.getElementById("nb").textContent="Retry "+toRev.length+" missed";
+  var rl=document.getElementById("rl");rl.innerHTML="";
+  var bl=toRev.filter(function(v){return (v._b||0)>0;});
+  if(bl.length===0){rl.innerHTML="<div style='padding:10px 12px;font-size:12px;color:#8a8478;text-align:center'>No hard ones 🎉</div>";}
+  else{bl.forEach(function(v){var d=document.createElement("div");d.className="ri";d.innerHTML="<span class='ri-term'>"+v.t+"</span><span class='ri-score'>✗"+(v._b||0)+"</span>";rl.appendChild(d);});document.getElementById("rlw").style.display="";}
+}
+document.querySelectorAll('input[name="mode"]').forEach(function(r){r.addEventListener("change",function(){if(!rev)showCard();});});
+restartAll();
+</script>
+</body>
+</html>
