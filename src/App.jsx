@@ -43,6 +43,7 @@ function App() {
       <Route path="/game/artisan-slice-en" element={<GamePage file="flashcard_lengkap_intact/artisan_slice_en.html" title="Artisan Slice HCI — English" />} />
       <Route path="/game/artisan-slice-zh" element={<GamePage file="flashcard_lengkap_intact/artisan_slice_zh.html" title="Artisan Slice HCI — 中文" />} />
       <Route path="/game/ping-fan-yi-tian" element={<GamePage file="flashcard_lengkap_intact/ping_fan_yi_tian.html" title="平凡的一天 — 毛不易" />} />
+      <Route path="/game/lin-dong-drama" element={<GamePage file="flashcard_lengkap_intact/lin_dong_drama.html" title="林動 · 荒宮 — Drama Flashcard" />} />
       <Route path="/game/convenience-store" element={<GamePage file="flashcard_lengkap_intact/convenience_store.html" title="便利商店 — Percakapan Kasir Taiwan" />} />
       <Route path="/game/nfu-group-chat" element={<GamePage file="flashcard_lengkap_intact/nfu_group_chat.html" title="NFU Internship Group Chat" />} />
       <Route path="/game/discourse-markers" element={<GamePage file="flashcard_lengkap_intact/discourse_markers.html" title="Discourse Markers — Kata Penghubung" />} />

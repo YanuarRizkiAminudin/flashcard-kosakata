@@ -16,6 +16,16 @@ const flashcards = [
     route: '/game/artisan-slice-en',
   },
   {
+    id: 'LDD1',
+    category: 'Mandarin',
+    categoryColor: '#2a1a3e', categoryTextColor: '#a855f7',
+    icon: '⚔️',
+    title: '林動 · 荒宮 Drama — 大主宰',
+    kartu: 100,
+    level: '中文 ↔ Indonesia · Pertarungan · Misi · Dialog',
+    route: '/game/lin-dong-drama',
+  },
+  {
     id: 'PFYT1',
     category: 'Music',
     categoryColor: '#ecfeff', categoryTextColor: '#0891b2',
