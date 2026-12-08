@@ -16,6 +16,16 @@ const flashcards = [
     route: '/game/artisan-slice-en',
   },
   {
+    id: 'SAT1',
+    category: 'Mandarin',
+    categoryColor: '#ede9fe', categoryTextColor: '#5b21b6',
+    icon: '🎓',
+    title: 'Satish — 來！學華語 L1–L4',
+    kartu: 220,
+    level: 'L1 貴姓 · L2 早好 · L3 電影 · L4 多少錢 · 數字',
+    route: '/game/satish-vocab',
+  },
+  {
     id: 'LDD1',
     category: 'Mandarin',
     categoryColor: '#2a1a3e', categoryTextColor: '#a855f7',
