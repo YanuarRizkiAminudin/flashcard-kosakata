@@ -3,18 +3,8 @@ import './FlashcardPage.css'
 
 const flashcards = [
   // ══════════════════════════════════════════
-  // MANDARIN
+  // SATISH — PALING ATAS
   // ══════════════════════════════════════════
-  {
-    id: 'ASE1',
-    category: 'English',
-    categoryColor: '#fef3e2', categoryTextColor: '#b45309',
-    icon: '🍕',
-    title: 'Artisan Slice HCI — English',
-    kartu: 60,
-    level: 'Principles · Deliverables · Process · Tools · Rubric',
-    route: '/game/artisan-slice-en',
-  },
   {
     id: 'SAT1',
     category: 'Mandarin',
@@ -44,6 +34,19 @@ const flashcards = [
     kartu: 111,
     level: '父系 · 母系 · 工作 · 正反問句 · 呢 · 課文',
     route: '/game/satish-kinship',
+  },
+  // ══════════════════════════════════════════
+  // MANDARIN
+  // ══════════════════════════════════════════
+  {
+    id: 'ASE1',
+    category: 'English',
+    categoryColor: '#fef3e2', categoryTextColor: '#b45309',
+    icon: '🍕',
+    title: 'Artisan Slice HCI — English',
+    kartu: 60,
+    level: 'Principles · Deliverables · Process · Tools · Rubric',
+    route: '/game/artisan-slice-en',
   },
   {
     id: 'LDD1',
