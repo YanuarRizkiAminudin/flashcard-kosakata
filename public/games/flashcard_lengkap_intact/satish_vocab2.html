@@ -34,11 +34,12 @@ h1{font-size:15px;font-weight:700;color:#1a1f3c;text-align:center;margin-bottom:
 .dp{background:#15803d;}.dh{background:#a05c00;}.db{background:#dc2626;}
 .card{background:#fff;border:1px solid #dde3f7;border-radius:20px;box-shadow:0 4px 20px rgba(124,58,237,.08);min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.6rem 1.4rem;margin-bottom:.8rem;cursor:pointer;position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s;}
 .card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#7c3aed,#06b6d4);}
-.card:hover:not(.done){transform:translateY(-2px);box-shadow:0 8px 28px rgba(124,58,237,.15);}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(124,58,237,.15);}
 .card-badges{display:flex;gap:6px;margin-bottom:.8rem;flex-wrap:wrap;justify-content:center;}
 .card-num{font-size:10px;font-weight:600;color:#a0aec0;background:#f7f8fa;border:1px solid #e8e4dc;border-radius:99px;padding:2px 8px;}
 .cat-badge{font-size:10px;font-weight:700;border-radius:99px;padding:2px 10px;}
 .hanzi-big{font-family:"Noto Sans TC",sans-serif;font-size:68px;font-weight:700;color:#1a1f3c;text-align:center;line-height:1.1;margin-bottom:.2rem;}
+.hanzi-med{font-family:"Noto Sans TC",sans-serif;font-size:36px;font-weight:700;color:#1a1f3c;text-align:center;line-height:1.3;margin-bottom:.2rem;}
 .tap{font-size:12px;color:#a0aec0;margin-top:1rem;display:flex;align-items:center;gap:5px;}
 .ans{margin-top:.8rem;width:100%;animation:fup .25s ease;}
 @keyframes fup{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
@@ -50,8 +51,8 @@ h1{font-size:15px;font-weight:700;color:#1a1f3c;text-align:center;margin-bottom:
 .ans-example{background:#fafbff;border:1px solid #dde3f7;border-radius:8px;padding:8px 12px;margin-top:8px;font-size:12px;color:#374151;line-height:1.6;text-align:left;}
 .ans-example .ex-zh{font-family:"Noto Sans TC",sans-serif;font-size:14px;font-weight:700;color:#1a1f3c;display:block;margin-bottom:2px;}
 .ans-example .ex-en{font-size:12px;color:#7c3aed;}
-.front-en{font-size:24px;font-weight:700;color:#1a1f3c;text-align:center;background:#f5f3ff;border:1.5px solid #c4b5fd;border-radius:12px;padding:14px 20px;width:100%;}
-.front-pinyin{font-size:26px;font-weight:700;color:#7c3aed;text-align:center;background:#f0fdf4;border:1.5px solid #86efac;border-radius:12px;padding:14px 20px;width:100%;}
+.front-en{font-size:22px;font-weight:700;color:#1a1f3c;text-align:center;background:#f5f3ff;border:1.5px solid #c4b5fd;border-radius:12px;padding:14px 20px;width:100%;}
+.front-pinyin{font-size:24px;font-weight:700;color:#7c3aed;text-align:center;background:#f0fdf4;border:1.5px solid #86efac;border-radius:12px;padding:14px 20px;width:100%;}
 .btnrow{display:flex;gap:7px;margin-bottom:.7rem;}
 .cb{flex:1;padding:10px 5px;border-radius:13px;border:1.5px solid;font-family:"DM Sans",sans-serif;font-size:11px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:all .14s;}
 .cb-ico{font-size:17px;}.cb-sub{font-size:9px;font-weight:500;opacity:.7;}
@@ -77,15 +78,12 @@ h1{font-size:15px;font-weight:700;color:#1a1f3c;text-align:center;margin-bottom:
 <div id="app">
   <h1>來！學華語 L7–L8</h1>
   <p class="sub" id="sub-info">Satish · Lessons 7–8 · Every Hanzi</p>
-
   <div class="mode-sw">
     <input type="radio" name="mode" id="m1" value="zh" checked><label for="m1">漢字 → EN</label>
     <input type="radio" name="mode" id="m2" value="en"><label for="m2">EN → 漢字</label>
     <input type="radio" name="mode" id="m3" value="py"><label for="m3">Pinyin → 漢字</label>
   </div>
-
   <div class="filters" id="filter-bar"></div>
-
   <div class="topbar">
     <span class="badge" id="cur-cat">ALL</span>
     <span class="ctr" id="ctr-txt">1 / 1</span>
@@ -97,116 +95,145 @@ h1{font-size:15px;font-weight:700;color:#1a1f3c;text-align:center;margin-bottom:
     <div class="pill pl-h"><span class="dot dh"></span><span id="cnt-h">0</span> Review</div>
     <div class="pill pl-b"><span class="dot db"></span><span id="cnt-b">0</span> Again</div>
   </div>
-
   <div id="card-area"></div>
-
   <div class="btnrow" id="btn-row" style="display:none">
     <button class="cb cb-p" onclick="rate('p')"><span class="cb-ico">✅</span><span>Got it</span><span class="cb-sub">Easy</span></button>
     <button class="cb cb-h" onclick="rate('h')"><span class="cb-ico">🔄</span><span>Review</span><span class="cb-sub">Unsure</span></button>
     <button class="cb cb-b" onclick="rate('b')"><span class="cb-ico">❌</span><span>Again</span><span class="cb-sub">Hard</span></button>
   </div>
 </div>
-
 <script>
 const ALL_CARDS = [
-  // ══════════════════════════════════════════════════════════════
-  // LESSON 7 — 你的法文念得真好聽
-  // ══════════════════════════════════════════════════════════════
+  // ══════════════ L7 VOCAB ══════════════
   {zh:"念",py:"niàn",en:"to read aloud / to recite",cat:"L7",ex:"我在念法文。",exen:"I am reading French aloud."},
-  {zh:"法文",py:"Fǎ wén",en:"French language",cat:"L7",ex:"你的法文念得真好聽。",exen:"Your French sounds really lovely."},
-  {zh:"好聽",py:"hǎo tīng",en:"pleasant to hear / sounds good",cat:"L7",ex:"那首歌很好聽。",exen:"That song sounds very nice."},
+  {zh:"法文",py:"Fǎ wén",en:"French language (written/general)",cat:"L7",ex:"你的法文念得真好聽。",exen:"Your French sounds really lovely."},
+  {zh:"好聽",py:"hǎo tīng",en:"pleasant to hear / sounds nice",cat:"L7",ex:"那首歌很好聽。",exen:"That song sounds very nice."},
   {zh:"學",py:"xué",en:"to study / to learn",cat:"L7",ex:"我學得很慢。",exen:"I learn very slowly."},
-  {zh:"慢",py:"màn",en:"slow / slowly",cat:"L7",ex:"我寫字，寫得不慢。",exen:"I write characters not slowly."},
-  {zh:"快",py:"kuài",en:"fast / quickly",cat:"L7",ex:"老師寫字，寫得很快。",exen:"The teacher writes very fast."},
+  {zh:"慢",py:"màn",en:"slow",cat:"L7",ex:"我寫字，寫得不慢。",exen:"I write characters, not slowly."},
+  {zh:"快",py:"kuài",en:"fast",cat:"L7",ex:"老師寫字，寫得很快。",exen:"The teacher writes very fast."},
   {zh:"有意思",py:"yǒu yì si",en:"interesting / fun",cat:"L7",ex:"學法文有意思嗎？",exen:"Is learning French interesting?"},
   {zh:"覺得",py:"jué de",en:"to feel / to think",cat:"L7",ex:"我覺得有一點難。",exen:"I feel it is a little difficult."},
-  {zh:"有一點",py:"yǒu yī diǎn",en:"a little bit / somewhat",cat:"L7",ex:"學中文有一點難。",exen:"Learning Chinese is a little difficult."},
+  {zh:"有一點",py:"yǒu yī diǎn",en:"a little bit",cat:"L7",ex:"學中文有一點難。",exen:"Learning Chinese is a little difficult."},
   {zh:"難",py:"nán",en:"difficult / hard",cat:"L7",ex:"你覺得學英文難不難？",exen:"Do you think learning English is difficult?"},
-  {zh:"法國話",py:"Fǎ guó huà",en:"spoken French / French language (spoken)",cat:"L7",ex:"你可以教我法國話嗎？",exen:"Can you teach me French?"},
-  {zh:"話",py:"huà",en:"spoken language / words",cat:"L7",ex:"王先生要學德國話。",exen:"Mr. Wang wants to learn German."},
-  {zh:"可以",py:"kě yǐ",en:"can / may / it's okay (permission)",cat:"L7",ex:"你現在不可以說英文。",exen:"You cannot speak English now."},
+  {zh:"法國話",py:"Fǎ guó huà",en:"spoken French",cat:"L7",ex:"你可以教我法國話嗎？",exen:"Can you teach me French?"},
+  {zh:"話",py:"huà",en:"spoken language / speech",cat:"L7",ex:"王先生要學德國話。",exen:"Mr. Wang wants to learn German."},
+  {zh:"中國話",py:"Zhōng guó huà",en:"spoken Chinese / Mandarin",cat:"L7",ex:"請你教我一點中國話，好嗎？",exen:"Please teach me a little Chinese, okay?"},
+  {zh:"日本話",py:"Rì běn huà",en:"spoken Japanese",cat:"L7",ex:"他姐姐會說日本話。",exen:"His older sister can speak Japanese."},
+  {zh:"德國話",py:"Dé guó huà",en:"spoken German",cat:"L7",ex:"王先生要學德國話。",exen:"Mr. Wang wants to learn German."},
+  {zh:"可以",py:"kě yǐ",en:"can / may (permission)",cat:"L7",ex:"你現在不可以說英文。",exen:"You cannot speak English now."},
   {zh:"不可以",py:"bù kě yǐ",en:"cannot / not allowed",cat:"L7",ex:"小孩子不可以喝酒。",exen:"Children are not allowed to drink alcohol."},
+  {zh:"能",py:"néng",en:"can / able to (condition/ability)",cat:"L7",ex:"你能不能給我那本書？",exen:"Can you give me that book?"},
+  {zh:"不能",py:"bù néng",en:"cannot / unable",cat:"L7",ex:"現在我不能教你。",exen:"I cannot teach you now."},
+  {zh:"會",py:"huì",en:"can / know how to (learned skill)",cat:"L7",ex:"他姐姐會說日本話。",exen:"His older sister can speak Japanese."},
   {zh:"教",py:"jiāo",en:"to teach",cat:"L7",ex:"請你教我一點中國話，好嗎？",exen:"Please teach me a little Chinese, okay?"},
   {zh:"現在",py:"xiàn zài",en:"now / at present",cat:"L7",ex:"你現在很忙嗎？",exen:"Are you very busy now?"},
   {zh:"還",py:"hái",en:"still / also / yet",cat:"L7",ex:"她會唱歌，還會畫畫。",exen:"She can sing and also draw."},
   {zh:"說",py:"shuō",en:"to speak / to say",cat:"L7",ex:"我哥哥會說法文。",exen:"My older brother can speak French."},
-  {zh:"能",py:"néng",en:"can / to be able to (ability/condition)",cat:"L7",ex:"你能不能給我那本書？",exen:"Can you give me that book?"},
-  {zh:"不能",py:"bù néng",en:"cannot / unable to",cat:"L7",ex:"現在我不能教你。",exen:"I cannot teach you now."},
-  {zh:"會",py:"huì",en:"can / know how to (learned skill)",cat:"L7",ex:"他姐姐會說日本話。",exen:"His older sister can speak Japanese."},
   {zh:"唱",py:"chàng",en:"to sing",cat:"L7",ex:"你會不會唱中文歌？",exen:"Can you sing Chinese songs?"},
   {zh:"歌",py:"gē",en:"song",cat:"L7",ex:"我很喜歡唱歌。",exen:"I love singing songs."},
-  {zh:"唱歌",py:"chàng gē",en:"to sing (songs)",cat:"L7",ex:"她會唱歌，還會畫畫。",exen:"She can sing and also draw."},
+  {zh:"唱歌",py:"chàng gē",en:"to sing songs",cat:"L7",ex:"她會唱歌，還會畫畫。",exen:"She can sing and also draw."},
+  {zh:"中文歌",py:"Zhōng wén gē",en:"Chinese song",cat:"L7",ex:"你會不會唱中文歌？",exen:"Can you sing a Chinese song?"},
   {zh:"法國歌",py:"Fǎ guó gē",en:"French song",cat:"L7",ex:"你會不會唱法國歌？",exen:"Can you sing a French song?"},
-  {zh:"只",py:"zhǐ",en:"only / just",cat:"L7",ex:"我只會唱一首。",exen:"I can only sing one song."},
+  {zh:"首",py:"shǒu",en:"(measure word for songs/poems)",cat:"L7",ex:"那首歌很好聽。",exen:"That song sounds very nice."},
+  {zh:"只",py:"zhǐ",en:"only / just",cat:"L7",ex:"我只會唱一首法國歌。",exen:"I can only sing one French song."},
   {zh:"只能",py:"zhǐ néng",en:"can only",cat:"L7",ex:"我只能喝一點酒。",exen:"I can only drink a little alcohol."},
-  {zh:"得",py:"de",en:"(complement particle — indicates degree/manner)",cat:"L7",ex:"念得真好聽。",exen:"Recites it really pleasantly."},
-  {zh:"真",py:"zhēn",en:"really / truly / very",cat:"L7",ex:"你唱得真好聽。",exen:"You sing really beautifully."},
+  {zh:"得",py:"de",en:"(complement particle — degree/manner)",cat:"L7",ex:"念得真好聽。",exen:"Recites it really pleasantly."},
+  {zh:"真",py:"zhēn",en:"really / truly",cat:"L7",ex:"你唱得真好聽。",exen:"You sing really beautifully."},
   {zh:"在",py:"zài",en:"(progressive marker) in the middle of doing",cat:"L7",ex:"他在看中文報。",exen:"He is reading a Chinese newspaper."},
-  {zh:"在…呢",py:"zài … ne",en:"(emphasizes ongoing action) is currently doing…",cat:"L7",ex:"他在吃飯呢。",exen:"He is eating right now."},
-  {zh:"呢",py:"ne",en:"sentence particle (ongoing action / soft question)",cat:"L7",ex:"你在念什麼呢？",exen:"What are you reading?"},
-  {zh:"請你吃飯",py:"qǐng nǐ chī fàn",en:"to treat someone to a meal / invite to eat",cat:"L7",ex:"我想請你吃飯。",exen:"I'd like to treat you to a meal."},
+  {zh:"呢",py:"ne",en:"sentence particle (ongoing / soft question)",cat:"L7",ex:"你在念什麼呢？",exen:"What are you reading?"},
+  {zh:"在…呢",py:"zài … ne",en:"emphasises ongoing action right now",cat:"L7",ex:"他在吃飯呢。",exen:"He is eating right now."},
+  {zh:"字",py:"zì",en:"character / written word",cat:"L7",ex:"這個字，我不會念。",exen:"I don't know how to read this character."},
+  {zh:"這個字",py:"zhè gè zì",en:"this character",cat:"L7",ex:"這個字，我不會念。",exen:"I don't know how to read this character."},
+  {zh:"念書",py:"niàn shū",en:"to study / to read books",cat:"L7",ex:"他念書念得很好。",exen:"He studies very well."},
+  {zh:"意思",py:"yì si",en:"meaning / interest",cat:"L7",ex:"這個字是什麼意思？",exen:"What does this character mean?"},
   {zh:"請",py:"qǐng",en:"to invite / to treat / please",cat:"L7",ex:"小張，我想請你吃飯。",exen:"Xiao Zhang, I'd like to treat you to a meal."},
   {zh:"吃",py:"chī",en:"to eat",cat:"L7",ex:"你喜歡吃中國菜嗎？",exen:"Do you like eating Chinese food?"},
   {zh:"飯",py:"fàn",en:"meal / cooked rice",cat:"L7",ex:"王先生要請我們吃飯。",exen:"Mr. Wang wants to treat us to a meal."},
   {zh:"吃飯",py:"chī fàn",en:"to eat a meal",cat:"L7",ex:"他在吃飯呢。",exen:"He is eating right now."},
   {zh:"菜",py:"cài",en:"dish / food / vegetable",cat:"L7",ex:"我很喜歡吃法國菜。",exen:"I really like eating French food."},
-  {zh:"中國菜",py:"Zhōng guó cài",en:"Chinese cuisine / Chinese food",cat:"L7",ex:"你喜歡吃中國菜還是法國菜？",exen:"Do you prefer Chinese or French food?"},
-  {zh:"法國菜",py:"Fǎ guó cài",en:"French cuisine / French food",cat:"L7",ex:"法國菜很有名。",exen:"French cuisine is very famous."},
-  {zh:"還是",py:"hái shì",en:"or (choice question) / still is",cat:"L7",ex:"你喜歡吃中國菜還是法國菜？",exen:"Do you like Chinese food or French food?"},
-  {zh:"兩個都",py:"liǎng gè dōu",en:"both (two things)",cat:"L7",ex:"兩個我都喜歡。",exen:"I like both."},
+  {zh:"中國菜",py:"Zhōng guó cài",en:"Chinese cuisine",cat:"L7",ex:"你喜歡吃中國菜還是法國菜？",exen:"Do you prefer Chinese or French food?"},
+  {zh:"法國菜",py:"Fǎ guó cài",en:"French cuisine",cat:"L7",ex:"法國菜很有名。",exen:"French cuisine is very famous."},
+  {zh:"還是",py:"hái shì",en:"or (choice question)",cat:"L7",ex:"你喜歡吃中國菜還是法國菜？",exen:"Do you like Chinese food or French food?"},
+  {zh:"兩個都",py:"liǎng gè dōu",en:"both",cat:"L7",ex:"兩個我都喜歡。",exen:"I like both."},
   {zh:"喝",py:"hē",en:"to drink",cat:"L7",ex:"爸爸說小孩子不可以喝酒。",exen:"Dad says children cannot drink alcohol."},
   {zh:"酒",py:"jiǔ",en:"alcohol / wine / liquor",cat:"L7",ex:"李先生喜歡喝酒嗎？",exen:"Does Mr. Li like drinking?"},
   {zh:"法國酒",py:"Fǎ guó jiǔ",en:"French wine",cat:"L7",ex:"我請你喝法國酒。",exen:"I'll treat you to French wine."},
-  {zh:"那太好了",py:"nà tài hǎo le",en:"That's wonderful! / That's great!",cat:"L7",ex:"那太好了！謝謝！",exen:"That's wonderful! Thank you!"},
-  {zh:"好啊",py:"hǎo a",en:"Sure! / Sounds good!",cat:"L7",ex:"小張，我想請你吃飯。好啊！",exen:"Xiao Zhang, I'd like to treat you. Sure!"},
   {zh:"寫字",py:"xiě zì",en:"to write characters",cat:"L7",ex:"你喜不喜歡寫中國字？",exen:"Do you like writing Chinese characters?"},
-  {zh:"寫",py:"xiě",en:"to write",cat:"L7",ex:"老師寫字，寫得很快。",exen:"The teacher writes characters very fast."},
-  {zh:"做事",py:"zuò shì",en:"to do things / to work",cat:"L7",ex:"他很會做事。",exen:"He is very capable."},
+  {zh:"寫",py:"xiě",en:"to write",cat:"L7",ex:"老師寫字，寫得很快。",exen:"The teacher writes very fast."},
+  {zh:"做事",py:"zuò shì",en:"to do work / handle matters",cat:"L7",ex:"他很會做事。",exen:"He is very capable."},
   {zh:"做飯",py:"zuò fàn",en:"to cook a meal",cat:"L7",ex:"王太太很會做飯。",exen:"Mrs. Wang cooks very well."},
   {zh:"畫畫",py:"huà huà",en:"to draw / to paint",cat:"L7",ex:"那個孩子很喜歡畫畫。",exen:"That child loves drawing."},
-  {zh:"日本話",py:"Rì běn huà",en:"spoken Japanese",cat:"L7",ex:"他姐姐會說日本話。",exen:"His older sister can speak Japanese."},
-  {zh:"德國話",py:"Dé guó huà",en:"spoken German",cat:"L7",ex:"王先生要學德國話。",exen:"Mr. Wang wants to learn spoken German."},
-  {zh:"中國話",py:"Zhōng guó huà",en:"spoken Chinese / Mandarin (spoken)",cat:"L7",ex:"請你教我一點中國話，好嗎？",exen:"Please teach me a little Chinese, okay?"},
-  // Grammar patterns L7
-  {zh:"念得很好",py:"niàn de hěn hǎo",en:"reads very well (degree complement)",cat:"L7-GRM",ex:"他念書，念得很好。",exen:"He reads very well."},
+  {zh:"好啊",py:"hǎo a",en:"Sure! / Sounds good!",cat:"L7",ex:"小張，我想請你吃飯。好啊！",exen:"I'd like to treat you to a meal. Sure!"},
+  {zh:"那太好了",py:"nà tài hǎo le",en:"That's wonderful!",cat:"L7",ex:"那太好了！謝謝！謝謝！",exen:"That's wonderful! Thank you! Thank you!"},
+  {zh:"看報",py:"kàn bào",en:"to read a newspaper",cat:"L7",ex:"他在看中文報呢。",exen:"He is reading a Chinese newspaper."},
+  {zh:"同學",py:"tóng xué",en:"classmate",cat:"L7",ex:"找一位同學練習。",exen:"Find a classmate to practise with."},
+  {zh:"稱讚",py:"chēng zàn",en:"to compliment / to praise",cat:"L7",ex:"下課前，稱讚他一句。",exen:"Before class ends, give him a compliment."},
+  {zh:"下課前",py:"xià kè qián",en:"before the end of class",cat:"L7",ex:"下課前，找一位同學稱讚他。",exen:"Before class ends, compliment a classmate."},
+  {zh:"語言能力",py:"yǔ yán néng lì",en:"language ability",cat:"L7",ex:"她的語言能力很強。",exen:"Her language ability is very strong."},
+  {zh:"邀請",py:"yāo qǐng",en:"to invite",cat:"L7",ex:"我想邀請你吃飯。",exen:"I'd like to invite you to eat."},
+  {zh:"選擇",py:"xuǎn zé",en:"to choose / choice",cat:"L7",ex:"你喜歡吃中國菜還是法國菜？你有選擇。",exen:"Chinese or French food? You have a choice."},
+  {zh:"回答",py:"huí dá",en:"to answer / answer",cat:"L7",ex:"你知道答案嗎？",exen:"Do you know the answer?"},
+  {zh:"跟讀",py:"gēn dú",en:"to repeat after (reading aloud)",cat:"L7",ex:"請跟我念。",exen:"Please repeat after me."},
+  {zh:"換角色",py:"huàn jué sè",en:"to switch roles",cat:"L7",ex:"現在換角色練習。",exen:"Now switch roles and practise."},
+  {zh:"自然速度",py:"zì rán sù dù",en:"natural speed",cat:"L7",ex:"用自然速度說。",exen:"Speak at natural speed."},
+  // ══════════════ L7 GRAMMAR ══════════════
+  {zh:"念得很好",py:"niàn de hěn hǎo",en:"reads/recites very well",cat:"L7-GRM",ex:"他念書，念得很好。",exen:"He reads very well."},
+  {zh:"念得真好聽",py:"niàn de zhēn hǎo tīng",en:"recites really beautifully",cat:"L7-GRM",ex:"你的法文，念得真好聽！",exen:"Your French sounds really lovely!"},
   {zh:"唱得真好聽",py:"chàng de zhēn hǎo tīng",en:"sings really beautifully",cat:"L7-GRM",ex:"你唱得真好聽！",exen:"You sing really beautifully!"},
   {zh:"學得很慢",py:"xué de hěn màn",en:"learns very slowly",cat:"L7-GRM",ex:"可是我學得很慢。",exen:"But I learn very slowly."},
   {zh:"說得不好",py:"shuō de bù hǎo",en:"doesn't speak well",cat:"L7-GRM",ex:"現在我的法國話還說得不好。",exen:"My French is still not very good."},
+  {zh:"說得很好",py:"shuō de hěn hǎo",en:"speaks very well",cat:"L7-GRM",ex:"她的英文說得很好。",exen:"Her English is very good."},
   {zh:"寫得很快",py:"xiě de hěn kuài",en:"writes very fast",cat:"L7-GRM",ex:"老師寫字，寫得很快。",exen:"The teacher writes very fast."},
-  {zh:"難不難",py:"nán bù nán",en:"is it difficult or not? (A-not-A question)",cat:"L7-GRM",ex:"你覺得學英文難不難？",exen:"Do you think learning English is difficult?"},
-  {zh:"會不會",py:"huì bù huì",en:"can or can't? (A-not-A question)",cat:"L7-GRM",ex:"你會不會唱中文歌？",exen:"Can you sing Chinese songs or not?"},
-  {zh:"能不能",py:"néng bù néng",en:"can or can't? (A-not-A question)",cat:"L7-GRM",ex:"你能不能給我那本書？",exen:"Can you give me that book or not?"},
+  {zh:"寫得很漂亮",py:"xiě de hěn piào liang",en:"writes very beautifully",cat:"L7-GRM",ex:"她的字寫得很漂亮。",exen:"Her handwriting is very beautiful."},
+  {zh:"學得很快",py:"xué de hěn kuài",en:"learns very fast",cat:"L7-GRM",ex:"她學得很快。",exen:"She learns very fast."},
+  {zh:"難不難",py:"nán bù nán",en:"is it difficult or not? (A-not-A)",cat:"L7-GRM",ex:"你覺得學英文難不難？",exen:"Do you think learning English is difficult?"},
+  {zh:"會不會",py:"huì bù huì",en:"can or can't? (A-not-A)",cat:"L7-GRM",ex:"你會不會唱中文歌？",exen:"Can you sing Chinese songs or not?"},
+  {zh:"能不能",py:"néng bù néng",en:"can or can't? (A-not-A)",cat:"L7-GRM",ex:"你能不能給我那本書？",exen:"Can you give me that book or not?"},
   {zh:"可以教我嗎",py:"kě yǐ jiāo wǒ ma",en:"Can you teach me?",cat:"L7-GRM",ex:"你可以教我嗎？",exen:"Can you teach me?"},
-  // Lesson 7 Dialogues
-  {zh:"你在念什麼呢",py:"nǐ zài niàn shén me ne",en:"What are you reading?",cat:"L7-DIA",ex:"文生，你在念什麼呢？",exen:"Wenshan, what are you reading?"},
-  {zh:"我在念法文",py:"wǒ zài niàn Fǎ wén",en:"I am reading French.",cat:"L7-DIA",ex:"我在念法文。",exen:"I am reading French."},
-  {zh:"你的法文念得真好聽",py:"nǐ de Fǎ wén niàn de zhēn hǎo tīng",en:"Your French sounds really lovely.",cat:"L7-DIA",ex:"你的法文，念得真好聽！",exen:"Your French sounds really lovely!"},
-  {zh:"可是我學得很慢",py:"kě shì wǒ xué de hěn màn",en:"But I learn very slowly.",cat:"L7-DIA",ex:"謝謝，可是我學得很慢。",exen:"Thank you, but I learn very slowly."},
-  {zh:"很有意思可是有一點難",py:"hěn yǒu yì si kě shì yǒu yī diǎn nán",en:"Very interesting but a little difficult.",cat:"L7-DIA",ex:"很有意思，可是我覺得有一點難。",exen:"Very interesting, but I find it a little difficult."},
-  {zh:"現在我的法國話還說得不好",py:"xiàn zài wǒ de Fǎ guó huà hái shuō de bù hǎo",en:"My French is still not good enough to teach.",cat:"L7-DIA",ex:"現在我的法國話還說得不好，不能教你。",exen:"My French is still not good, I can't teach you."},
-  {zh:"我想請你吃飯",py:"wǒ xiǎng qǐng nǐ chī fàn",en:"I'd like to invite you to eat.",cat:"L7-DIA",ex:"小張，我想請你吃飯。",exen:"Xiao Zhang, I'd like to treat you to a meal."},
-  {zh:"兩個我都喜歡",py:"liǎng gè wǒ dōu xǐ huān",en:"I like both.",cat:"L7-DIA",ex:"你喜歡吃中國菜還是法國菜？兩個我都喜歡。",exen:"Chinese or French food? I like both."},
-  {zh:"可是我只能喝一點",py:"kě shì wǒ zhǐ néng hē yī diǎn",en:"But I can only drink a little.",cat:"L7-DIA",ex:"喜歡，可是我只能喝一點。",exen:"I like it, but I can only drink a little."},
-  {zh:"好我請你吃中國菜喝法國酒",py:"hǎo wǒ qǐng nǐ chī Zhōng guó cài hē Fǎ guó jiǔ",en:"Great, I'll treat you to Chinese food and French wine.",cat:"L7-DIA",ex:"好，我請你吃中國菜，喝法國酒。",exen:"Good, I'll treat you to Chinese food and French wine."},
-  // ══════════════════════════════════════════════════════════════
-  // LESSON 8 — 這是你們新買的電視機嗎
-  // ══════════════════════════════════════════════════════════════
-  {zh:"電視機",py:"diàn shì jī",en:"television set",cat:"L8",ex:"這是你們新買的電視機嗎？",exen:"Is this the new TV you bought?"},
-  {zh:"新",py:"xīn",en:"new",cat:"L8",ex:"這是你們新買的電視機嗎？",exen:"Is this the new TV you bought?"},
+  {zh:"動詞＋得＋很＋形容詞",py:"dòng cí + de + hěn + xíng róng cí",en:"Verb + 得 + 很 + adj (degree complement pattern)",cat:"L7-GRM",ex:"念得很好 / 寫得很快 / 學得很慢",exen:"reads well / writes fast / learns slowly"},
+  {zh:"在＋動作＋呢",py:"zài + dòng zuò + ne",en:"Emphasises ongoing action now",cat:"L7-GRM",ex:"他在吃飯呢。",exen:"He is eating right now."},
+  {zh:"還是選擇問句",py:"hái shì xuǎn zé wèn jù",en:"還是 = or (choice question, pick one)",cat:"L7-GRM",ex:"你要喝咖啡還是茶？",exen:"Do you want coffee or tea?"},
+  // ══════════════ L7 DIALOGUES ══════════════
+  {zh:"文生，你在念什麼呢？",py:"Wén shēng, nǐ zài niàn shén me ne?",en:"Wensheng, what are you reading?",cat:"L7-DIA",ex:"文生，你在念什麼呢？",exen:"Wensheng, what are you reading?"},
+  {zh:"我在念法文。",py:"Wǒ zài niàn Fǎ wén.",en:"I am reading French.",cat:"L7-DIA",ex:"我在念法文。",exen:"I am reading French."},
+  {zh:"你的法文，念得真好聽。",py:"Nǐ de Fǎ wén, niàn de zhēn hǎo tīng.",en:"Your French sounds really lovely.",cat:"L7-DIA",ex:"你的法文，念得真好聽。",exen:"Your French sounds really lovely."},
+  {zh:"謝謝，可是我學得很慢。",py:"Xiè xiè, kě shì wǒ xué de hěn màn.",en:"Thank you, but I learn very slowly.",cat:"L7-DIA",ex:"謝謝，可是我學得很慢。",exen:"Thank you, but I learn very slowly."},
+  {zh:"學法文有意思嗎？",py:"Xué Fǎ wén yǒu yì si ma?",en:"Is learning French interesting?",cat:"L7-DIA",ex:"學法文有意思嗎？",exen:"Is learning French interesting?"},
+  {zh:"很有意思，可是我覺得有一點難。",py:"Hěn yǒu yì si, kě shì wǒ jué de yǒu yī diǎn nán.",en:"Very interesting, but I find it a little difficult.",cat:"L7-DIA",ex:"很有意思，可是我覺得有一點難。",exen:"Very interesting, but I find it a little difficult."},
+  {zh:"我也想學一點法國話，你可以教我嗎？",py:"Wǒ yě xiǎng xué yī diǎn Fǎ guó huà, nǐ kě yǐ jiāo wǒ ma?",en:"I also want to learn a little French. Can you teach me?",cat:"L7-DIA",ex:"我也想學一點法國話，你可以教我嗎？",exen:"I also want to learn some French. Can you teach me?"},
+  {zh:"現在我的法國話還說得不好，不能教你。",py:"Xiàn zài wǒ de Fǎ guó huà hái shuō de bù hǎo, bù néng jiāo nǐ.",en:"My French is still not good enough, I can't teach you.",cat:"L7-DIA",ex:"現在我的法國話還說得不好，不能教你。",exen:"My French is still not good, I can't teach you."},
+  {zh:"你會不會唱法國歌？",py:"Nǐ huì bù huì chàng Fǎ guó gē?",en:"Can you sing French songs?",cat:"L7-DIA",ex:"你會不會唱法國歌？",exen:"Can you sing French songs?"},
+  {zh:"我只會唱一首。",py:"Wǒ zhǐ huì chàng yī shǒu.",en:"I can only sing one song.",cat:"L7-DIA",ex:"我只會唱一首。",exen:"I can only sing one song."},
+  {zh:"你唱得真好聽。",py:"Nǐ chàng de zhēn hǎo tīng.",en:"You sing really beautifully.",cat:"L7-DIA",ex:"你唱得真好聽。",exen:"You sing really beautifully."},
+  {zh:"小張，我想請你吃飯。",py:"Xiǎo Zhāng, wǒ xiǎng qǐng nǐ chī fàn.",en:"Xiao Zhang, I'd like to treat you to a meal.",cat:"L7-DIA",ex:"小張，我想請你吃飯。",exen:"Xiao Zhang, I'd like to treat you to a meal."},
+  {zh:"好啊。",py:"Hǎo a.",en:"Sure!",cat:"L7-DIA",ex:"小張，我想請你吃飯。好啊。",exen:"I'd like to treat you. Sure!"},
+  {zh:"你喜歡吃中國菜還是法國菜？",py:"Nǐ xǐ huān chī Zhōng guó cài hái shì Fǎ guó cài?",en:"Do you prefer Chinese or French food?",cat:"L7-DIA",ex:"你喜歡吃中國菜還是法國菜？",exen:"Do you prefer Chinese or French food?"},
+  {zh:"兩個我都喜歡。",py:"Liǎng gè wǒ dōu xǐ huān.",en:"I like both.",cat:"L7-DIA",ex:"兩個我都喜歡。",exen:"I like both."},
+  {zh:"你也喜歡喝酒嗎？",py:"Nǐ yě xǐ huān hē jiǔ ma?",en:"Do you also like drinking?",cat:"L7-DIA",ex:"你也喜歡喝酒嗎？",exen:"Do you also like drinking?"},
+  {zh:"喜歡，可是我只能喝一點。",py:"Xǐ huān, kě shì wǒ zhǐ néng hē yī diǎn.",en:"Yes, but I can only drink a little.",cat:"L7-DIA",ex:"喜歡，可是我只能喝一點。",exen:"I like it, but I can only drink a little."},
+  {zh:"好，我請你吃中國菜，喝法國酒。",py:"Hǎo, wǒ qǐng nǐ chī Zhōng guó cài, hē Fǎ guó jiǔ.",en:"Good, I'll treat you to Chinese food and French wine.",cat:"L7-DIA",ex:"好，我請你吃中國菜，喝法國酒。",exen:"Good, I'll treat you to Chinese food and French wine."},
+  {zh:"那太好了！謝謝！謝謝！",py:"Nà tài hǎo le! Xiè xiè! Xiè xiè!",en:"That's wonderful! Thank you! Thank you!",cat:"L7-DIA",ex:"那太好了！謝謝！謝謝！",exen:"That's wonderful! Thank you! Thank you!"},
+  {zh:"你的中文說得真好聽。",py:"Nǐ de Zhōng wén shuō de zhēn hǎo tīng.",en:"Your Chinese sounds really lovely.",cat:"L7-DIA",ex:"你的中文說得真好聽。",exen:"Your Chinese sounds really lovely."},
+  // ══════════════ L8 VOCAB ══════════════
+  {zh:"電視機",py:"diàn shì jī",en:"television set",cat:"L8",ex:"這是你們新買的電視機嗎？",exen:"Is this the new TV set you bought?"},
+  {zh:"電視",py:"diàn shì",en:"television",cat:"L8",ex:"你常看電視嗎？",exen:"Do you often watch TV?"},
+  {zh:"新",py:"xīn",en:"new",cat:"L8",ex:"這是你們新買的電視機嗎？",exen:"Is this the new TV set you bought?"},
+  {zh:"新買",py:"xīn mǎi",en:"newly bought",cat:"L8",ex:"這是你們新買的電視機嗎？",exen:"Is this the new TV you just bought?"},
   {zh:"常",py:"cháng",en:"often / frequently",cat:"L8",ex:"他常說他很忙。",exen:"He often says he is very busy."},
+  {zh:"常常",py:"cháng cháng",en:"very often / always",cat:"L8",ex:"因為她常常練習，所以跳舞跳得不錯。",exen:"Because she practises often, her dancing is quite good."},
   {zh:"最",py:"zuì",en:"most / the most",cat:"L8",ex:"我覺得學法文最難。",exen:"I think learning French is the hardest."},
   {zh:"愛",py:"ài",en:"to love / to like very much",cat:"L8",ex:"李太太很愛她的孩子。",exen:"Mrs. Li loves her children very much."},
   {zh:"最愛",py:"zuì ài",en:"loves most / favourite",cat:"L8",ex:"他最愛吃台灣菜。",exen:"He loves Taiwanese food the most."},
-  {zh:"王瑩瑩",py:"Wáng Yíng yíng",en:"Wang Yingying (celebrity name)",cat:"L8",ex:"我最愛看王瑩瑩唱歌。",exen:"I love watching Wang Yingying sing the most."},
+  {zh:"王瑩瑩",py:"Wáng Yíng yíng",en:"Wang Yingying (celebrity name in text)",cat:"L8",ex:"我最愛看王瑩瑩唱歌。",exen:"I love watching Wang Yingying sing the most."},
   {zh:"對啊",py:"duì a",en:"That's right! / Exactly!",cat:"L8",ex:"對啊，她唱的歌都很好聽。",exen:"That's right, all the songs she sings are great."},
   {zh:"唱的歌",py:"chàng de gē",en:"songs that (she) sings",cat:"L8",ex:"她唱的歌都很好聽。",exen:"All the songs she sings sound lovely."},
-  {zh:"跳舞",py:"tiào wǔ",en:"to dance",cat:"L8",ex:"她說他想學跳舞。",exen:"She said he wants to learn dancing."},
+  {zh:"跳舞",py:"tiào wǔ",en:"to dance",cat:"L8",ex:"她跳舞也跳得不錯。",exen:"She also dances quite well."},
   {zh:"跳",py:"tiào",en:"to jump / to dance",cat:"L8",ex:"她跳舞也跳得不錯。",exen:"She also dances quite well."},
   {zh:"不錯",py:"bù cuò",en:"not bad / pretty good",cat:"L8",ex:"王先生唱歌，唱得不錯。",exen:"Mr. Wang sings not bad."},
   {zh:"錯",py:"cuò",en:"wrong / mistake",cat:"L8",ex:"這是我的錯。",exen:"This is my mistake."},
   {zh:"穿",py:"chuān",en:"to wear / to put on",cat:"L8",ex:"這兩件衣服，你要穿哪件？",exen:"Which of these two outfits will you wear?"},
   {zh:"衣服",py:"yī fu",en:"clothing / clothes",cat:"L8",ex:"我沒有很多新衣服。",exen:"I don't have many new clothes."},
-  {zh:"聽說",py:"tīng shuō",en:"heard that / it is said that",cat:"L8",ex:"我聽說他很會做飯。",exen:"I heard that he cooks very well."},
+  {zh:"聽說",py:"tīng shuō",en:"heard that / it is said that",cat:"L8",ex:"聽說她還會唱不少外國歌。",exen:"I heard she can also sing quite a few foreign songs."},
   {zh:"外國",py:"wài guó",en:"foreign country",cat:"L8",ex:"學外國話有意思嗎？",exen:"Is it interesting to learn a foreign language?"},
   {zh:"外",py:"wài",en:"outside / foreign / external",cat:"L8",ex:"外文",exen:"foreign language"},
   {zh:"外文",py:"wài wén",en:"foreign language (written)",cat:"L8",ex:"為什麼你想學外文？",exen:"Why do you want to learn a foreign language?"},
@@ -215,11 +242,11 @@ const ALL_CARDS = [
   {zh:"朋友",py:"péng yǒu",en:"friend",cat:"L8",ex:"她有很多外國朋友。",exen:"She has many foreign friends."},
   {zh:"一定",py:"yī dìng",en:"certainly / definitely / must",cat:"L8",ex:"我想她一定有很多外國朋友。",exen:"I think she must have many foreign friends."},
   {zh:"不一定",py:"bù yī dìng",en:"not necessarily",cat:"L8",ex:"貴的東西不一定好。",exen:"Expensive things are not necessarily good."},
-  {zh:"中國畫",py:"Zhōng guó huà",en:"Chinese painting",cat:"L8",ex:"你在學中國畫嗎？",exen:"Are you learning Chinese painting?"},
-  {zh:"畫",py:"huà",en:"painting / to draw / to paint",cat:"L8",ex:"你畫的這張畫真好看。",exen:"The painting you painted is really beautiful."},
-  {zh:"畫家",py:"huà jiā",en:"painter / artist",cat:"L8",ex:"他哥哥是一個畫家。",exen:"His older brother is a painter."},
+  {zh:"中國畫",py:"Zhōng guó huà",en:"Chinese painting (art)",cat:"L8",ex:"你在學中國畫嗎？",exen:"Are you learning Chinese painting?"},
+  {zh:"畫",py:"huà",en:"painting / to paint / to draw",cat:"L8",ex:"你畫的這張畫真好看。",exen:"The painting you painted is really beautiful."},
+  {zh:"畫家",py:"huà jiā",en:"painter / artist",cat:"L8",ex:"他是很有名的畫家。",exen:"He is a very famous painter."},
   {zh:"有名",py:"yǒu míng",en:"famous / well-known",cat:"L8",ex:"他是很有名的畫家。",exen:"He is a very famous painter."},
-  {zh:"噢",py:"ō",en:"Oh! (realisation / understanding)",cat:"L8",ex:"噢，我知道他。",exen:"Oh, I know him."},
+  {zh:"噢",py:"ō",en:"Oh! (realisation)",cat:"L8",ex:"噢，我知道他。",exen:"Oh, I know him."},
   {zh:"知道",py:"zhī dào",en:"to know (a fact)",cat:"L8",ex:"噢，我知道他。",exen:"Oh, I know him."},
   {zh:"書法",py:"shū fǎ",en:"calligraphy",cat:"L8",ex:"張小姐的書法寫得很好。",exen:"Miss Zhang's calligraphy is very good."},
   {zh:"為什麼",py:"wèi shén me",en:"why",cat:"L8",ex:"你為什麼要學書法？",exen:"Why do you want to learn calligraphy?"},
@@ -233,213 +260,120 @@ const ALL_CARDS = [
   {zh:"父親",py:"fù qīn",en:"father (formal)",cat:"L8",ex:"他父親很會做生意。",exen:"His father is very good at business."},
   {zh:"生意",py:"shēng yì",en:"business",cat:"L8",ex:"那個人很會做生意。",exen:"That person is very good at doing business."},
   {zh:"做生意",py:"zuò shēng yì",en:"to do business",cat:"L8",ex:"做生意的人不都有錢。",exen:"People who do business are not all rich."},
-  {zh:"有錢",py:"yǒu qián",en:"wealthy / rich / to have money",cat:"L8",ex:"做生意的人都有錢嗎？",exen:"Are all business people rich?"},
+  {zh:"有錢",py:"yǒu qián",en:"wealthy / rich",cat:"L8",ex:"做生意的人都有錢嗎？",exen:"Are all business people rich?"},
   {zh:"件",py:"jiàn",en:"(measure word for clothing)",cat:"L8",ex:"這件衣服很好看，也不貴。",exen:"This piece of clothing is nice and not expensive."},
   {zh:"容易",py:"róng yì",en:"easy",cat:"L8",ex:"我的中文名字很容易寫。",exen:"My Chinese name is very easy to write."},
   {zh:"水",py:"shuǐ",en:"water",cat:"L8",ex:"請給我一杯熱水。",exen:"Please give me a cup of hot water."},
-  {zh:"熱水",py:"rè shuǐ",en:"hot water",cat:"L8",ex:"我有一點冷，請給我一杯熱水。",exen:"I'm a little cold, please give me a cup of hot water."},
+  {zh:"熱水",py:"rè shuǐ",en:"hot water",cat:"L8",ex:"我有一點冷，請給我一杯熱水。",exen:"I'm a little cold, please give me hot water."},
   {zh:"茶",py:"chá",en:"tea",cat:"L8",ex:"外國人都喜歡喝台灣茶嗎？",exen:"Do all foreigners like drinking Taiwanese tea?"},
   {zh:"台灣茶",py:"Táiwān chá",en:"Taiwanese tea",cat:"L8",ex:"外國人都喜歡喝台灣茶嗎？",exen:"Do all foreigners like Taiwanese tea?"},
   {zh:"不少",py:"bù shǎo",en:"quite a few / not a few",cat:"L8",ex:"她還會唱不少外國歌。",exen:"She can also sing quite a few foreign songs."},
-  // Clothes vocabulary (L8 workbook)
   {zh:"上衣",py:"shàng yī",en:"top / upper garment",cat:"L8",ex:"那件上衣很好看。",exen:"That top looks very nice."},
   {zh:"外套",py:"wài tào",en:"coat / jacket / overcoat",cat:"L8",ex:"為什麼你不穿外套？",exen:"Why don't you wear a jacket?"},
   {zh:"褲子",py:"kù zi",en:"trousers / pants",cat:"L8",ex:"這條褲子多少錢？",exen:"How much are these trousers?"},
   {zh:"裙子",py:"qún zi",en:"skirt",cat:"L8",ex:"她的裙子很好看。",exen:"Her skirt looks very nice."},
-  // Grammar patterns L8
+  {zh:"客廳",py:"kè tīng",en:"living room",cat:"L8",ex:"我們全家人喜歡一起坐在客廳看電視。",exen:"Our whole family likes to sit in the living room and watch TV."},
+  {zh:"全家人",py:"quán jiā rén",en:"the whole family",cat:"L8",ex:"週末晚上，我們全家人一起看電視。",exen:"On weekend evenings, our whole family watches TV together."},
+  {zh:"週末",py:"zhōu mò",en:"weekend",cat:"L8",ex:"週末晚上，我最愛看電視。",exen:"On weekend evenings, I love watching TV."},
+  {zh:"晚上",py:"wǎn shàng",en:"evening / night",cat:"L8",ex:"他晚上喜歡看電視。",exen:"He likes to watch TV in the evening."},
+  {zh:"百貨公司",py:"bǎi huò gōng sī",en:"department store",cat:"L8",ex:"爸爸昨天去百貨公司買了一台新電視機。",exen:"Dad went to the department store to buy a new TV."},
+  {zh:"台",py:"tái",en:"(measure word for machines/TVs)",cat:"L8",ex:"買了一台新的電視機。",exen:"Bought a new television set."},
+  {zh:"張",py:"zhāng",en:"(measure word for flat objects: paper, painting)",cat:"L8",ex:"這張就是我畫的。",exen:"This is the one I painted."},
+  {zh:"輛",py:"liàng",en:"(measure word for vehicles)",cat:"L8",ex:"我買的這輛車，你喜歡嗎？",exen:"Do you like this car I bought?"},
+  {zh:"條",py:"tiáo",en:"(measure word for long items: pants, rivers)",cat:"L8",ex:"這條褲子多少錢？",exen:"How much are these trousers?"},
+  {zh:"漂亮",py:"piào liang",en:"pretty / beautiful",cat:"L8",ex:"她的字寫得很漂亮。",exen:"Her handwriting is very beautiful."},
+  {zh:"男的",py:"nán de",en:"male / a man",cat:"L8",ex:"念書的這個孩子是男的還是女的？",exen:"Is the child studying a boy or a girl?"},
+  {zh:"女的",py:"nǚ de",en:"female / a woman",cat:"L8",ex:"那位是女的還是男的？",exen:"Is that person female or male?"},
+  {zh:"胖",py:"pàng",en:"fat / chubby",cat:"L8",ex:"這兩個孩子，哪個胖？",exen:"Which of these two children is chubbier?"},
+  {zh:"愛美",py:"ài měi",en:"to care about appearance / love beauty",cat:"L8",ex:"為什麼你不穿外套？因為我愛美！",exen:"Why don't you wear a jacket? Because I care about looking good!"},
+  {zh:"昨天",py:"zuó tiān",en:"yesterday",cat:"L8",ex:"昨天我在念法文。",exen:"Yesterday I was reading French."},
+  {zh:"練習",py:"liàn xí",en:"to practise",cat:"L8",ex:"因為她常常練習。",exen:"Because she practises often."},
+  {zh:"大家",py:"dà jiā",en:"everyone",cat:"L8",ex:"所以大家聽說她很會跳舞。",exen:"So everyone has heard she dances well."},
+  // ══════════════ L8 GRAMMAR ══════════════
   {zh:"跳得不錯",py:"tiào de bù cuò",en:"dances quite well",cat:"L8-GRM",ex:"她跳舞也跳得不錯。",exen:"She also dances quite well."},
   {zh:"因為…所以…",py:"yīn wèi … suǒ yǐ …",en:"because … therefore …",cat:"L8-GRM",ex:"因為書法很美，所以我想學。",exen:"Because calligraphy is beautiful, I want to learn it."},
   {zh:"為什麼你不…",py:"wèi shén me nǐ bù …",en:"Why don't you …?",cat:"L8-GRM",ex:"為什麼你不看電視？",exen:"Why don't you watch TV?"},
-  {zh:"她唱的歌",py:"tā chàng de gē",en:"the songs that she sings (modified noun)",cat:"L8-GRM",ex:"她唱的歌都很好聽。",exen:"All the songs she sings sound lovely."},
+  {zh:"她唱的歌",py:"tā chàng de gē",en:"songs that she sings (的-structure)",cat:"L8-GRM",ex:"她唱的歌都很好聽。",exen:"All the songs she sings sound lovely."},
   {zh:"她穿的衣服",py:"tā chuān de yī fu",en:"the clothes that she wears",cat:"L8-GRM",ex:"她穿的衣服，我也喜歡。",exen:"I also like the clothes she wears."},
   {zh:"他畫的這張畫",py:"tā huà de zhè zhāng huà",en:"this painting that he painted",cat:"L8-GRM",ex:"你畫的這張畫真好看。",exen:"This painting you painted is really beautiful."},
-  {zh:"教你中國畫的老師",py:"jiāo nǐ Zhōng guó huà de lǎo shī",en:"the teacher who teaches you Chinese painting",cat:"L8-GRM",ex:"教你中國畫的老師姓什麼？",exen:"What is the surname of the teacher who teaches you Chinese painting?"},
-  {zh:"不都",py:"bù dōu",en:"not all (negation of all)",cat:"L8-GRM",ex:"做生意的人不都有錢。",exen:"Not all business people are rich."},
-  {zh:"愛看電視的孩子",py:"ài kàn diàn shì de hái zi",en:"children who love watching TV",cat:"L8-GRM",ex:"愛看電視的孩子很多。",exen:"There are many children who love watching TV."},
-  // L8 Dialogues
-  {zh:"這是你們新買的電視機嗎",py:"zhè shì nǐ men xīn mǎi de diàn shì jī ma",en:"Is this the new TV set you bought?",cat:"L8-DIA",ex:"這是你們新買的電視機嗎？",exen:"Is this the new TV set you bought?"},
-  {zh:"你常看電視嗎",py:"nǐ cháng kàn diàn shì ma",en:"Do you often watch TV?",cat:"L8-DIA",ex:"你常看電視嗎？",exen:"Do you often watch TV?"},
-  {zh:"常看我最愛看王瑩瑩唱歌",py:"cháng kàn wǒ zuì ài kàn Wáng Yíng yíng chàng gē",en:"Often. I love watching Wang Yingying sing the most.",cat:"L8-DIA",ex:"常看，我最愛看王瑩瑩唱歌。",exen:"Often. I love watching Wang Yingying sing."},
-  {zh:"她跳舞也跳得不錯",py:"tā tiào wǔ yě tiào de bù cuò",en:"She also dances quite well.",cat:"L8-DIA",ex:"對啊，她跳舞也跳得不錯。",exen:"That's right, she also dances quite well."},
-  {zh:"聽說她還會唱不少外國歌",py:"tīng shuō tā hái huì chàng bù shǎo wài guó gē",en:"I heard she can also sing quite a few foreign songs.",cat:"L8-DIA",ex:"聽說她還會唱不少外國歌，英文、法文也都說得很好。",exen:"I heard she can also sing many foreign songs and speaks English and French well."},
-  {zh:"我想她一定有很多外國朋友",py:"wǒ xiǎng tā yī dìng yǒu hěn duō wài guó péng yǒu",en:"I think she must have many foreign friends.",cat:"L8-DIA",ex:"我想她一定有很多外國朋友。",exen:"I think she must have many foreign friends."},
-  {zh:"你在學中國畫嗎",py:"nǐ zài xué Zhōng guó huà ma",en:"Are you learning Chinese painting?",cat:"L8-DIA",ex:"你在學中國畫嗎？",exen:"Are you learning Chinese painting?"},
-  {zh:"這張就是我畫的",py:"zhè zhāng jiù shì wǒ huà de",en:"This is the one I painted.",cat:"L8-DIA",ex:"是啊，你看，這張就是我畫的。",exen:"Yes, look, this is the one I painted."},
-  {zh:"你畫的這張畫真好看",py:"nǐ huà de zhè zhāng huà zhēn hǎo kàn",en:"The painting you painted is really beautiful.",cat:"L8-DIA",ex:"你畫的這張畫真好看！",exen:"The painting you painted is really beautiful!"},
-  {zh:"他是很有名的畫家",py:"tā shì hěn yǒu míng de huà jiā",en:"He is a very famous painter.",cat:"L8-DIA",ex:"他姓錢，他是很有名的畫家。",exen:"His surname is Qian, he is a very famous painter."},
-  {zh:"他也教書法嗎",py:"tā yě jiāo shū fǎ ma",en:"Does he also teach calligraphy?",cat:"L8-DIA",ex:"噢，我知道他，他也教書法嗎？",exen:"Oh, I know him. Does he also teach calligraphy?"},
-  {zh:"因為我覺得書法很美所以我想學學",py:"yīn wèi wǒ jué de shū fǎ hěn měi suǒ yǐ wǒ xiǎng xué xué",en:"Because I find calligraphy very beautiful, so I want to learn it.",cat:"L8-DIA",ex:"你為什麼要學書法？因為我覺得書法很美，所以我想學學。",exen:"Why learn calligraphy? Because it's beautiful, so I want to learn."},
-  // ══════════════════════════════════════════════════════════════
-  // SHARED VOCAB across L7 & L8
-  // ══════════════════════════════════════════════════════════════
+  {zh:"教你中國畫的老師",py:"jiāo nǐ Zhōng guó huà de lǎo shī",en:"the teacher who teaches you Chinese painting",cat:"L8-GRM",ex:"教你中國畫的老師姓什麼？",exen:"What is the surname of your Chinese painting teacher?"},
+  {zh:"不都",py:"bù dōu",en:"not all (negation of 都)",cat:"L8-GRM",ex:"做生意的人不都有錢。",exen:"Not all business people are rich."},
+  {zh:"老師說的話，我都懂。",py:"lǎo shī shuō de huà, wǒ dōu dǒng.",en:"I understand everything the teacher said.",cat:"L8-GRM",ex:"老師說的話，我都懂。",exen:"I understand everything the teacher said."},
+  {zh:"小孩子看的書都不難。",py:"xiǎo hái zi kàn de shū dōu bù nán.",en:"Books that children read are not difficult.",cat:"L8-GRM",ex:"小孩子看的書都不難。",exen:"Books that children read are not difficult."},
+  {zh:"他們賣的衣服都太貴。",py:"tā men mài de yī fu dōu tài guì.",en:"The clothes they sell are all too expensive.",cat:"L8-GRM",ex:"他們賣的衣服都太貴。",exen:"The clothes they sell are all too expensive."},
+  {zh:"我最喜歡吃我母親做的菜。",py:"wǒ zuì xǐ huān chī wǒ mǔ qīn zuò de cài.",en:"I love eating dishes my mother makes the most.",cat:"L8-GRM",ex:"我最喜歡吃我母親做的菜。",exen:"I love eating the dishes my mother makes."},
+  {zh:"父母喜歡的東西，孩子不一定喜歡。",py:"fù mǔ xǐ huān de dōng xi, hái zi bù yī dìng xǐ huān.",en:"Children don't necessarily like what parents like.",cat:"L8-GRM",ex:"父母喜歡的東西，孩子不一定喜歡。",exen:"Children don't necessarily like what parents like."},
+  {zh:"愛看電視的孩子很多。",py:"ài kàn diàn shì de hái zi hěn duō.",en:"There are many children who love watching TV.",cat:"L8-GRM",ex:"愛看電視的孩子很多。",exen:"There are many children who love watching TV."},
+  {zh:"懂中文的外國人不多。",py:"dǒng Zhōng wén de wài guó rén bù duō.",en:"There are not many foreigners who understand Chinese.",cat:"L8-GRM",ex:"懂中文的外國人不多。",exen:"There are not many foreigners who understand Chinese."},
+  {zh:"做生意的人不都有錢。",py:"zuò shēng yì de rén bù dōu yǒu qián.",en:"Not all business people are rich.",cat:"L8-GRM",ex:"做生意的人不都有錢。",exen:"Not all business people are rich."},
+  {zh:"說英文的人不都是美國人。",py:"shuō Yīng wén de rén bù dōu shì Měi guó rén.",en:"People who speak English are not all Americans.",cat:"L8-GRM",ex:"說英文的人不都是美國人。",exen:"People who speak English are not all Americans."},
+  {zh:"喜歡唱歌的人不都喜歡跳舞。",py:"xǐ huān chàng gē de rén bù dōu xǐ huān tiào wǔ.",en:"People who like singing don't all like dancing.",cat:"L8-GRM",ex:"喜歡唱歌的人不都喜歡跳舞。",exen:"People who like singing don't all like dancing."},
+  {zh:"唱歌的這位小姐是英國人嗎？",py:"chàng gē de zhè wèi xiǎo jiě shì Yīng guó rén ma?",en:"Is this young lady who is singing British?",cat:"L8-GRM",ex:"唱歌的這位小姐是英國人嗎？",exen:"Is this young lady singing a British person?"},
+  {zh:"她唱的這個歌是哪國歌？你會不會唱？",py:"tā chàng de zhè gè gē shì nǎ guó gē? nǐ huì bù huì chàng?",en:"Which country's song is the one she sings? Can you sing it?",cat:"L8-GRM",ex:"她唱的這個歌是哪國歌？你會不會唱？",exen:"Which country's song is the one she sings? Can you sing it?"},
+  {zh:"她穿的這件衣服，你覺得好看嗎？",py:"tā chuān de zhè jiàn yī fu, nǐ jué de hǎo kàn ma?",en:"Do you think the clothes she is wearing look nice?",cat:"L8-GRM",ex:"她穿的這件衣服，你覺得好看嗎？",exen:"Do you think the clothes she is wearing look nice?"},
+  {zh:"教中文的這位老師姓什麼？",py:"jiāo Zhōng wén de zhè wèi lǎo shī xìng shén me?",en:"What is the surname of this Chinese teacher?",cat:"L8-GRM",ex:"教中文的這位老師姓什麼？",exen:"What is the surname of this Chinese teacher?"},
+  {zh:"他寫的那些字你都會念嗎？",py:"tā xiě de nà xiē zì nǐ dōu huì niàn ma?",en:"Can you read all those characters he wrote?",cat:"L8-GRM",ex:"他寫的那些字你都會念嗎？",exen:"Can you read all those characters he wrote?"},
+  {zh:"學中文的這三個學生都是好學生嗎？",py:"xué Zhōng wén de zhè sān gè xué shēng dōu shì hǎo xué shēng ma?",en:"Are these three Chinese-learning students all good students?",cat:"L8-GRM",ex:"學中文的這三個學生都是好學生嗎？",exen:"Are these three students studying Chinese all good students?"},
+  {zh:"念書的這個孩子是男的還是女的？",py:"niàn shū de zhè gè hái zi shì nán de hái shì nǚ de?",en:"Is this studying child a boy or a girl?",cat:"L8-GRM",ex:"念書的這個孩子是男的還是女的？",exen:"Is this studying child a boy or a girl?"},
+  {zh:"他念的這本書叫什麼名字？",py:"tā niàn de zhè běn shū jiào shén me míng zi?",en:"What is the name of this book he is reading?",cat:"L8-GRM",ex:"他念的這本書叫什麼名字？",exen:"What is the name of this book he is reading?"},
+  {zh:"我買的這輛車，你喜歡嗎？",py:"wǒ mǎi de zhè liàng chē, nǐ xǐ huān ma?",en:"Do you like this car I bought?",cat:"L8-GRM",ex:"我買的這輛車，你喜歡嗎？",exen:"Do you like this car I bought?"},
+  // ══════════════ L8 DIALOGUES ══════════════
+  {zh:"這是你們新買的電視機嗎？",py:"Zhè shì nǐ men xīn mǎi de diàn shì jī ma?",en:"Is this the new TV set you bought?",cat:"L8-DIA",ex:"這是你們新買的電視機嗎？",exen:"Is this the new TV set you bought?"},
+  {zh:"是啊。",py:"Shì a.",en:"Yes! / That's right!",cat:"L8-DIA",ex:"這是你們新買的電視機嗎？是啊。",exen:"Is this the new TV set you bought? Yes!"},
+  {zh:"你常看電視嗎？",py:"Nǐ cháng kàn diàn shì ma?",en:"Do you often watch TV?",cat:"L8-DIA",ex:"你常看電視嗎？",exen:"Do you often watch TV?"},
+  {zh:"常看，我最愛看王瑩瑩唱歌。",py:"Cháng kàn, wǒ zuì ài kàn Wáng Yíng yíng chàng gē.",en:"Often. I love watching Wang Yingying sing the most.",cat:"L8-DIA",ex:"常看，我最愛看王瑩瑩唱歌。",exen:"Often. I love watching Wang Yingying sing."},
+  {zh:"對啊，她唱的歌都很好聽。",py:"Duì a, tā chàng de gē dōu hěn hǎo tīng.",en:"That's right, all the songs she sings are great.",cat:"L8-DIA",ex:"對啊，她唱的歌都很好聽。",exen:"That's right, all the songs she sings sound lovely."},
+  {zh:"她跳舞也跳得不錯。",py:"Tā tiào wǔ yě tiào de bù cuò.",en:"She also dances quite well.",cat:"L8-DIA",ex:"她跳舞也跳得不錯。",exen:"She also dances quite well."},
+  {zh:"她穿的衣服，我也喜歡。",py:"Tā chuān de yī fu, wǒ yě xǐ huān.",en:"I also like the clothes she wears.",cat:"L8-DIA",ex:"她穿的衣服，我也喜歡。",exen:"I also like the clothes she wears."},
+  {zh:"聽說她還會唱不少外國歌，她的英文、法文也都說得很好。",py:"Tīng shuō tā hái huì chàng bù shǎo wài guó gē, tā de Yīng wén, Fǎ wén yě dōu shuō de hěn hǎo.",en:"I heard she can also sing many foreign songs, and her English and French are both very good.",cat:"L8-DIA",ex:"聽說她還會唱不少外國歌，她的英文、法文也都說得很好。",exen:"I heard she can sing many foreign songs and speaks English and French very well."},
+  {zh:"我想她一定有很多外國朋友。",py:"Wǒ xiǎng tā yī dìng yǒu hěn duō wài guó péng yǒu.",en:"I think she must have many foreign friends.",cat:"L8-DIA",ex:"我想她一定有很多外國朋友。",exen:"I think she must have many foreign friends."},
+  {zh:"你在學中國畫嗎？",py:"Nǐ zài xué Zhōng guó huà ma?",en:"Are you learning Chinese painting?",cat:"L8-DIA",ex:"你在學中國畫嗎？",exen:"Are you learning Chinese painting?"},
+  {zh:"是啊，你看，這張就是我畫的。",py:"Shì a, nǐ kàn, zhè zhāng jiù shì wǒ huà de.",en:"Yes, look, this is the one I painted.",cat:"L8-DIA",ex:"是啊，你看，這張就是我畫的。",exen:"Yes, look, this is the one I painted."},
+  {zh:"你畫的這張畫真好看。",py:"Nǐ huà de zhè zhāng huà zhēn hǎo kàn.",en:"The painting you painted is really beautiful.",cat:"L8-DIA",ex:"你畫的這張畫真好看。",exen:"The painting you painted is really beautiful!"},
+  {zh:"教你中國畫的老師姓什麼？",py:"Jiāo nǐ Zhōng guó huà de lǎo shī xìng shén me?",en:"What is the surname of the teacher teaching you Chinese painting?",cat:"L8-DIA",ex:"教你中國畫的老師姓什麼？",exen:"What is the surname of your Chinese painting teacher?"},
+  {zh:"他姓錢，他是很有名的畫家。",py:"Tā xìng Qián, tā shì hěn yǒu míng de huà jiā.",en:"His surname is Qian. He is a very famous painter.",cat:"L8-DIA",ex:"他姓錢，他是很有名的畫家。",exen:"His surname is Qian. He is a very famous painter."},
+  {zh:"噢，我知道他，他也教書法嗎？",py:"Ō, wǒ zhī dào tā, tā yě jiāo shū fǎ ma?",en:"Oh, I know him. Does he also teach calligraphy?",cat:"L8-DIA",ex:"噢，我知道他，他也教書法嗎？",exen:"Oh, I know him. Does he also teach calligraphy?"},
+  {zh:"對，他也教我書法。",py:"Duì, tā yě jiāo wǒ shū fǎ.",en:"Yes, he also teaches me calligraphy.",cat:"L8-DIA",ex:"對，他也教我書法。",exen:"Yes, he also teaches me calligraphy."},
+  {zh:"你為什麼要學書法？",py:"Nǐ wèi shén me yào xué shū fǎ?",en:"Why do you want to learn calligraphy?",cat:"L8-DIA",ex:"你為什麼要學書法？",exen:"Why do you want to learn calligraphy?"},
+  {zh:"因為我覺得書法很美，所以我想學學。",py:"Yīn wèi wǒ jué de shū fǎ hěn měi, suǒ yǐ wǒ xiǎng xué xué.",en:"Because I find calligraphy very beautiful, so I want to learn it.",cat:"L8-DIA",ex:"因為我覺得書法很美，所以我想學學。",exen:"Because calligraphy is beautiful, so I want to learn it."},
+  // ══════════════ SHARED VOCAB ══════════════
   {zh:"法國",py:"Fǎ guó",en:"France",cat:"VOCAB",ex:"他喜歡法國菜。",exen:"He likes French food."},
   {zh:"中國",py:"Zhōng guó",en:"China",cat:"VOCAB",ex:"她學中國畫。",exen:"She studies Chinese painting."},
   {zh:"孩子",py:"hái zi",en:"child / children",cat:"VOCAB",ex:"那個孩子很喜歡畫畫。",exen:"That child loves drawing."},
   {zh:"哥哥",py:"gē ge",en:"older brother",cat:"VOCAB",ex:"我哥哥會說法文。",exen:"My older brother can speak French."},
   {zh:"姐姐",py:"jiě jie",en:"older sister",cat:"VOCAB",ex:"他姐姐會說日本話。",exen:"His older sister can speak Japanese."},
   {zh:"爸爸",py:"bà ba",en:"dad / father",cat:"VOCAB",ex:"爸爸說小孩子不可以喝酒。",exen:"Dad says children cannot drink alcohol."},
-  {zh:"想",py:"xiǎng",en:"to want to / to think / to miss",cat:"VOCAB",ex:"我想學一點法國話。",exen:"I want to learn a little French."},
+  {zh:"想",py:"xiǎng",en:"to want to / to think",cat:"VOCAB",ex:"我想學一點法國話。",exen:"I want to learn a little French."},
   {zh:"也",py:"yě",en:"also / too",cat:"VOCAB",ex:"她跳舞也跳得不錯。",exen:"She also dances quite well."},
   {zh:"都",py:"dōu",en:"all / both",cat:"VOCAB",ex:"兩個我都喜歡。",exen:"I like both."},
   {zh:"很",py:"hěn",en:"very",cat:"VOCAB",ex:"她唱的歌都很好聽。",exen:"All the songs she sings are very nice."},
-  {zh:"真",py:"zhēn",en:"really / truly",cat:"VOCAB",ex:"你唱得真好聽！",exen:"You really sing beautifully!"},
   {zh:"對",py:"duì",en:"correct / right",cat:"VOCAB",ex:"對，他也教我書法。",exen:"Correct, he also teaches me calligraphy."},
-  {zh:"知道",py:"zhī dào",en:"to know (a fact)",cat:"VOCAB",ex:"噢，我知道他。",exen:"Oh, I know him."},
   {zh:"學學",py:"xué xue",en:"to try learning / learn a bit",cat:"VOCAB",ex:"所以我想學學。",exen:"So I want to give it a try."},
   {zh:"打球",py:"dǎ qiú",en:"to play ball sports",cat:"VOCAB",ex:"外面在下雨，我們今天不去打球了。",exen:"It's raining outside, we won't play ball today."},
   {zh:"下雨",py:"xià yǔ",en:"to rain",cat:"VOCAB",ex:"外面在下雨。",exen:"It is raining outside."},
-  {zh:"生病",py:"shēng bìng",en:"to be sick / to get sick",cat:"VOCAB",ex:"因為我生病了。",exen:"Because I got sick."},
-  {zh:"練習",py:"liàn xí",en:"to practise",cat:"VOCAB",ex:"因為她常常練習。",exen:"Because she practises often."},
-  {zh:"常常",py:"cháng cháng",en:"often / always",cat:"VOCAB",ex:"因為她常常練習，所以跳舞跳得不錯。",exen:"Because she practises often, her dancing is quite good."},
-  {zh:"大家",py:"dà jiā",en:"everyone",cat:"VOCAB",ex:"所以大家聽說她很會跳舞。",exen:"So everyone has heard she dances well."},
-
-  // ══════════════════════════════════════════════════════════════
-  // EXTRA L7 — words from PPT & teaching materials
-  // ══════════════════════════════════════════════════════════════
-  {zh:"看報",py:"kàn bào",en:"to read a newspaper",cat:"L7",ex:"他在看中文報呢。",exen:"He is reading a Chinese newspaper."},
-  {zh:"中文歌",py:"Zhōng wén gē",en:"Chinese song",cat:"L7",ex:"你會不會唱中文歌？",exen:"Can you sing a Chinese song?"},
-  {zh:"一首",py:"yī shǒu",en:"one song (measure word 首 for songs)",cat:"L7",ex:"我只會唱一首法國歌。",exen:"I can only sing one French song."},
-  {zh:"首",py:"shǒu",en:"(measure word for songs/poems)",cat:"L7",ex:"那首歌很好聽。",exen:"That song is very nice."},
-  {zh:"意思",py:"yì si",en:"meaning / interest",cat:"L7",ex:"這個字是什麼意思？",exen:"What does this character mean?"},
-  {zh:"這個字",py:"zhè gè zì",en:"this character / this word",cat:"L7",ex:"這個字，我不會念。",exen:"I don't know how to read this character."},
-  {zh:"字",py:"zì",en:"character / written word",cat:"L7",ex:"那些字你都會念嗎？",exen:"Can you read all those characters?"},
-  {zh:"念書",py:"niàn shū",en:"to study / to read books",cat:"L7",ex:"他念書念得很好。",exen:"He studies very well."},
-  {zh:"學習目標",py:"xué xí mù biāo",en:"learning objectives",cat:"L7",ex:"學習目標：能說出「現在在做什麼」。",exen:"Learning objective: be able to say what someone is doing now."},
-  {zh:"現在在做什麼",py:"xiàn zài zài zuò shén me",en:"what (someone) is doing right now",cat:"L7",ex:"他現在在做什麼？",exen:"What is he doing right now?"},
-  {zh:"讚美",py:"zàn měi",en:"to praise / compliment",cat:"L7",ex:"你的中文說得真好聽。",exen:"Your Chinese sounds really great. (a compliment)"},
-  {zh:"語言能力",py:"yǔ yán néng lì",en:"language ability",cat:"L7",ex:"她的語言能力很強。",exen:"Her language ability is very strong."},
-  {zh:"邀請",py:"yāo qǐng",en:"to invite",cat:"L7",ex:"我想邀請你吃飯。",exen:"I'd like to invite you to eat."},
-  {zh:"選擇",py:"xuǎn zé",en:"to choose / choice",cat:"L7",ex:"你有選擇。",exen:"You have a choice."},
-  {zh:"回答",py:"huí dá",en:"to answer / answer",cat:"L7",ex:"你知道答案嗎？",exen:"Do you know the answer?"},
-  {zh:"跟讀",py:"gēn dú",en:"to repeat after (reading aloud)",cat:"L7",ex:"請跟我念。",exen:"Please repeat after me."},
-  {zh:"換角色",py:"huàn jué sè",en:"to switch roles",cat:"L7",ex:"現在換角色練習。",exen:"Now switch roles and practise."},
-  {zh:"自然速度",py:"zì rán sù dù",en:"natural speed",cat:"L7",ex:"用自然速度說。",exen:"Speak at natural speed."},
-  {zh:"同學",py:"tóng xué",en:"classmate",cat:"L7",ex:"找一位同學練習。",exen:"Find a classmate to practise with."},
-  {zh:"稱讚",py:"chēng zàn",en:"to compliment / to praise",cat:"L7",ex:"稱讚他一句。",exen:"Give him one compliment."},
-  {zh:"下課前",py:"xià kè qián",en:"before the end of class",cat:"L7",ex:"下課前，找一位同學稱讚他。",exen:"Before class ends, compliment a classmate."},
-  {zh:"你的中文說得真好聽",py:"nǐ de Zhōng wén shuō de zhēn hǎo tīng",en:"Your Chinese sounds really lovely.",cat:"L7-DIA",ex:"你的中文說得真好聽！",exen:"Your Chinese sounds really lovely!"},
-  {zh:"我也想學一點法國話",py:"wǒ yě xiǎng xué yī diǎn Fǎ guó huà",en:"I also want to learn a little French.",cat:"L7-DIA",ex:"我也想學一點法國話，你可以教我嗎？",exen:"I also want to learn some French. Can you teach me?"},
-  {zh:"不能教你",py:"bù néng jiāo nǐ",en:"I can't teach you.",cat:"L7-DIA",ex:"現在我的法國話還說得不好，不能教你。",exen:"My French is still not good, I can't teach you."},
-  {zh:"你會不會唱法國歌",py:"nǐ huì bù huì chàng Fǎ guó gē",en:"Can you sing French songs?",cat:"L7-DIA",ex:"你會不會唱法國歌？",exen:"Can you sing French songs?"},
-  {zh:"我只會唱",py:"wǒ zhǐ huì chàng",en:"I can only sing (one song).",cat:"L7-DIA",ex:"我只會唱一首。",exen:"I can only sing one."},
-  {zh:"你唱得真好聽",py:"nǐ chàng de zhēn hǎo tīng",en:"You sing really beautifully.",cat:"L7-DIA",ex:"你唱得真好聽！",exen:"You sing really beautifully!"},
-  {zh:"學法文有意思嗎",py:"xué Fǎ wén yǒu yì si ma",en:"Is learning French interesting?",cat:"L7-DIA",ex:"學法文有意思嗎？很有意思。",exen:"Is learning French interesting? Very interesting."},
-  {zh:"你也喜歡喝酒嗎",py:"nǐ yě xǐ huān hē jiǔ ma",en:"Do you also like drinking?",cat:"L7-DIA",ex:"你也喜歡喝酒嗎？喜歡，可是我只能喝一點。",exen:"Do you also like drinking? Yes, but I can only drink a little."},
-  // extra grammar L7
-  {zh:"動詞＋得＋很＋形容詞",py:"dòng cí + de + hěn + xíng róng cí",en:"Verb + 得 + 很 + adjective (degree complement pattern)",cat:"L7-GRM",ex:"念得很好 / 寫得很快 / 學得很慢",exen:"reads very well / writes very fast / learns very slowly"},
-  {zh:"在＋動作＋呢",py:"zài + dòng zuò + ne",en:"Emphasises ongoing action: is currently doing…",cat:"L7-GRM",ex:"他在吃飯呢。",exen:"He is eating right now."},
-  {zh:"還是選擇問句",py:"hái shì xuǎn zé wèn jù",en:"還是 = or (choice question, pick one)",cat:"L7-GRM",ex:"你要喝咖啡還是茶？",exen:"Do you want coffee or tea?"},
-  {zh:"說得很好",py:"shuō de hěn hǎo",en:"speaks very well",cat:"L7-GRM",ex:"她的英文說得很好。",exen:"Her English is very good."},
-  {zh:"寫得很漂亮",py:"xiě de hěn piào liang",en:"writes very beautifully",cat:"L7-GRM",ex:"她的字寫得很漂亮。",exen:"Her handwriting is very beautiful."},
-  {zh:"學得很快",py:"xué de hěn kuài",en:"learns very fast",cat:"L7-GRM",ex:"她學得很快。",exen:"She learns very fast."},
-
-  // ══════════════════════════════════════════════════════════════
-  // EXTRA L8 — words from 筆順版, 繪本, PPT
-  // ══════════════════════════════════════════════════════════════
-  {zh:"電視",py:"diàn shì",en:"television",cat:"L8",ex:"你常看電視嗎？",exen:"Do you often watch TV?"},
-  {zh:"買",py:"mǎi",en:"to buy",cat:"L8",ex:"她昨天去買了一件新衣服。",exen:"She went to buy a new piece of clothing yesterday."},
-  {zh:"新買",py:"xīn mǎi",en:"newly bought",cat:"L8",ex:"這是你們新買的電視機嗎？",exen:"Is this the new TV set you just bought?"},
-  {zh:"客廳",py:"kè tīng",en:"living room",cat:"L8",ex:"我們全家人喜歡一起坐在客廳看電視。",exen:"Our whole family likes to sit in the living room and watch TV together."},
-  {zh:"全家人",py:"quán jiā rén",en:"the whole family",cat:"L8",ex:"週末晚上，我們全家人一起看電視。",exen:"On weekend evenings, our whole family watches TV together."},
-  {zh:"週末",py:"zhōu mò",en:"weekend",cat:"L8",ex:"週末晚上，我最愛看電視。",exen:"On weekend evenings, I love watching TV."},
-  {zh:"晚上",py:"wǎn shàng",en:"evening / night",cat:"L8",ex:"他晚上喜歡看電視。",exen:"He likes to watch TV in the evening."},
-  {zh:"百貨公司",py:"bǎi huò gōng sī",en:"department store",cat:"L8",ex:"爸爸昨天去百貨公司買了一台新電視機。",exen:"Dad went to the department store yesterday to buy a new TV."},
-  {zh:"台",py:"tái",en:"(measure word for machines/TVs)",cat:"L8",ex:"買了一台新的電視機。",exen:"Bought a new television set."},
-  {zh:"昨天",py:"zuó tiān",en:"yesterday",cat:"L8",ex:"昨天我在念法文。",exen:"Yesterday I was reading French."},
-  {zh:"洪老師",py:"Hóng lǎo shī",en:"Teacher Hong (name in materials)",cat:"L8",ex:"請問你是洪老師嗎？",exen:"Excuse me, are you Teacher Hong?"},
-  {zh:"錢老師",py:"Qián lǎo shī",en:"Teacher Qian (famous painter in dialogue)",cat:"L8",ex:"他姓錢，是很有名的畫家。",exen:"His surname is Qian, he is a very famous painter."},
-  {zh:"張小姐",py:"Zhāng xiǎo jiě",en:"Miss Zhang",cat:"L8",ex:"張小姐的書法寫得很好。",exen:"Miss Zhang's calligraphy is very good."},
-  {zh:"李小姐",py:"Lǐ xiǎo jiě",en:"Miss Li",cat:"L8",ex:"請問哪位是李小姐？我就是。",exen:"Excuse me, which one is Miss Li? That's me."},
-  {zh:"畫",py:"huà",en:"to paint / to draw",cat:"L8",ex:"他畫的這張畫真好看。",exen:"The painting he painted is really beautiful."},
-  {zh:"張",py:"zhāng",en:"(measure word for flat objects: paper, painting)",cat:"L8",ex:"這張就是我畫的。",exen:"This is the one I painted."},
-  {zh:"輛",py:"liàng",en:"(measure word for vehicles)",cat:"L8",ex:"我買的這輛車，你喜歡嗎？",exen:"Do you like this car I bought?"},
-  {zh:"條",py:"tiáo",en:"(measure word for long items: pants, rivers)",cat:"L8",ex:"這條褲子多少錢？",exen:"How much are these trousers?"},
-  {zh:"件衣服",py:"jiàn yī fu",en:"a piece of clothing",cat:"L8",ex:"這件衣服很好看，也不貴。",exen:"This piece of clothing looks great and isn't expensive."},
-  {zh:"這件",py:"zhè jiàn",en:"this piece (of clothing)",cat:"L8",ex:"你為什麼常穿這件衣服？",exen:"Why do you often wear this piece of clothing?"},
-  {zh:"愛美",py:"ài měi",en:"to care about appearance / love beauty",cat:"L8",ex:"為什麼你不穿外套？因為我愛美！",exen:"Why don't you wear a jacket? Because I care about looking good!"},
-  {zh:"漂亮",py:"piào liang",en:"pretty / beautiful",cat:"L8",ex:"她的字寫得很漂亮。",exen:"Her handwriting is very beautiful."},
-  {zh:"男的",py:"nán de",en:"male / a man",cat:"L8",ex:"念書的這個孩子是男的還是女的？",exen:"Is the child studying a boy or a girl?"},
-  {zh:"女的",py:"nǚ de",en:"female / a woman",cat:"L8",ex:"那位是女的還是男的？",exen:"Is that person female or male?"},
-  {zh:"胖",py:"pàng",en:"fat / chubby",cat:"L8",ex:"這兩個孩子，哪個胖？",exen:"Which of these two children is chubbier?"},
-  {zh:"你看",py:"nǐ kàn",en:"look / you see (pointing attention)",cat:"L8",ex:"你看，這張就是我畫的。",exen:"Look, this is the one I painted."},
-  {zh:"對他也教我書法",py:"duì tā yě jiāo wǒ shū fǎ",en:"Yes, he also teaches me calligraphy.",cat:"L8-DIA",ex:"他也教書法嗎？對，他也教我書法。",exen:"Does he also teach calligraphy? Yes, he also teaches me."},
-  {zh:"你為什麼要學書法",py:"nǐ wèi shén me yào xué shū fǎ",en:"Why do you want to learn calligraphy?",cat:"L8-DIA",ex:"你為什麼要學書法？",exen:"Why do you want to learn calligraphy?"},
-  {zh:"你畫的這張畫",py:"nǐ huà de zhè zhāng huà",en:"this painting that you painted",cat:"L8-DIA",ex:"你畫的這張畫真好看。",exen:"The painting you painted is truly beautiful."},
-  {zh:"教你中國畫的老師姓什麼",py:"jiāo nǐ Zhōng guó huà de lǎo shī xìng shén me",en:"What is the surname of the teacher teaching you Chinese painting?",cat:"L8-DIA",ex:"教你中國畫的老師姓什麼？他姓錢。",exen:"What's the surname of your painting teacher? His surname is Qian."},
-  {zh:"他姓錢他是很有名的畫家",py:"tā xìng Qián tā shì hěn yǒu míng de huà jiā",en:"His surname is Qian. He is a very famous painter.",cat:"L8-DIA",ex:"他姓錢，他是很有名的畫家。",exen:"His surname is Qian. He is a very famous painter."},
-  // extra grammar L8
-  {zh:"的字結構",py:"de zì jié gòu",en:"的-structure: (Verb + 的 + Noun) = noun modified by action",cat:"L8-GRM",ex:"她唱的歌 / 她穿的衣服 / 他畫的畫",exen:"songs she sings / clothes she wears / painting he painted"},
-  {zh:"老師說的話",py:"lǎo shī shuō de huà",en:"the words/things the teacher said",cat:"L8-GRM",ex:"老師說的話，我都懂。",exen:"I understand everything the teacher said."},
-  {zh:"小孩子看的書",py:"xiǎo hái zi kàn de shū",en:"books that children read",cat:"L8-GRM",ex:"小孩子看的書都不難。",exen:"Books that children read are not difficult."},
-  {zh:"他們賣的衣服",py:"tā men mài de yī fu",en:"the clothes they sell",cat:"L8-GRM",ex:"他們賣的衣服都太貴。",exen:"The clothes they sell are all too expensive."},
-  {zh:"母親做的菜",py:"mǔ qīn zuò de cài",en:"dishes mother made",cat:"L8-GRM",ex:"我最喜歡吃我母親做的菜。",exen:"I love eating the dishes my mother makes."},
-  {zh:"父母喜歡的東西",py:"fù mǔ xǐ huān de dōng xi",en:"things that parents like",cat:"L8-GRM",ex:"父母喜歡的東西，孩子不一定喜歡。",exen:"Children don't necessarily like what parents like."},
-  {zh:"懂中文的外國人",py:"dǒng Zhōng wén de wài guó rén",en:"foreigners who understand Chinese",cat:"L8-GRM",ex:"懂中文的外國人不多。",exen:"There are not many foreigners who understand Chinese."},
-  {zh:"做生意的人",py:"zuò shēng yì de rén",en:"people who do business",cat:"L8-GRM",ex:"做生意的人不都有錢。",exen:"Not all business people are rich."},
-  {zh:"說英文的人",py:"shuō Yīng wén de rén",en:"people who speak English",cat:"L8-GRM",ex:"說英文的人不都是美國人。",exen:"People who speak English are not all Americans."},
-  {zh:"喜歡唱歌的人",py:"xǐ huān chàng gē de rén",en:"people who like singing",cat:"L8-GRM",ex:"喜歡唱歌的人不都喜歡跳舞。",exen:"People who like singing don't all like dancing."},
-  {zh:"唱歌的這位小姐",py:"chàng gē de zhè wèi xiǎo jiě",en:"this young lady who is singing",cat:"L8-GRM",ex:"唱歌的這位小姐是英國人嗎？",exen:"Is this young lady singing an English person?"},
-  {zh:"她唱的這個歌",py:"tā chàng de zhè gè gē",en:"this song that she sings",cat:"L8-GRM",ex:"她唱的這個歌是哪國歌？",exen:"Which country's song is the one she sings?"},
-  {zh:"教中文的這位老師",py:"jiāo Zhōng wén de zhè wèi lǎo shī",en:"this teacher who teaches Chinese",cat:"L8-GRM",ex:"教中文的這位老師姓什麼？",exen:"What is the surname of this Chinese teacher?"},
-  {zh:"他寫的那些字",py:"tā xiě de nà xiē zì",en:"those characters that he wrote",cat:"L8-GRM",ex:"他寫的那些字你都會念嗎？",exen:"Can you read all those characters he wrote?"},
-  {zh:"念書的這個孩子",py:"niàn shū de zhè gè hái zi",en:"this child who is studying",cat:"L8-GRM",ex:"念書的這個孩子是男的還是女的？",exen:"Is this studying child a boy or a girl?"},
-  {zh:"他念的這本書",py:"tā niàn de zhè běn shū",en:"this book that he is reading",cat:"L8-GRM",ex:"他念的這本書叫什麼名字？",exen:"What is the name of this book he is reading?"},
-  {zh:"我買的這輛車",py:"wǒ mǎi de zhè liàng chē",en:"this car that I bought",cat:"L8-GRM",ex:"我買的這輛車，你喜歡嗎？",exen:"Do you like this car I bought?"},
-  {zh:"學中文的三個學生",py:"xué Zhōng wén de sān gè xué shēng",en:"the three students studying Chinese",cat:"L8-GRM",ex:"學中文的這三個學生都是好學生嗎？",exen:"Are these three students studying Chinese all good students?"},
-
-  // ══════════════════════════════════════════════════════════════
-  // EXTRA SHARED / CLASSROOM VOCAB
-  // ══════════════════════════════════════════════════════════════
-  {zh:"答案",py:"dá àn",en:"answer",cat:"VOCAB",ex:"你知道答案嗎？",exen:"Do you know the answer?"},
-  {zh:"問題",py:"wèn tí",en:"question / problem",cat:"VOCAB",ex:"我有一個問題。",exen:"I have a question."},
-  {zh:"學生",py:"xué shēng",en:"student",cat:"VOCAB",ex:"他是好學生。",exen:"He is a good student."},
-  {zh:"好學生",py:"hǎo xué shēng",en:"good student",cat:"VOCAB",ex:"學中文的三個學生都是好學生嗎？",exen:"Are the three Chinese-learning students all good students?"},
-  {zh:"老師",py:"lǎo shī",en:"teacher",cat:"VOCAB",ex:"教中文的老師姓什麼？",exen:"What is the surname of the Chinese teacher?"},
-  {zh:"男生",py:"nán shēng",en:"boy / male student",cat:"VOCAB",ex:"為什麼他愛的是男生？",exen:"Why does he love a man?"},
-  {zh:"女生",py:"nǚ shēng",en:"girl / female student",cat:"VOCAB",ex:"那位女生很會唱歌。",exen:"That girl sings very well."},
-  {zh:"位",py:"wèi",en:"(polite measure word for people)",cat:"VOCAB",ex:"那位小姐是誰？",exen:"Who is that young lady?"},
-  {zh:"這位",py:"zhè wèi",en:"this person (polite)",cat:"VOCAB",ex:"這位是我的老師。",exen:"This person is my teacher."},
-  {zh:"那位",py:"nà wèi",en:"that person (polite)",cat:"VOCAB",ex:"那位先生是誰？",exen:"Who is that gentleman?"},
-  {zh:"些",py:"xiē",en:"some / several (plural marker)",cat:"VOCAB",ex:"那些字你都會念嗎？",exen:"Can you read all those characters?"},
-  {zh:"那些",py:"nà xiē",en:"those (plural)",cat:"VOCAB",ex:"那些衣服都很好看。",exen:"All those clothes look very nice."},
-  {zh:"這些",py:"zhè xiē",en:"these (plural)",cat:"VOCAB",ex:"這些字很難念。",exen:"These characters are hard to pronounce."},
-  {zh:"哪個",py:"nǎ gè",en:"which one",cat:"VOCAB",ex:"這兩個孩子，哪個胖？",exen:"Which of the two children is chubbier?"},
-  {zh:"兩個",py:"liǎng gè",en:"two (of something)",cat:"VOCAB",ex:"這兩件衣服，你要穿哪件？",exen:"Which of these two pieces of clothing will you wear?"},
-  {zh:"給",py:"gěi",en:"to give / for",cat:"VOCAB",ex:"你能不能給我那本書？",exen:"Can you give me that book?"},
-  {zh:"不知道",py:"bù zhī dào",en:"don't know",cat:"VOCAB",ex:"我不知道他叫什麼名字。",exen:"I don't know his name."},
+  {zh:"生病",py:"shēng bìng",en:"to be sick",cat:"VOCAB",ex:"因為我生病了。",exen:"Because I got sick."},
+  {zh:"外面",py:"wài miàn",en:"outside",cat:"VOCAB",ex:"外面在下雨。",exen:"It is raining outside."},
+  {zh:"來上課",py:"lái shàng kè",en:"to come to class",cat:"VOCAB",ex:"為什麼你不來上課？",exen:"Why didn't you come to class?"},
   {zh:"好看",py:"hǎo kàn",en:"nice-looking / beautiful",cat:"VOCAB",ex:"你畫的這張畫真好看。",exen:"The painting you painted is truly nice."},
   {zh:"好吃",py:"hǎo chī",en:"delicious / tasty",cat:"VOCAB",ex:"這個菜很好吃。",exen:"This dish is very delicious."},
   {zh:"台灣菜",py:"Táiwān cài",en:"Taiwanese food",cat:"VOCAB",ex:"他最愛吃台灣菜。",exen:"He loves Taiwanese food the most."},
   {zh:"日本菜",py:"Rì běn cài",en:"Japanese food",cat:"VOCAB",ex:"你喜歡吃中國菜還是日本菜？",exen:"Do you prefer Chinese or Japanese food?"},
   {zh:"咖啡",py:"kā fēi",en:"coffee",cat:"VOCAB",ex:"你要喝咖啡還是茶？",exen:"Do you want coffee or tea?"},
-  {zh:"跳舞",py:"tiào wǔ",en:"to dance",cat:"VOCAB",ex:"她會唱歌，還會跳舞。",exen:"She can sing and also dance."},
-  {zh:"打球",py:"dǎ qiú",en:"to play ball",cat:"VOCAB",ex:"我們今天不去打球了。",exen:"We won't play ball today."},
-  {zh:"外面",py:"wài miàn",en:"outside",cat:"VOCAB",ex:"外面在下雨。",exen:"It is raining outside."},
-  {zh:"下雨",py:"xià yǔ",en:"to rain",cat:"VOCAB",ex:"外面在下雨，我們今天不去打球了。",exen:"It's raining outside, we won't play ball today."},
-  {zh:"來上課",py:"lái shàng kè",en:"to come to class",cat:"VOCAB",ex:"為什麼你不來上課？",exen:"Why didn't you come to class?"},
-  {zh:"不來",py:"bù lái",en:"not come",cat:"VOCAB",ex:"為什麼你不來上課？",exen:"Why don't you come to class?"},
-  {zh:"今天",py:"jīn tiān",en:"today",cat:"VOCAB",ex:"今天你會了！",exen:"Today you've got it!"},
-  {zh:"中文名字",py:"Zhōng wén míng zi",en:"Chinese name",cat:"VOCAB",ex:"我的中文名字很容易寫。",exen:"My Chinese name is very easy to write."},
-  {zh:"英文名字",py:"Yīng wén míng zi",en:"English name",cat:"VOCAB",ex:"她有一個英文名字。",exen:"She has an English name."},
-  {zh:"很多",py:"hěn duō",en:"a lot / many",cat:"VOCAB",ex:"她有很多外國朋友。",exen:"She has many foreign friends."},
-  {zh:"很多人",py:"hěn duō rén",en:"many people",cat:"VOCAB",ex:"因為她很美，所以很多人喜歡她。",exen:"Because she is beautiful, many people like her."},
-  {zh:"不多",py:"bù duō",en:"not many / few",cat:"VOCAB",ex:"懂中文的外國人不多。",exen:"There are not many foreigners who understand Chinese."},
-  {zh:"哪國歌",py:"nǎ guó gē",en:"which country's song",cat:"VOCAB",ex:"她唱的這個歌是哪國歌？",exen:"Which country's song is the one she is singing?"},
-  {zh:"不愛",py:"bù ài",en:"don't love / don't like",cat:"VOCAB",ex:"為什麼他不愛我？",exen:"Why doesn't he love me?"},
+  {zh:"給",py:"gěi",en:"to give / for",cat:"VOCAB",ex:"你能不能給我那本書？",exen:"Can you give me that book?"},
+  {zh:"不知道",py:"bù zhī dào",en:"don't know",cat:"VOCAB",ex:"我不知道他叫什麼名字。",exen:"I don't know his name."},
   {zh:"太貴了",py:"tài guì le",en:"too expensive!",cat:"VOCAB",ex:"這件外套要一萬塊！太貴了吧！",exen:"This jacket costs ten thousand dollars! Too expensive!"},
   {zh:"一萬塊",py:"yī wàn kuài",en:"ten thousand dollars",cat:"VOCAB",ex:"這件外套要一萬塊。",exen:"This jacket costs ten thousand dollars."},
-  {zh:"萬",py:"wàn",en:"ten thousand",cat:"VOCAB",ex:"一萬、兩萬、三萬",exen:"ten thousand / twenty thousand / thirty thousand"},
+  {zh:"萬",py:"wàn",en:"ten thousand",cat:"VOCAB",ex:"一萬、兩萬",exen:"ten thousand / twenty thousand"},
   {zh:"請問",py:"qǐng wèn",en:"excuse me / may I ask",cat:"VOCAB",ex:"請問哪位是李小姐？",exen:"Excuse me, which one is Miss Li?"},
+  {zh:"很多人",py:"hěn duō rén",en:"many people",cat:"VOCAB",ex:"因為她很美，所以很多人喜歡她。",exen:"Because she is beautiful, many people like her."},
+  {zh:"哪國歌",py:"nǎ guó gē",en:"which country's song",cat:"VOCAB",ex:"她唱的這個歌是哪國歌？",exen:"Which country's song is the one she is singing?"},
 ];
-
 // ── State ──────────────────────────────────────────────────────────────────────
 let deck=[], filtered=[], idx=0, shown=false;
 let counts={p:0,h:0,b:0};
 let activeFilter='ALL';
-
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function getMode(){return document.querySelector('input[name="mode"]:checked').value;}
-
 function buildFilters(){
   const cats=[...new Set(ALL_CARDS.map(c=>c.cat))];
   const bar=document.getElementById('filter-bar');
@@ -452,7 +386,6 @@ function buildFilters(){
     bar.appendChild(b);
   });
 }
-
 function setFilter(cat,btn){
   activeFilter=cat;
   document.querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));
@@ -462,7 +395,6 @@ function setFilter(cat,btn){
   idx=0;shown=false;counts={p:0,h:0,b:0};
   updateCounts();renderCard();
 }
-
 function updateCounts(){
   document.getElementById('cnt-p').textContent=counts.p;
   document.getElementById('cnt-h').textContent=counts.h;
@@ -476,7 +408,6 @@ function updateCounts(){
   document.getElementById('cur-cat').textContent=activeFilter==='ALL'?'ALL':activeFilter;
   document.getElementById('sub-info').textContent='Satish · '+total+' cards · L7–L8';
 }
-
 function renderCard(){
   const area=document.getElementById('card-area');
   const btnRow=document.getElementById('btn-row');
@@ -485,7 +416,8 @@ function renderCard(){
   const mode=getMode();
   shown=false;btnRow.style.display='none';
   let front='';
-  if(mode==='zh') front=`<div class="hanzi-big">${c.zh}</div>`;
+  const isLong=c.zh.length>5;
+  if(mode==='zh') front=`<div class="${isLong?'hanzi-med':'hanzi-big'}">${c.zh}</div>`;
   else if(mode==='en') front=`<div class="front-en">${c.en}</div>`;
   else front=`<div class="front-pinyin">${c.py}</div>`;
   area.innerHTML=`
@@ -499,7 +431,6 @@ function renderCard(){
   </div>`;
   updateCounts();
 }
-
 function showAnswer(){
   if(shown)return;
   shown=true;
@@ -509,8 +440,8 @@ function showAnswer(){
   if(card){const tap=card.querySelector('.tap');if(tap)tap.remove();}
   let ansHtml='';
   if(mode==='zh') ansHtml=`<div class="ans-pinyin">${c.py}</div><div class="ans-en">${c.en}</div>`;
-  else if(mode==='en') ansHtml=`<div class="hanzi-big" style="font-size:50px">${c.zh}</div><div class="ans-pinyin">${c.py}</div>`;
-  else ansHtml=`<div class="hanzi-big" style="font-size:50px">${c.zh}</div><div class="ans-en">${c.en}</div>`;
+  else if(mode==='en') ansHtml=`<div class="hanzi-big" style="font-size:48px">${c.zh}</div><div class="ans-pinyin">${c.py}</div>`;
+  else ansHtml=`<div class="hanzi-big" style="font-size:48px">${c.zh}</div><div class="ans-en">${c.en}</div>`;
   const exHtml=c.ex?`<div class="ans-example"><span class="ex-zh">${c.ex}</span><span class="ex-en">${c.exen}</span></div>`:'';
   if(card){
     card.insertAdjacentHTML('beforeend',`
@@ -523,13 +454,11 @@ function showAnswer(){
   }
   document.getElementById('btn-row').style.display='flex';
 }
-
 function rate(r){
   counts[r]++;idx++;shown=false;
   document.getElementById('btn-row').style.display='none';
   renderCard();
 }
-
 function renderResult(){
   const total=deck.length;
   const pct=Math.round(counts.p/total*100);
@@ -546,24 +475,11 @@ function renderResult(){
     <button class="next-btn" onclick="retryHard()">❌ Study Hard Cards Only</button>
   </div>`;
 }
-
-function retryAll(){
-  deck=shuffle([...filtered]);idx=0;shown=false;counts={p:0,h:0,b:0};
-  updateCounts();renderCard();
-}
-
-function retryHard(){
-  deck=shuffle(deck.length?deck:[...filtered]);idx=0;shown=false;counts={p:0,h:0,b:0};
-  updateCounts();renderCard();
-}
-
+function retryAll(){deck=shuffle([...filtered]);idx=0;shown=false;counts={p:0,h:0,b:0};updateCounts();renderCard();}
+function retryHard(){deck=shuffle(deck.length?deck:[...filtered]);idx=0;shown=false;counts={p:0,h:0,b:0};updateCounts();renderCard();}
 document.querySelectorAll('input[name="mode"]').forEach(r=>{
-  r.addEventListener('change',()=>{
-    deck=shuffle([...filtered]);idx=0;shown=false;counts={p:0,h:0,b:0};
-    updateCounts();renderCard();
-  });
+  r.addEventListener('change',()=>{deck=shuffle([...filtered]);idx=0;shown=false;counts={p:0,h:0,b:0};updateCounts();renderCard();});
 });
-
 buildFilters();
 filtered=[...ALL_CARDS];
 deck=shuffle([...filtered]);
