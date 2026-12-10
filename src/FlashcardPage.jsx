@@ -31,8 +31,8 @@ const flashcards = [
     categoryColor: '#ede9fe', categoryTextColor: '#5b21b6',
     icon: '🎓',
     title: 'Satish — 來！學華語 L7–L8',
-    kartu: 115,
-    level: 'L7 法文念得好聽 · L8 電視機書法畫家',
+    kartu: 293,
+    level: 'L7 法文念得好聽 · L8 電視機書法畫家 · Grammar · Dialog',
     route: '/game/satish-vocab2',
   },
   {
