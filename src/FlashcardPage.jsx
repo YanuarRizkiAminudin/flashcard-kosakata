@@ -26,6 +26,16 @@ const flashcards = [
     route: '/game/satish-vocab',
   },
   {
+    id: 'SAT2',
+    category: 'Mandarin',
+    categoryColor: '#ede9fe', categoryTextColor: '#5b21b6',
+    icon: '🎓',
+    title: 'Satish — 來！學華語 L7–L8',
+    kartu: 115,
+    level: 'L7 法文念得好聽 · L8 電視機書法畫家',
+    route: '/game/satish-vocab2',
+  },
+  {
     id: 'LDD1',
     category: 'Mandarin',
     categoryColor: '#2a1a3e', categoryTextColor: '#a855f7',

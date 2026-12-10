@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Satish — 來！學華語 L7–L8 Flashcard</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#f0f4ff;font-family:"DM Sans",sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px 12px 40px;}
+#app{width:100%;max-width:560px;}
+h1{font-size:15px;font-weight:700;color:#1a1f3c;text-align:center;margin-bottom:3px;}
+.sub{font-size:12px;color:#7b82a8;text-align:center;margin-bottom:10px;}
+.mode-sw{display:flex;background:#fff;border:1px solid #dde3f7;border-radius:99px;padding:3px;gap:2px;margin-bottom:10px;}
+.mode-sw label{flex:1;text-align:center;font-size:11px;font-weight:600;cursor:pointer;padding:6px 4px;border-radius:99px;color:#7b82a8;transition:all .2s;user-select:none;}
+.mode-sw input[type=radio]{display:none;}
+.mode-sw input[type=radio]:checked+label{background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff;box-shadow:0 2px 8px rgba(124,58,237,.3);}
+.filters{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-bottom:8px;}
+.fb{padding:5px 12px;border-radius:99px;border:1px solid #dde3f7;background:#fff;color:#7b82a8;font-size:11px;font-weight:600;cursor:pointer;transition:all .15s;}
+.fb:hover{border-color:#7c3aed;color:#7c3aed;}
+.fb.on{background:#7c3aed;color:#fff;border-color:#7c3aed;}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;}
+.badge{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:3px 11px;border-radius:99px;background:#f5f3ff;color:#7c3aed;}
+.ctr{font-size:13px;color:#7b82a8;}
+.pbar-bg{height:4px;background:#dde3f7;border-radius:99px;margin-bottom:.4rem;}
+.pbar{height:4px;background:linear-gradient(90deg,#7c3aed,#06b6d4);border-radius:99px;transition:width .4s;}
+.plabels{display:flex;justify-content:space-between;font-size:11px;color:#7b82a8;margin-bottom:.7rem;}
+.pills{display:flex;gap:6px;margin-bottom:.8rem;}
+.pill{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;padding:6px 4px;border-radius:99px;border:1px solid;font-size:12px;font-weight:500;}
+.pl-p{background:#f0fdf4;border-color:#86efac;color:#15803d;}
+.pl-h{background:#fef3e2;border-color:#f5c97a;color:#a05c00;}
+.pl-b{background:#fff1f2;border-color:#fca5a5;color:#dc2626;}
+.dot{width:6px;height:6px;border-radius:50%;display:inline-block;}
+.dp{background:#15803d;}.dh{background:#a05c00;}.db{background:#dc2626;}
+.card{background:#fff;border:1px solid #dde3f7;border-radius:20px;box-shadow:0 4px 20px rgba(124,58,237,.08);min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.6rem 1.4rem;margin-bottom:.8rem;cursor:pointer;position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s;}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#7c3aed,#06b6d4);}
+.card:hover:not(.done){transform:translateY(-2px);box-shadow:0 8px 28px rgba(124,58,237,.15);}
+.card-badges{display:flex;gap:6px;margin-bottom:.8rem;flex-wrap:wrap;justify-content:center;}
+.card-num{font-size:10px;font-weight:600;color:#a0aec0;background:#f7f8fa;border:1px solid #e8e4dc;border-radius:99px;padding:2px 8px;}
+.cat-badge{font-size:10px;font-weight:700;border-radius:99px;padding:2px 10px;}
+.hanzi-big{font-family:"Noto Sans TC",sans-serif;font-size:68px;font-weight:700;color:#1a1f3c;text-align:center;line-height:1.1;margin-bottom:.2rem;}
+.tap{font-size:12px;color:#a0aec0;margin-top:1rem;display:flex;align-items:center;gap:5px;}
+.ans{margin-top:.8rem;width:100%;animation:fup .25s ease;}
+@keyframes fup{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+.dl{width:36px;height:1px;background:#e8e4dc;margin:0 auto .7rem;}
+.atag{font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#a0aec0;margin-bottom:6px;text-align:center;}
+.ans-box{background:#f5f3ff;border:1.5px solid #c4b5fd;border-radius:12px;padding:12px 16px;width:100%;text-align:center;}
+.ans-pinyin{font-size:20px;font-weight:700;color:#7c3aed;margin-bottom:4px;letter-spacing:1px;}
+.ans-en{font-size:15px;color:#1a1f3c;font-weight:600;margin-bottom:4px;}
+.ans-example{background:#fafbff;border:1px solid #dde3f7;border-radius:8px;padding:8px 12px;margin-top:8px;font-size:12px;color:#374151;line-height:1.6;text-align:left;}
+.ans-example .ex-zh{font-family:"Noto Sans TC",sans-serif;font-size:14px;font-weight:700;color:#1a1f3c;display:block;margin-bottom:2px;}
+.ans-example .ex-en{font-size:12px;color:#7c3aed;}
+.front-en{font-size:24px;font-weight:700;color:#1a1f3c;text-align:center;background:#f5f3ff;border:1.5px solid #c4b5fd;border-radius:12px;padding:14px 20px;width:100%;}
+.front-pinyin{font-size:26px;font-weight:700;color:#7c3aed;text-align:center;background:#f0fdf4;border:1.5px solid #86efac;border-radius:12px;padding:14px 20px;width:100%;}
+.btnrow{display:flex;gap:7px;margin-bottom:.7rem;}
+.cb{flex:1;padding:10px 5px;border-radius:13px;border:1.5px solid;font-family:"DM Sans",sans-serif;font-size:11px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:all .14s;}
+.cb-ico{font-size:17px;}.cb-sub{font-size:9px;font-weight:500;opacity:.7;}
+.cb-p{background:#f0fdf4;border-color:#86efac;color:#15803d;}.cb-p:hover{background:#dcfce7;}
+.cb-h{background:#fef3e2;border-color:#f5c97a;color:#a05c00;}.cb-h:hover{background:#fde8c2;}
+.cb-b{background:#fff1f2;border-color:#fca5a5;color:#dc2626;}.cb-b:hover{background:#fee2e2;}
+.res{text-align:center;padding:.8rem 0;}
+.res-ico{font-size:52px;margin-bottom:.7rem;}
+.res-title{font-size:20px;font-weight:700;color:#1a1f3c;margin-bottom:.3rem;}
+.res-sub{font-size:13px;color:#7b82a8;margin-bottom:1.2rem;line-height:1.6;}
+.srow{display:flex;gap:7px;margin-bottom:1.2rem;}
+.sbox{flex:1;padding:10px 5px;border-radius:13px;border:1px solid;text-align:center;}
+.sn{font-size:22px;font-weight:700;}.sl{font-size:10px;margin-top:2px;font-weight:500;}
+.sbp{background:#f0fdf4;border-color:#86efac;color:#15803d;}
+.sbh{background:#fef3e2;border-color:#f5c97a;color:#a05c00;}
+.sbb{background:#fff1f2;border-color:#fca5a5;color:#dc2626;}
+.retry-btn,.next-btn{width:100%;padding:13px;border-radius:14px;border:none;font-family:"DM Sans",sans-serif;font-size:14px;font-weight:700;cursor:pointer;margin-bottom:8px;}
+.retry-btn{background:linear-gradient(135deg,#7c3aed,#06b6d4);color:#fff;}
+.next-btn{background:#f3f4f6;color:#374151;}
+</style>
+</head>
+<body>
+<div id="app">
+  <h1>來！學華語 L7–L8</h1>
+  <p class="sub" id="sub-info">Satish · Lessons 7–8 · Every Hanzi</p>
+
+  <div class="mode-sw">
+    <input type="radio" name="mode" id="m1" value="zh" checked><label for="m1">漢字 → EN</label>
+    <input type="radio" name="mode" id="m2" value="en"><label for="m2">EN → 漢字</label>
+    <input type="radio" name="mode" id="m3" value="py"><label for="m3">Pinyin → 漢字</label>
+  </div>
+
+  <div class="filters" id="filter-bar"></div>
+
+  <div class="topbar">
+    <span class="badge" id="cur-cat">ALL</span>
+    <span class="ctr" id="ctr-txt">1 / 1</span>
+  </div>
+  <div class="pbar-bg"><div class="pbar" id="pbar" style="width:0%"></div></div>
+  <div class="plabels"><span id="pl-done">0 done</span><span id="pl-left">0 left</span></div>
+  <div class="pills">
+    <div class="pill pl-p"><span class="dot dp"></span><span id="cnt-p">0</span> Got it</div>
+    <div class="pill pl-h"><span class="dot dh"></span><span id="cnt-h">0</span> Review</div>
+    <div class="pill pl-b"><span class="dot db"></span><span id="cnt-b">0</span> Again</div>
+  </div>
+
+  <div id="card-area"></div>
+
+  <div class="btnrow" id="btn-row" style="display:none">
+    <button class="cb cb-p" onclick="rate('p')"><span class="cb-ico">✅</span><span>Got it</span><span class="cb-sub">Easy</span></button>
+    <button class="cb cb-h" onclick="rate('h')"><span class="cb-ico">🔄</span><span>Review</span><span class="cb-sub">Unsure</span></button>
+    <button class="cb cb-b" onclick="rate('b')"><span class="cb-ico">❌</span><span>Again</span><span class="cb-sub">Hard</span></button>
+  </div>
+</div>
+
+<script>
+const ALL_CARDS = [
+  // ══════════════════════════════════════════════════════════════
+  // LESSON 7 — 你的法文念得真好聽
+  // ══════════════════════════════════════════════════════════════
+  {zh:"念",py:"niàn",en:"to read aloud / to recite",cat:"L7",ex:"我在念法文。",exen:"I am reading French aloud."},
+  {zh:"法文",py:"Fǎ wén",en:"French language",cat:"L7",ex:"你的法文念得真好聽。",exen:"Your French sounds really lovely."},
+  {zh:"好聽",py:"hǎo tīng",en:"pleasant to hear / sounds good",cat:"L7",ex:"那首歌很好聽。",exen:"That song sounds very nice."},
+  {zh:"學",py:"xué",en:"to study / to learn",cat:"L7",ex:"我學得很慢。",exen:"I learn very slowly."},
+  {zh:"慢",py:"màn",en:"slow / slowly",cat:"L7",ex:"我寫字，寫得不慢。",exen:"I write characters not slowly."},
+  {zh:"快",py:"kuài",en:"fast / quickly",cat:"L7",ex:"老師寫字，寫得很快。",exen:"The teacher writes very fast."},
+  {zh:"有意思",py:"yǒu yì si",en:"interesting / fun",cat:"L7",ex:"學法文有意思嗎？",exen:"Is learning French interesting?"},
+  {zh:"覺得",py:"jué de",en:"to feel / to think",cat:"L7",ex:"我覺得有一點難。",exen:"I feel it is a little difficult."},
+  {zh:"有一點",py:"yǒu yī diǎn",en:"a little bit / somewhat",cat:"L7",ex:"學中文有一點難。",exen:"Learning Chinese is a little difficult."},
+  {zh:"難",py:"nán",en:"difficult / hard",cat:"L7",ex:"你覺得學英文難不難？",exen:"Do you think learning English is difficult?"},
+  {zh:"法國話",py:"Fǎ guó huà",en:"spoken French / French language (spoken)",cat:"L7",ex:"你可以教我法國話嗎？",exen:"Can you teach me French?"},
+  {zh:"話",py:"huà",en:"spoken language / words",cat:"L7",ex:"王先生要學德國話。",exen:"Mr. Wang wants to learn German."},
+  {zh:"可以",py:"kě yǐ",en:"can / may / it's okay (permission)",cat:"L7",ex:"你現在不可以說英文。",exen:"You cannot speak English now."},
+  {zh:"不可以",py:"bù kě yǐ",en:"cannot / not allowed",cat:"L7",ex:"小孩子不可以喝酒。",exen:"Children are not allowed to drink alcohol."},
+  {zh:"教",py:"jiāo",en:"to teach",cat:"L7",ex:"請你教我一點中國話，好嗎？",exen:"Please teach me a little Chinese, okay?"},
+  {zh:"現在",py:"xiàn zài",en:"now / at present",cat:"L7",ex:"你現在很忙嗎？",exen:"Are you very busy now?"},
+  {zh:"還",py:"hái",en:"still / also / yet",cat:"L7",ex:"她會唱歌，還會畫畫。",exen:"She can sing and also draw."},
+  {zh:"說",py:"shuō",en:"to speak / to say",cat:"L7",ex:"我哥哥會說法文。",exen:"My older brother can speak French."},
+  {zh:"能",py:"néng",en:"can / to be able to (ability/condition)",cat:"L7",ex:"你能不能給我那本書？",exen:"Can you give me that book?"},
+  {zh:"不能",py:"bù néng",en:"cannot / unable to",cat:"L7",ex:"現在我不能教你。",exen:"I cannot teach you now."},
+  {zh:"會",py:"huì",en:"can / know how to (learned skill)",cat:"L7",ex:"他姐姐會說日本話。",exen:"His older sister can speak Japanese."},
+  {zh:"唱",py:"chàng",en:"to sing",cat:"L7",ex:"你會不會唱中文歌？",exen:"Can you sing Chinese songs?"},
+  {zh:"歌",py:"gē",en:"song",cat:"L7",ex:"我很喜歡唱歌。",exen:"I love singing songs."},
+  {zh:"唱歌",py:"chàng gē",en:"to sing (songs)",cat:"L7",ex:"她會唱歌，還會畫畫。",exen:"She can sing and also draw."},
+  {zh:"法國歌",py:"Fǎ guó gē",en:"French song",cat:"L7",ex:"你會不會唱法國歌？",exen:"Can you sing a French song?"},
+  {zh:"只",py:"zhǐ",en:"only / just",cat:"L7",ex:"我只會唱一首。",exen:"I can only sing one song."},
+  {zh:"只能",py:"zhǐ néng",en:"can only",cat:"L7",ex:"我只能喝一點酒。",exen:"I can only drink a little alcohol."},
+  {zh:"得",py:"de",en:"(complement particle — indicates degree/manner)",cat:"L7",ex:"念得真好聽。",exen:"Recites it really pleasantly."},
+  {zh:"真",py:"zhēn",en:"really / truly / very",cat:"L7",ex:"你唱得真好聽。",exen:"You sing really beautifully."},
+  {zh:"在",py:"zài",en:"(progressive marker) in the middle of doing",cat:"L7",ex:"他在看中文報。",exen:"He is reading a Chinese newspaper."},
+  {zh:"在…呢",py:"zài … ne",en:"(emphasizes ongoing action) is currently doing…",cat:"L7",ex:"他在吃飯呢。",exen:"He is eating right now."},
+  {zh:"呢",py:"ne",en:"sentence particle (ongoing action / soft question)",cat:"L7",ex:"你在念什麼呢？",exen:"What are you reading?"},
+  {zh:"請你吃飯",py:"qǐng nǐ chī fàn",en:"to treat someone to a meal / invite to eat",cat:"L7",ex:"我想請你吃飯。",exen:"I'd like to treat you to a meal."},
+  {zh:"請",py:"qǐng",en:"to invite / to treat / please",cat:"L7",ex:"小張，我想請你吃飯。",exen:"Xiao Zhang, I'd like to treat you to a meal."},
+  {zh:"吃",py:"chī",en:"to eat",cat:"L7",ex:"你喜歡吃中國菜嗎？",exen:"Do you like eating Chinese food?"},
+  {zh:"飯",py:"fàn",en:"meal / cooked rice",cat:"L7",ex:"王先生要請我們吃飯。",exen:"Mr. Wang wants to treat us to a meal."},
+  {zh:"吃飯",py:"chī fàn",en:"to eat a meal",cat:"L7",ex:"他在吃飯呢。",exen:"He is eating right now."},
+  {zh:"菜",py:"cài",en:"dish / food / vegetable",cat:"L7",ex:"我很喜歡吃法國菜。",exen:"I really like eating French food."},
+  {zh:"中國菜",py:"Zhōng guó cài",en:"Chinese cuisine / Chinese food",cat:"L7",ex:"你喜歡吃中國菜還是法國菜？",exen:"Do you prefer Chinese or French food?"},
+  {zh:"法國菜",py:"Fǎ guó cài",en:"French cuisine / French food",cat:"L7",ex:"法國菜很有名。",exen:"French cuisine is very famous."},
+  {zh:"還是",py:"hái shì",en:"or (choice question) / still is",cat:"L7",ex:"你喜歡吃中國菜還是法國菜？",exen:"Do you like Chinese food or French food?"},
+  {zh:"兩個都",py:"liǎng gè dōu",en:"both (two things)",cat:"L7",ex:"兩個我都喜歡。",exen:"I like both."},
+  {zh:"喝",py:"hē",en:"to drink",cat:"L7",ex:"爸爸說小孩子不可以喝酒。",exen:"Dad says children cannot drink alcohol."},
+  {zh:"酒",py:"jiǔ",en:"alcohol / wine / liquor",cat:"L7",ex:"李先生喜歡喝酒嗎？",exen:"Does Mr. Li like drinking?"},
+  {zh:"法國酒",py:"Fǎ guó jiǔ",en:"French wine",cat:"L7",ex:"我請你喝法國酒。",exen:"I'll treat you to French wine."},
+  {zh:"那太好了",py:"nà tài hǎo le",en:"That's wonderful! / That's great!",cat:"L7",ex:"那太好了！謝謝！",exen:"That's wonderful! Thank you!"},
+  {zh:"好啊",py:"hǎo a",en:"Sure! / Sounds good!",cat:"L7",ex:"小張，我想請你吃飯。好啊！",exen:"Xiao Zhang, I'd like to treat you. Sure!"},
+  {zh:"寫字",py:"xiě zì",en:"to write characters",cat:"L7",ex:"你喜不喜歡寫中國字？",exen:"Do you like writing Chinese characters?"},
+  {zh:"寫",py:"xiě",en:"to write",cat:"L7",ex:"老師寫字，寫得很快。",exen:"The teacher writes characters very fast."},
+  {zh:"做事",py:"zuò shì",en:"to do things / to work",cat:"L7",ex:"他很會做事。",exen:"He is very capable."},
+  {zh:"做飯",py:"zuò fàn",en:"to cook a meal",cat:"L7",ex:"王太太很會做飯。",exen:"Mrs. Wang cooks very well."},
+  {zh:"畫畫",py:"huà huà",en:"to draw / to paint",cat:"L7",ex:"那個孩子很喜歡畫畫。",exen:"That child loves drawing."},
+  {zh:"日本話",py:"Rì běn huà",en:"spoken Japanese",cat:"L7",ex:"他姐姐會說日本話。",exen:"His older sister can speak Japanese."},
+  {zh:"德國話",py:"Dé guó huà",en:"spoken German",cat:"L7",ex:"王先生要學德國話。",exen:"Mr. Wang wants to learn spoken German."},
+  {zh:"中國話",py:"Zhōng guó huà",en:"spoken Chinese / Mandarin (spoken)",cat:"L7",ex:"請你教我一點中國話，好嗎？",exen:"Please teach me a little Chinese, okay?"},
+  // Grammar patterns L7
+  {zh:"念得很好",py:"niàn de hěn hǎo",en:"reads very well (degree complement)",cat:"L7-GRM",ex:"他念書，念得很好。",exen:"He reads very well."},
+  {zh:"唱得真好聽",py:"chàng de zhēn hǎo tīng",en:"sings really beautifully",cat:"L7-GRM",ex:"你唱得真好聽！",exen:"You sing really beautifully!"},
+  {zh:"學得很慢",py:"xué de hěn màn",en:"learns very slowly",cat:"L7-GRM",ex:"可是我學得很慢。",exen:"But I learn very slowly."},
+  {zh:"說得不好",py:"shuō de bù hǎo",en:"doesn't speak well",cat:"L7-GRM",ex:"現在我的法國話還說得不好。",exen:"My French is still not very good."},
+  {zh:"寫得很快",py:"xiě de hěn kuài",en:"writes very fast",cat:"L7-GRM",ex:"老師寫字，寫得很快。",exen:"The teacher writes very fast."},
+  {zh:"難不難",py:"nán bù nán",en:"is it difficult or not? (A-not-A question)",cat:"L7-GRM",ex:"你覺得學英文難不難？",exen:"Do you think learning English is difficult?"},
+  {zh:"會不會",py:"huì bù huì",en:"can or can't? (A-not-A question)",cat:"L7-GRM",ex:"你會不會唱中文歌？",exen:"Can you sing Chinese songs or not?"},
+  {zh:"能不能",py:"néng bù néng",en:"can or can't? (A-not-A question)",cat:"L7-GRM",ex:"你能不能給我那本書？",exen:"Can you give me that book or not?"},
+  {zh:"可以教我嗎",py:"kě yǐ jiāo wǒ ma",en:"Can you teach me?",cat:"L7-GRM",ex:"你可以教我嗎？",exen:"Can you teach me?"},
+  // Lesson 7 Dialogues
+  {zh:"你在念什麼呢",py:"nǐ zài niàn shén me ne",en:"What are you reading?",cat:"L7-DIA",ex:"文生，你在念什麼呢？",exen:"Wenshan, what are you reading?"},
+  {zh:"我在念法文",py:"wǒ zài niàn Fǎ wén",en:"I am reading French.",cat:"L7-DIA",ex:"我在念法文。",exen:"I am reading French."},
+  {zh:"你的法文念得真好聽",py:"nǐ de Fǎ wén niàn de zhēn hǎo tīng",en:"Your French sounds really lovely.",cat:"L7-DIA",ex:"你的法文，念得真好聽！",exen:"Your French sounds really lovely!"},
+  {zh:"可是我學得很慢",py:"kě shì wǒ xué de hěn màn",en:"But I learn very slowly.",cat:"L7-DIA",ex:"謝謝，可是我學得很慢。",exen:"Thank you, but I learn very slowly."},
+  {zh:"很有意思可是有一點難",py:"hěn yǒu yì si kě shì yǒu yī diǎn nán",en:"Very interesting but a little difficult.",cat:"L7-DIA",ex:"很有意思，可是我覺得有一點難。",exen:"Very interesting, but I find it a little difficult."},
+  {zh:"現在我的法國話還說得不好",py:"xiàn zài wǒ de Fǎ guó huà hái shuō de bù hǎo",en:"My French is still not good enough to teach.",cat:"L7-DIA",ex:"現在我的法國話還說得不好，不能教你。",exen:"My French is still not good, I can't teach you."},
+  {zh:"我想請你吃飯",py:"wǒ xiǎng qǐng nǐ chī fàn",en:"I'd like to invite you to eat.",cat:"L7-DIA",ex:"小張，我想請你吃飯。",exen:"Xiao Zhang, I'd like to treat you to a meal."},
+  {zh:"兩個我都喜歡",py:"liǎng gè wǒ dōu xǐ huān",en:"I like both.",cat:"L7-DIA",ex:"你喜歡吃中國菜還是法國菜？兩個我都喜歡。",exen:"Chinese or French food? I like both."},
+  {zh:"可是我只能喝一點",py:"kě shì wǒ zhǐ néng hē yī diǎn",en:"But I can only drink a little.",cat:"L7-DIA",ex:"喜歡，可是我只能喝一點。",exen:"I like it, but I can only drink a little."},
+  {zh:"好我請你吃中國菜喝法國酒",py:"hǎo wǒ qǐng nǐ chī Zhōng guó cài hē Fǎ guó jiǔ",en:"Great, I'll treat you to Chinese food and French wine.",cat:"L7-DIA",ex:"好，我請你吃中國菜，喝法國酒。",exen:"Good, I'll treat you to Chinese food and French wine."},
+  // ══════════════════════════════════════════════════════════════
+  // LESSON 8 — 這是你們新買的電視機嗎
+  // ══════════════════════════════════════════════════════════════
+  {zh:"電視機",py:"diàn shì jī",en:"television set",cat:"L8",ex:"這是你們新買的電視機嗎？",exen:"Is this the new TV you bought?"},
+  {zh:"新",py:"xīn",en:"new",cat:"L8",ex:"這是你們新買的電視機嗎？",exen:"Is this the new TV you bought?"},
+  {zh:"常",py:"cháng",en:"often / frequently",cat:"L8",ex:"他常說他很忙。",exen:"He often says he is very busy."},
+  {zh:"最",py:"zuì",en:"most / the most",cat:"L8",ex:"我覺得學法文最難。",exen:"I think learning French is the hardest."},
+  {zh:"愛",py:"ài",en:"to love / to like very much",cat:"L8",ex:"李太太很愛她的孩子。",exen:"Mrs. Li loves her children very much."},
+  {zh:"最愛",py:"zuì ài",en:"loves most / favourite",cat:"L8",ex:"他最愛吃台灣菜。",exen:"He loves Taiwanese food the most."},
+  {zh:"王瑩瑩",py:"Wáng Yíng yíng",en:"Wang Yingying (celebrity name)",cat:"L8",ex:"我最愛看王瑩瑩唱歌。",exen:"I love watching Wang Yingying sing the most."},
+  {zh:"對啊",py:"duì a",en:"That's right! / Exactly!",cat:"L8",ex:"對啊，她唱的歌都很好聽。",exen:"That's right, all the songs she sings are great."},
+  {zh:"唱的歌",py:"chàng de gē",en:"songs that (she) sings",cat:"L8",ex:"她唱的歌都很好聽。",exen:"All the songs she sings sound lovely."},
+  {zh:"跳舞",py:"tiào wǔ",en:"to dance",cat:"L8",ex:"她說他想學跳舞。",exen:"She said he wants to learn dancing."},
+  {zh:"跳",py:"tiào",en:"to jump / to dance",cat:"L8",ex:"她跳舞也跳得不錯。",exen:"She also dances quite well."},
+  {zh:"不錯",py:"bù cuò",en:"not bad / pretty good",cat:"L8",ex:"王先生唱歌，唱得不錯。",exen:"Mr. Wang sings not bad."},
+  {zh:"錯",py:"cuò",en:"wrong / mistake",cat:"L8",ex:"這是我的錯。",exen:"This is my mistake."},
+  {zh:"穿",py:"chuān",en:"to wear / to put on",cat:"L8",ex:"這兩件衣服，你要穿哪件？",exen:"Which of these two outfits will you wear?"},
+  {zh:"衣服",py:"yī fu",en:"clothing / clothes",cat:"L8",ex:"我沒有很多新衣服。",exen:"I don't have many new clothes."},
+  {zh:"聽說",py:"tīng shuō",en:"heard that / it is said that",cat:"L8",ex:"我聽說他很會做飯。",exen:"I heard that he cooks very well."},
+  {zh:"外國",py:"wài guó",en:"foreign country",cat:"L8",ex:"學外國話有意思嗎？",exen:"Is it interesting to learn a foreign language?"},
+  {zh:"外",py:"wài",en:"outside / foreign / external",cat:"L8",ex:"外文",exen:"foreign language"},
+  {zh:"外文",py:"wài wén",en:"foreign language (written)",cat:"L8",ex:"為什麼你想學外文？",exen:"Why do you want to learn a foreign language?"},
+  {zh:"外國歌",py:"wài guó gē",en:"foreign songs",cat:"L8",ex:"她還會唱不少外國歌。",exen:"She can also sing quite a few foreign songs."},
+  {zh:"外國朋友",py:"wài guó péng yǒu",en:"foreign friends",cat:"L8",ex:"我想她一定有很多外國朋友。",exen:"I think she must have many foreign friends."},
+  {zh:"朋友",py:"péng yǒu",en:"friend",cat:"L8",ex:"她有很多外國朋友。",exen:"She has many foreign friends."},
+  {zh:"一定",py:"yī dìng",en:"certainly / definitely / must",cat:"L8",ex:"我想她一定有很多外國朋友。",exen:"I think she must have many foreign friends."},
+  {zh:"不一定",py:"bù yī dìng",en:"not necessarily",cat:"L8",ex:"貴的東西不一定好。",exen:"Expensive things are not necessarily good."},
+  {zh:"中國畫",py:"Zhōng guó huà",en:"Chinese painting",cat:"L8",ex:"你在學中國畫嗎？",exen:"Are you learning Chinese painting?"},
+  {zh:"畫",py:"huà",en:"painting / to draw / to paint",cat:"L8",ex:"你畫的這張畫真好看。",exen:"The painting you painted is really beautiful."},
+  {zh:"畫家",py:"huà jiā",en:"painter / artist",cat:"L8",ex:"他哥哥是一個畫家。",exen:"His older brother is a painter."},
+  {zh:"有名",py:"yǒu míng",en:"famous / well-known",cat:"L8",ex:"他是很有名的畫家。",exen:"He is a very famous painter."},
+  {zh:"噢",py:"ō",en:"Oh! (realisation / understanding)",cat:"L8",ex:"噢，我知道他。",exen:"Oh, I know him."},
+  {zh:"知道",py:"zhī dào",en:"to know (a fact)",cat:"L8",ex:"噢，我知道他。",exen:"Oh, I know him."},
+  {zh:"書法",py:"shū fǎ",en:"calligraphy",cat:"L8",ex:"張小姐的書法寫得很好。",exen:"Miss Zhang's calligraphy is very good."},
+  {zh:"為什麼",py:"wèi shén me",en:"why",cat:"L8",ex:"你為什麼要學書法？",exen:"Why do you want to learn calligraphy?"},
+  {zh:"因為",py:"yīn wèi",en:"because",cat:"L8",ex:"因為我覺得書法很美，所以我想學學。",exen:"Because I think calligraphy is beautiful, so I want to learn it."},
+  {zh:"美",py:"měi",en:"beautiful",cat:"L8",ex:"你買的這件衣服真美。",exen:"The clothes you bought are really beautiful."},
+  {zh:"所以",py:"suǒ yǐ",en:"therefore / so",cat:"L8",ex:"因為她很美，所以很多人喜歡她。",exen:"Because she is beautiful, many people like her."},
+  {zh:"就",py:"jiù",en:"exactly / right here / just",cat:"L8",ex:"請問哪位是李小姐？我就是。",exen:"Excuse me, which one is Miss Li? That's me."},
+  {zh:"這張就是我畫的",py:"zhè zhāng jiù shì wǒ huà de",en:"This is the one I painted.",cat:"L8",ex:"你看，這張就是我畫的。",exen:"Look, this is the one I painted."},
+  {zh:"母親",py:"mǔ qīn",en:"mother (formal)",cat:"L8",ex:"我母親很喜歡買外國東西。",exen:"My mother loves buying foreign things."},
+  {zh:"父母",py:"fù mǔ",en:"parents",cat:"L8",ex:"我父母都很忙。",exen:"Both of my parents are very busy."},
+  {zh:"父親",py:"fù qīn",en:"father (formal)",cat:"L8",ex:"他父親很會做生意。",exen:"His father is very good at business."},
+  {zh:"生意",py:"shēng yì",en:"business",cat:"L8",ex:"那個人很會做生意。",exen:"That person is very good at doing business."},
+  {zh:"做生意",py:"zuò shēng yì",en:"to do business",cat:"L8",ex:"做生意的人不都有錢。",exen:"People who do business are not all rich."},
+  {zh:"有錢",py:"yǒu qián",en:"wealthy / rich / to have money",cat:"L8",ex:"做生意的人都有錢嗎？",exen:"Are all business people rich?"},
+  {zh:"件",py:"jiàn",en:"(measure word for clothing)",cat:"L8",ex:"這件衣服很好看，也不貴。",exen:"This piece of clothing is nice and not expensive."},
+  {zh:"容易",py:"róng yì",en:"easy",cat:"L8",ex:"我的中文名字很容易寫。",exen:"My Chinese name is very easy to write."},
+  {zh:"水",py:"shuǐ",en:"water",cat:"L8",ex:"請給我一杯熱水。",exen:"Please give me a cup of hot water."},
+  {zh:"熱水",py:"rè shuǐ",en:"hot water",cat:"L8",ex:"我有一點冷，請給我一杯熱水。",exen:"I'm a little cold, please give me a cup of hot water."},
+  {zh:"茶",py:"chá",en:"tea",cat:"L8",ex:"外國人都喜歡喝台灣茶嗎？",exen:"Do all foreigners like drinking Taiwanese tea?"},
+  {zh:"台灣茶",py:"Táiwān chá",en:"Taiwanese tea",cat:"L8",ex:"外國人都喜歡喝台灣茶嗎？",exen:"Do all foreigners like Taiwanese tea?"},
+  {zh:"不少",py:"bù shǎo",en:"quite a few / not a few",cat:"L8",ex:"她還會唱不少外國歌。",exen:"She can also sing quite a few foreign songs."},
+  // Clothes vocabulary (L8 workbook)
+  {zh:"上衣",py:"shàng yī",en:"top / upper garment",cat:"L8",ex:"那件上衣很好看。",exen:"That top looks very nice."},
+  {zh:"外套",py:"wài tào",en:"coat / jacket / overcoat",cat:"L8",ex:"為什麼你不穿外套？",exen:"Why don't you wear a jacket?"},
+  {zh:"褲子",py:"kù zi",en:"trousers / pants",cat:"L8",ex:"這條褲子多少錢？",exen:"How much are these trousers?"},
+  {zh:"裙子",py:"qún zi",en:"skirt",cat:"L8",ex:"她的裙子很好看。",exen:"Her skirt looks very nice."},
+  // Grammar patterns L8
+  {zh:"跳得不錯",py:"tiào de bù cuò",en:"dances quite well",cat:"L8-GRM",ex:"她跳舞也跳得不錯。",exen:"She also dances quite well."},
+  {zh:"因為…所以…",py:"yīn wèi … suǒ yǐ …",en:"because … therefore …",cat:"L8-GRM",ex:"因為書法很美，所以我想學。",exen:"Because calligraphy is beautiful, I want to learn it."},
+  {zh:"為什麼你不…",py:"wèi shén me nǐ bù …",en:"Why don't you …?",cat:"L8-GRM",ex:"為什麼你不看電視？",exen:"Why don't you watch TV?"},
+  {zh:"她唱的歌",py:"tā chàng de gē",en:"the songs that she sings (modified noun)",cat:"L8-GRM",ex:"她唱的歌都很好聽。",exen:"All the songs she sings sound lovely."},
+  {zh:"她穿的衣服",py:"tā chuān de yī fu",en:"the clothes that she wears",cat:"L8-GRM",ex:"她穿的衣服，我也喜歡。",exen:"I also like the clothes she wears."},
+  {zh:"他畫的這張畫",py:"tā huà de zhè zhāng huà",en:"this painting that he painted",cat:"L8-GRM",ex:"你畫的這張畫真好看。",exen:"This painting you painted is really beautiful."},
+  {zh:"教你中國畫的老師",py:"jiāo nǐ Zhōng guó huà de lǎo shī",en:"the teacher who teaches you Chinese painting",cat:"L8-GRM",ex:"教你中國畫的老師姓什麼？",exen:"What is the surname of the teacher who teaches you Chinese painting?"},
+  {zh:"不都",py:"bù dōu",en:"not all (negation of all)",cat:"L8-GRM",ex:"做生意的人不都有錢。",exen:"Not all business people are rich."},
+  {zh:"愛看電視的孩子",py:"ài kàn diàn shì de hái zi",en:"children who love watching TV",cat:"L8-GRM",ex:"愛看電視的孩子很多。",exen:"There are many children who love watching TV."},
+  // L8 Dialogues
+  {zh:"這是你們新買的電視機嗎",py:"zhè shì nǐ men xīn mǎi de diàn shì jī ma",en:"Is this the new TV set you bought?",cat:"L8-DIA",ex:"這是你們新買的電視機嗎？",exen:"Is this the new TV set you bought?"},
+  {zh:"你常看電視嗎",py:"nǐ cháng kàn diàn shì ma",en:"Do you often watch TV?",cat:"L8-DIA",ex:"你常看電視嗎？",exen:"Do you often watch TV?"},
+  {zh:"常看我最愛看王瑩瑩唱歌",py:"cháng kàn wǒ zuì ài kàn Wáng Yíng yíng chàng gē",en:"Often. I love watching Wang Yingying sing the most.",cat:"L8-DIA",ex:"常看，我最愛看王瑩瑩唱歌。",exen:"Often. I love watching Wang Yingying sing."},
+  {zh:"她跳舞也跳得不錯",py:"tā tiào wǔ yě tiào de bù cuò",en:"She also dances quite well.",cat:"L8-DIA",ex:"對啊，她跳舞也跳得不錯。",exen:"That's right, she also dances quite well."},
+  {zh:"聽說她還會唱不少外國歌",py:"tīng shuō tā hái huì chàng bù shǎo wài guó gē",en:"I heard she can also sing quite a few foreign songs.",cat:"L8-DIA",ex:"聽說她還會唱不少外國歌，英文、法文也都說得很好。",exen:"I heard she can also sing many foreign songs and speaks English and French well."},
+  {zh:"我想她一定有很多外國朋友",py:"wǒ xiǎng tā yī dìng yǒu hěn duō wài guó péng yǒu",en:"I think she must have many foreign friends.",cat:"L8-DIA",ex:"我想她一定有很多外國朋友。",exen:"I think she must have many foreign friends."},
+  {zh:"你在學中國畫嗎",py:"nǐ zài xué Zhōng guó huà ma",en:"Are you learning Chinese painting?",cat:"L8-DIA",ex:"你在學中國畫嗎？",exen:"Are you learning Chinese painting?"},
+  {zh:"這張就是我畫的",py:"zhè zhāng jiù shì wǒ huà de",en:"This is the one I painted.",cat:"L8-DIA",ex:"是啊，你看，這張就是我畫的。",exen:"Yes, look, this is the one I painted."},
+  {zh:"你畫的這張畫真好看",py:"nǐ huà de zhè zhāng huà zhēn hǎo kàn",en:"The painting you painted is really beautiful.",cat:"L8-DIA",ex:"你畫的這張畫真好看！",exen:"The painting you painted is really beautiful!"},
+  {zh:"他是很有名的畫家",py:"tā shì hěn yǒu míng de huà jiā",en:"He is a very famous painter.",cat:"L8-DIA",ex:"他姓錢，他是很有名的畫家。",exen:"His surname is Qian, he is a very famous painter."},
+  {zh:"他也教書法嗎",py:"tā yě jiāo shū fǎ ma",en:"Does he also teach calligraphy?",cat:"L8-DIA",ex:"噢，我知道他，他也教書法嗎？",exen:"Oh, I know him. Does he also teach calligraphy?"},
+  {zh:"因為我覺得書法很美所以我想學學",py:"yīn wèi wǒ jué de shū fǎ hěn měi suǒ yǐ wǒ xiǎng xué xué",en:"Because I find calligraphy very beautiful, so I want to learn it.",cat:"L8-DIA",ex:"你為什麼要學書法？因為我覺得書法很美，所以我想學學。",exen:"Why learn calligraphy? Because it's beautiful, so I want to learn."},
+  // ══════════════════════════════════════════════════════════════
+  // SHARED VOCAB across L7 & L8
+  // ══════════════════════════════════════════════════════════════
+  {zh:"法國",py:"Fǎ guó",en:"France",cat:"VOCAB",ex:"他喜歡法國菜。",exen:"He likes French food."},
+  {zh:"中國",py:"Zhōng guó",en:"China",cat:"VOCAB",ex:"她學中國畫。",exen:"She studies Chinese painting."},
+  {zh:"孩子",py:"hái zi",en:"child / children",cat:"VOCAB",ex:"那個孩子很喜歡畫畫。",exen:"That child loves drawing."},
+  {zh:"哥哥",py:"gē ge",en:"older brother",cat:"VOCAB",ex:"我哥哥會說法文。",exen:"My older brother can speak French."},
+  {zh:"姐姐",py:"jiě jie",en:"older sister",cat:"VOCAB",ex:"他姐姐會說日本話。",exen:"His older sister can speak Japanese."},
+  {zh:"爸爸",py:"bà ba",en:"dad / father",cat:"VOCAB",ex:"爸爸說小孩子不可以喝酒。",exen:"Dad says children cannot drink alcohol."},
+  {zh:"想",py:"xiǎng",en:"to want to / to think / to miss",cat:"VOCAB",ex:"我想學一點法國話。",exen:"I want to learn a little French."},
+  {zh:"也",py:"yě",en:"also / too",cat:"VOCAB",ex:"她跳舞也跳得不錯。",exen:"She also dances quite well."},
+  {zh:"都",py:"dōu",en:"all / both",cat:"VOCAB",ex:"兩個我都喜歡。",exen:"I like both."},
+  {zh:"很",py:"hěn",en:"very",cat:"VOCAB",ex:"她唱的歌都很好聽。",exen:"All the songs she sings are very nice."},
+  {zh:"真",py:"zhēn",en:"really / truly",cat:"VOCAB",ex:"你唱得真好聽！",exen:"You really sing beautifully!"},
+  {zh:"對",py:"duì",en:"correct / right",cat:"VOCAB",ex:"對，他也教我書法。",exen:"Correct, he also teaches me calligraphy."},
+  {zh:"知道",py:"zhī dào",en:"to know (a fact)",cat:"VOCAB",ex:"噢，我知道他。",exen:"Oh, I know him."},
+  {zh:"學學",py:"xué xue",en:"to try learning / learn a bit",cat:"VOCAB",ex:"所以我想學學。",exen:"So I want to give it a try."},
+  {zh:"打球",py:"dǎ qiú",en:"to play ball sports",cat:"VOCAB",ex:"外面在下雨，我們今天不去打球了。",exen:"It's raining outside, we won't play ball today."},
+  {zh:"下雨",py:"xià yǔ",en:"to rain",cat:"VOCAB",ex:"外面在下雨。",exen:"It is raining outside."},
+  {zh:"生病",py:"shēng bìng",en:"to be sick / to get sick",cat:"VOCAB",ex:"因為我生病了。",exen:"Because I got sick."},
+  {zh:"練習",py:"liàn xí",en:"to practise",cat:"VOCAB",ex:"因為她常常練習。",exen:"Because she practises often."},
+  {zh:"常常",py:"cháng cháng",en:"often / always",cat:"VOCAB",ex:"因為她常常練習，所以跳舞跳得不錯。",exen:"Because she practises often, her dancing is quite good."},
+  {zh:"大家",py:"dà jiā",en:"everyone",cat:"VOCAB",ex:"所以大家聽說她很會跳舞。",exen:"So everyone has heard she dances well."},
+];
+
+// ── State ──────────────────────────────────────────────────────────────────────
+let deck=[], filtered=[], idx=0, shown=false;
+let counts={p:0,h:0,b:0};
+let activeFilter='ALL';
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function getMode(){return document.querySelector('input[name="mode"]:checked').value;}
+
+function buildFilters(){
+  const cats=[...new Set(ALL_CARDS.map(c=>c.cat))];
+  const bar=document.getElementById('filter-bar');
+  bar.innerHTML='';
+  ['ALL',...cats].forEach(c=>{
+    const b=document.createElement('button');
+    b.className='fb'+(c==='ALL'?' on':'');
+    b.textContent=c==='ALL'?'All':c;
+    b.onclick=()=>setFilter(c,b);
+    bar.appendChild(b);
+  });
+}
+
+function setFilter(cat,btn){
+  activeFilter=cat;
+  document.querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  filtered=cat==='ALL'?[...ALL_CARDS]:ALL_CARDS.filter(c=>c.cat===cat);
+  deck=shuffle([...filtered]);
+  idx=0;shown=false;counts={p:0,h:0,b:0};
+  updateCounts();renderCard();
+}
+
+function updateCounts(){
+  document.getElementById('cnt-p').textContent=counts.p;
+  document.getElementById('cnt-h').textContent=counts.h;
+  document.getElementById('cnt-b').textContent=counts.b;
+  const done=counts.p+counts.h+counts.b;
+  const total=deck.length;
+  document.getElementById('ctr-txt').textContent=(idx<total?(idx+1):total)+' / '+total;
+  document.getElementById('pl-done').textContent=done+' done';
+  document.getElementById('pl-left').textContent=(total-done)+' left';
+  document.getElementById('pbar').style.width=(total?Math.round(done/total*100):0)+'%';
+  document.getElementById('cur-cat').textContent=activeFilter==='ALL'?'ALL':activeFilter;
+  document.getElementById('sub-info').textContent='Satish · '+total+' cards · L7–L8';
+}
+
+function renderCard(){
+  const area=document.getElementById('card-area');
+  const btnRow=document.getElementById('btn-row');
+  if(idx>=deck.length){btnRow.style.display='none';area.innerHTML=renderResult();return;}
+  const c=deck[idx];
+  const mode=getMode();
+  shown=false;btnRow.style.display='none';
+  let front='';
+  if(mode==='zh') front=`<div class="hanzi-big">${c.zh}</div>`;
+  else if(mode==='en') front=`<div class="front-en">${c.en}</div>`;
+  else front=`<div class="front-pinyin">${c.py}</div>`;
+  area.innerHTML=`
+  <div class="card" id="main-card" onclick="showAnswer()">
+    <div class="card-badges">
+      <span class="card-num">#${idx+1} / ${deck.length}</span>
+      <span class="cat-badge" style="background:#f5f3ff;color:#7c3aed">${c.cat}</span>
+    </div>
+    ${front}
+    <div class="tap">👆 Tap to reveal answer</div>
+  </div>`;
+  updateCounts();
+}
+
+function showAnswer(){
+  if(shown)return;
+  shown=true;
+  const c=deck[idx];
+  const mode=getMode();
+  const card=document.getElementById('main-card');
+  if(card){const tap=card.querySelector('.tap');if(tap)tap.remove();}
+  let ansHtml='';
+  if(mode==='zh') ansHtml=`<div class="ans-pinyin">${c.py}</div><div class="ans-en">${c.en}</div>`;
+  else if(mode==='en') ansHtml=`<div class="hanzi-big" style="font-size:50px">${c.zh}</div><div class="ans-pinyin">${c.py}</div>`;
+  else ansHtml=`<div class="hanzi-big" style="font-size:50px">${c.zh}</div><div class="ans-en">${c.en}</div>`;
+  const exHtml=c.ex?`<div class="ans-example"><span class="ex-zh">${c.ex}</span><span class="ex-en">${c.exen}</span></div>`:'';
+  if(card){
+    card.insertAdjacentHTML('beforeend',`
+      <div class="ans">
+        <div class="dl"></div>
+        <div class="atag">Answer</div>
+        <div class="ans-box">${ansHtml}</div>
+        ${exHtml}
+      </div>`);
+  }
+  document.getElementById('btn-row').style.display='flex';
+}
+
+function rate(r){
+  counts[r]++;idx++;shown=false;
+  document.getElementById('btn-row').style.display='none';
+  renderCard();
+}
+
+function renderResult(){
+  const total=deck.length;
+  const pct=Math.round(counts.p/total*100);
+  return`<div class="res">
+    <div class="res-ico">${pct>=80?'🏆':pct>=50?'💪':'📚'}</div>
+    <div class="res-title">${pct>=80?'Excellent!':pct>=50?'Good progress!':'Keep studying!'}</div>
+    <div class="res-sub">You got <strong>${counts.p}</strong> correct out of <strong>${total}</strong> (${pct}%).</div>
+    <div class="srow">
+      <div class="sbox sbp"><div class="sn">${counts.p}</div><div class="sl">✅ Got it</div></div>
+      <div class="sbox sbh"><div class="sn">${counts.h}</div><div class="sl">🔄 Review</div></div>
+      <div class="sbox sbb"><div class="sn">${counts.b}</div><div class="sl">❌ Again</div></div>
+    </div>
+    <button class="retry-btn" onclick="retryAll()">🔄 Study All Again</button>
+    <button class="next-btn" onclick="retryHard()">❌ Study Hard Cards Only</button>
+  </div>`;
+}
+
+function retryAll(){
+  deck=shuffle([...filtered]);idx=0;shown=false;counts={p:0,h:0,b:0};
+  updateCounts();renderCard();
+}
+
+function retryHard(){
+  deck=shuffle(deck.length?deck:[...filtered]);idx=0;shown=false;counts={p:0,h:0,b:0};
+  updateCounts();renderCard();
+}
+
+document.querySelectorAll('input[name="mode"]').forEach(r=>{
+  r.addEventListener('change',()=>{
+    deck=shuffle([...filtered]);idx=0;shown=false;counts={p:0,h:0,b:0};
+    updateCounts();renderCard();
+  });
+});
+
+buildFilters();
+filtered=[...ALL_CARDS];
+deck=shuffle([...filtered]);
+updateCounts();
+renderCard();
+</script>
+</body>
+</html>
