@@ -36,6 +36,16 @@ const flashcards = [
     route: '/game/satish-vocab2',
   },
   {
+    id: 'SAT3',
+    category: 'Mandarin',
+    categoryColor: '#fff7ed', categoryTextColor: '#c2410c',
+    icon: '👨‍👩‍👧‍👦',
+    title: 'Satish — 親屬稱謂 · 文化單元一',
+    kartu: 111,
+    level: '父系 · 母系 · 工作 · 正反問句 · 呢 · 課文',
+    route: '/game/satish-kinship',
+  },
+  {
     id: 'LDD1',
     category: 'Mandarin',
     categoryColor: '#2a1a3e', categoryTextColor: '#a855f7',
