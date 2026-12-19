@@ -35,6 +35,16 @@ const flashcards = [
     level: '父系 · 母系 · 工作 · 正反問句 · 呢 · 課文',
     route: '/game/satish-kinship',
   },
+  {
+    id: 'SAT4',
+    category: 'English',
+    categoryColor: '#f0fdf4', categoryTextColor: '#15803d',
+    icon: '📖',
+    title: 'Satish — English Vocabulary',
+    kartu: 268,
+    level: 'Apology · Occasions · Requests · Character · Time · Social · Mail',
+    route: '/game/satish-english',
+  },
   // ══════════════════════════════════════════
   // MANDARIN
   // ══════════════════════════════════════════
