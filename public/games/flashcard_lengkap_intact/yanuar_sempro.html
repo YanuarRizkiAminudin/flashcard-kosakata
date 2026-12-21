@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yanuar — Seminar Proposal APD</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#0f172a;font-family:"DM Sans",sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px 12px 40px;}
+#app{width:100%;max-width:600px;}
+h1{font-size:14px;font-weight:700;color:#e2e8f0;text-align:center;margin-bottom:3px;}
+.sub{font-size:11px;color:#64748b;text-align:center;margin-bottom:10px;}
+.mode-sw{display:flex;background:#1e293b;border:1px solid #334155;border-radius:99px;padding:3px;gap:2px;margin-bottom:10px;}
+.mode-sw label{flex:1;text-align:center;font-size:11px;font-weight:600;cursor:pointer;padding:6px 4px;border-radius:99px;color:#64748b;transition:all .2s;user-select:none;}
+.mode-sw input[type=radio]{display:none;}
+.mode-sw input[type=radio]:checked+label{background:linear-gradient(135deg,#6366f1,#06b6d4);color:#fff;box-shadow:0 2px 8px rgba(99,102,241,.4);}
+.filters{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-bottom:8px;}
+.fb{padding:5px 12px;border-radius:99px;border:1px solid #334155;background:#1e293b;color:#64748b;font-size:11px;font-weight:600;cursor:pointer;transition:all .15s;}
+.fb:hover{border-color:#6366f1;color:#a5b4fc;}
+.fb.on{background:#6366f1;color:#fff;border-color:#6366f1;}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;}
+.badge{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:3px 11px;border-radius:99px;background:#1e293b;color:#6366f1;border:1px solid #334155;}
+.ctr{font-size:12px;color:#475569;}
+.pbar-bg{height:3px;background:#1e293b;border-radius:99px;margin-bottom:.4rem;}
+.pbar{height:3px;background:linear-gradient(90deg,#6366f1,#06b6d4);border-radius:99px;transition:width .4s;}
+.plabels{display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:.7rem;}
+.pills{display:flex;gap:6px;margin-bottom:.8rem;}
+.pill{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;padding:6px 4px;border-radius:99px;border:1px solid;font-size:11px;font-weight:500;}
+.pl-p{background:#052e16;border-color:#166534;color:#4ade80;}
+.pl-h{background:#1c1917;border-color:#78350f;color:#fbbf24;}
+.pl-b{background:#1a0505;border-color:#7f1d1d;color:#f87171;}
+.dot{width:5px;height:5px;border-radius:50%;display:inline-block;}
+.dp{background:#4ade80;}.dh{background:#fbbf24;}.db{background:#f87171;}
+/* Card */
+.card{background:#1e293b;border:1px solid #334155;border-radius:16px;box-shadow:0 4px 24px rgba(0,0,0,.4);min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.6rem 1.4rem;margin-bottom:.8rem;cursor:pointer;position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s;}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#6366f1,#06b6d4);}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(99,102,241,.2);}
+.card-badges{display:flex;gap:6px;margin-bottom:.8rem;flex-wrap:wrap;justify-content:center;}
+.card-num{font-size:10px;font-weight:600;color:#475569;background:#0f172a;border:1px solid #334155;border-radius:99px;padding:2px 8px;}
+.cat-badge{font-size:10px;font-weight:700;border-radius:99px;padding:2px 10px;}
+.q-text{font-size:17px;font-weight:700;color:#e2e8f0;text-align:center;line-height:1.5;margin-bottom:.3rem;}
+.q-text-sm{font-size:14px;font-weight:600;color:#e2e8f0;text-align:center;line-height:1.5;margin-bottom:.3rem;}
+.q-hint{font-size:11px;color:#475569;text-align:center;margin-top:.4rem;}
+.tap{font-size:11px;color:#475569;margin-top:1rem;text-align:center;}
+/* Answer */
+.ans{margin-top:.8rem;width:100%;animation:fup .25s ease;}
+@keyframes fup{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+.dl{width:36px;height:1px;background:#334155;margin:0 auto .6rem;}
+.atag{font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#475569;margin-bottom:5px;text-align:center;}
+.ans-box{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:12px 16px;width:100%;}
+.ans-main{font-size:14px;color:#e2e8f0;line-height:1.7;margin-bottom:6px;}
+.ans-main strong{color:#a5b4fc;}
+.ans-main em{color:#67e8f9;font-style:normal;}
+.ans-src{font-size:10px;color:#475569;margin-top:6px;padding-top:6px;border-top:1px solid #1e293b;}
+.warn-box{background:#1a0a0a;border:1px solid #7f1d1d;border-radius:8px;padding:8px 12px;margin-top:8px;font-size:12px;color:#fca5a5;line-height:1.6;}
+.tip-box{background:#0a1a1a;border:1px solid #064e3b;border-radius:8px;padding:8px 12px;margin-top:8px;font-size:12px;color:#6ee7b7;line-height:1.6;}
+/* Buttons */
+.btnrow{display:flex;gap:7px;margin-bottom:.7rem;}
+.cb{flex:1;padding:10px 5px;border-radius:12px;border:1.5px solid;font-family:"DM Sans",sans-serif;font-size:11px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:all .14s;}
+.cb-ico{font-size:16px;}.cb-sub{font-size:9px;font-weight:500;opacity:.7;}
+.cb-p{background:#052e16;border-color:#166534;color:#4ade80;}.cb-p:hover{background:#064e3b;}
+.cb-h{background:#1c1917;border-color:#78350f;color:#fbbf24;}.cb-h:hover{background:#292524;}
+.cb-b{background:#1a0505;border-color:#7f1d1d;color:#f87171;}.cb-b:hover{background:#2d0505;}
+/* Result */
+.res{text-align:center;padding:.8rem 0;}
+.res-ico{font-size:52px;margin-bottom:.7rem;}
+.res-title{font-size:20px;font-weight:700;color:#e2e8f0;margin-bottom:.3rem;}
+.res-sub{font-size:13px;color:#64748b;margin-bottom:1.2rem;line-height:1.6;}
+.srow{display:flex;gap:7px;margin-bottom:1.2rem;}
+.sbox{flex:1;padding:10px 5px;border-radius:12px;border:1px solid;text-align:center;}
+.sn{font-size:22px;font-weight:700;}.sl{font-size:10px;margin-top:2px;font-weight:500;}
+.sbp{background:#052e16;border-color:#166534;color:#4ade80;}
+.sbh{background:#1c1917;border-color:#78350f;color:#fbbf24;}
+.sbb{background:#1a0505;border-color:#7f1d1d;color:#f87171;}
+.retry-btn,.next-btn{width:100%;padding:13px;border-radius:13px;border:none;font-family:"DM Sans",sans-serif;font-size:14px;font-weight:700;cursor:pointer;margin-bottom:8px;}
+.retry-btn{background:linear-gradient(135deg,#6366f1,#06b6d4);color:#fff;}
+.next-btn{background:#1e293b;color:#94a3b8;border:1px solid #334155;}
+</style>
+</head>
+<body>
+<div id="app">
+  <h1>🎓 Seminar Proposal — Latihan Menjawab</h1>
+  <p class="sub" id="sub-info">Yanuar · APD Computer Vision · 40 Pertanyaan + Konsep Kunci</p>
+
+  <div class="mode-sw">
+    <input type="radio" name="mode" id="m1" value="qa" checked><label for="m1">❓ Tanya Jawab</label>
+    <input type="radio" name="mode" id="m2" value="concept"><label for="m2">📖 Konsep</label>
+  </div>
+
+  <div class="filters" id="filter-bar"></div>
+
+  <div class="topbar">
+    <span class="badge" id="cur-cat">ALL</span>
+    <span class="ctr" id="ctr-txt">1 / 1</span>
+  </div>
+  <div class="pbar-bg"><div class="pbar" id="pbar" style="width:0%"></div></div>
+  <div class="plabels"><span id="pl-done">0 done</span><span id="pl-left">0 left</span></div>
+  <div class="pills">
+    <div class="pill pl-p"><span class="dot dp"></span><span id="cnt-p">0</span> Paham</div>
+    <div class="pill pl-h"><span class="dot dh"></span><span id="cnt-h">0</span> Review</div>
+    <div class="pill pl-b"><span class="dot db"></span><span id="cnt-b">0</span> Belum</div>
+  </div>
+
+  <div id="card-area"></div>
+
+  <div class="btnrow" id="btn-row" style="display:none">
+    <button class="cb cb-p" onclick="rate('p')"><span class="cb-ico">✅</span><span>Paham</span><span class="cb-sub">Bisa jawab</span></button>
+    <button class="cb cb-h" onclick="rate('h')"><span class="cb-ico">🔄</span><span>Review</span><span class="cb-sub">Kurang yakin</span></button>
+    <button class="cb cb-b" onclick="rate('b')"><span class="cb-ico">❌</span><span>Belum</span><span class="cb-sub">Perlu belajar</span></button>
+  </div>
+</div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────────
+// type: "qa" = pertanyaan penguji | "concept" = konsep/istilah teknis
+// warn: jawaban yang JANGAN dikatakan (jebakan)
+// tip: kunci jawaban / strategi menjawab
+const ALL_CARDS = [
+
+  // ══════════════ A. URGENSI & RELEVANSI ══════════════
+  {
+    type:"qa", cat:"Urgensi",
+    q:"Apa masalah penelitian yang sebenarnya? Bukankah cukup memasang CCTV saja?",
+    a:"CCTV hanya merekam. Masalahnya adalah <strong>bagaimana mengubah rekaman menjadi indikasi APD per orang</strong>, membentuk peristiwa yang tidak mudah alarm palsu, dan mengukur penerimaan peringatan. Penelitian ini membandingkan pemicu per-frame vs temporal, serta panggilan suara vs Telegram.",
+    warn:"Jangan jawab 'CCTV tidak cukup canggih' — itu bukan inti masalahnya.",
+    tip:"Kata kunci: per orang, peristiwa, alarm palsu, konfirmasi.",
+    src:"§1.1–1.3; slide 2–3, 6"
+  },
+  {
+    type:"qa", cat:"Urgensi",
+    q:"Apa bukti masalah APD nyata jika penelitian Anda tidak di perusahaan?",
+    a:"<strong>Maylinda & Munggaran (2025)</strong>: 69,2% dari 65 responden tidak patuh APD pada proyek Rusun Mahata Rawa Buntu — sampel purposif, bukan prevalensi nasional. <strong>Sarman et al. (2025)</strong>: pengawasan berhubungan dengan kepatuhan pada 58 pekerja (p=0,010). Ini konteks, bukan kondisi kampus saya.",
+    warn:"Jangan klaim ini prevalensi nasional. Jangan bilang 'penelitian saya membuktikan masalah ini nyata'.",
+    tip:"Bedakan: bukti literatur ≠ kondisi tempat saya uji.",
+    src:"§1.1; slide 2"
+  },
+  {
+    type:"qa", cat:"Urgensi",
+    q:"Mengapa hanya helm dan rompi? Apakah dua APD itu cukup untuk K3?",
+    a:"<strong>Tidak cukup</strong> untuk menyatakan seluruh K3 terpenuhi. Helm dipilih karena melindungi kepala, rompi karena keterlihatan pekerja — keduanya <em>dapat diamati kamera</em>. APD lain, kualitas, sertifikasi, dan kesesuaian pekerjaan tidak dinilai. Sistem ini hanya monitoring visual, bukan pengganti manajemen risiko.",
+    warn:"Jangan bilang 'dua APD sudah cukup untuk K3'. Itu fatal.",
+    tip:"Selalu tutup dengan: 'bukan pengganti pengendalian bahaya lain'.",
+    src:"§1.4; §2.1; slide 7"
+  },
+  {
+    type:"qa", cat:"Urgensi",
+    q:"Jika akar masalahnya perilaku pekerja atau APD tidak disediakan, apakah sistem ini berguna?",
+    a:"Prototipe ini <strong>tidak menyelesaikan seluruh penyebab</strong> ketidakpatuhan. Sistem hanya membantu mengenali indikasi yang terlihat agar dapat ditinjau. Edukasi, penyediaan APD, dan pengawasan tetap diperlukan. Saya mengukur <em>kualitas indikasi dan komunikasi</em>, bukan perubahan perilaku atau penurunan kecelakaan.",
+    warn:"Jangan over-claim bahwa sistem ini akan menurunkan angka kecelakaan.",
+    tip:"Kata kunci: 'membantu mengenali', 'bukan menggantikan'.",
+    src:"§1.5; §2.1; §2.6"
+  },
+
+  // ══════════════ B. RUANG LINGKUP & KEBARUAN ══════════════
+  {
+    type:"qa", cat:"Kebaruan",
+    q:"Judul menyebut 'proyek konstruksi gedung' tapi diuji di kampus. Apakah judulnya menyesatkan?",
+    a:"Konstruksi gedung adalah <strong>konteks penerapan</strong> usulan, bukan lokasi pengujian. BAB I dan III sudah membatasi eksperimen pada <em>simulasi zona akses konseptual di kampus</em>. Saya tidak mengklaim validasi proyek nyata. Jika penguji menilai frasa menimbulkan ekspektasi uji lapangan, saya terbuka memperjelas judul dengan 'simulasi zona akses konstruksi gedung' setelah persetujuan pembimbing.",
+    warn:"Jangan defensif. Akui potensi ambiguitas, tawarkan solusi.",
+    tip:"Tunjukkan bahwa kamu sudah sadar dan siap merevisi.",
+    src:"§1.4; §3.1; slide 1, 7"
+  },
+  {
+    type:"qa", cat:"Kebaruan",
+    q:"Apa research gap dan kebaruan Anda jika YOLO, tracking, temporal, dan notifikasi sudah ada?",
+    a:"Kebaruan <strong>bukan algoritma baru</strong>. Dari literatur yang ditelaah, belum ditemukan desain yang sekaligus <em>membandingkan pembentukan peristiwa dua APD + kanal suara–teks dengan konfirmasi aktif pada kondisi uji setara</em>. Kontribusinya empiris dan kontekstual. Klaim dibatasi pada literatur yang ditelaah, bukan menyatakan tidak ada penelitian serupa di dunia.",
+    warn:"Jangan klaim 'pertama di dunia'. Jangan bilang algoritma-nya baru.",
+    tip:"Kata kunci: 'evaluasi terkontrol', 'kondisi identik', 'konfirmasi aktif'.",
+    src:"§2.5–2.6; slide 4–5"
+  },
+  {
+    type:"qa", cat:"Kebaruan",
+    q:"Kalau dosen menemukan jurnal yang sudah menggunakan panggilan + metode temporal, apa yang Anda lakukan?",
+    a:"Saya akan menelaah desain, variabel, pembanding, dan metriknya. Jika kontribusinya sama, saya <strong>tidak mempertahankan klaim yang keliru</strong>. Saya perlu memperbaiki posisi penelitian — misalnya sebagai evaluasi atau replikasi terkontrol — dan mendiskusikannya dengan pembimbing. Temuan baru harus memperkuat kajian pustaka, bukan disembunyikan.",
+    warn:"Jangan panik atau bersikap defensif. Ini justru menunjukkan integritas akademik.",
+    tip:"Jawaban ini menunjukkan kamu siap belajar dan jujur secara akademik.",
+    src:"§2.6"
+  },
+
+  // ══════════════ C. LITERATUR ══════════════
+  {
+    type:"qa", cat:"Literatur",
+    q:"Penelitian apa yang paling dekat dengan Anda, dan apa bedanya?",
+    a:"<strong>Zaidi et al. (2024)</strong>: temporal untuk helm. <strong>Y. Zhang et al. (2025)</strong>: pencocokan kepala + pelacakan status. <strong>Rijal et al. (2026)</strong>: YOLOv8n + Telegram. <strong>Chae et al. (2024)</strong>: respons alarm suara pada simulasi. Saya menguji <em>pembentukan peristiwa dua APD + perbandingan kanal dengan konfirmasi eksplisit</em> — bukan mengklaim metode tersebut belum pernah ada.",
+    warn:"Jangan bilang 'penelitian terdahulu belum ada yang seperti ini' — terlalu kuat.",
+    tip:"Hafal 4 referensi kunci ini beserta poinnya.",
+    src:"§2.5–2.6; slide 4, 16"
+  },
+  {
+    type:"qa", cat:"Literatur",
+    q:"Apakah ini Teknik Informatika atau hanya integrasi API dan library?",
+    a:"Aspek informatika terletak pada <strong>aturan asosiasi status per orang</strong>, keputusan temporal, definisi episode, dan evaluasi kuantitatif yang terpisah antara model, peristiwa, dan komunikasi. Implementasi saja tidak menjawab rumusan masalah. Saya harus memperoleh ground truth, menguji dua pembanding pada kondisi setara, dan menganalisis <em>trade-off alarm palsu, recall, dan latensi</em>.",
+    warn:"Jangan hanya bilang 'saya pakai YOLO dan Telegram'. Itu terdengar seperti integrasi biasa.",
+    tip:"Tekankan: evaluasi komparatif, isolasi variabel, analisis trade-off.",
+    src:"§1.2–1.3; §3.4–3.7"
+  },
+
+  // ══════════════ D. DATASET & ANOTASI ══════════════
+  {
+    type:"qa", cat:"Dataset",
+    q:"Mengapa CHVG dan SH17? Apakah keduanya sudah siap dipakai?",
+    a:"<strong>CHVG</strong>: 1.699 citra, 8 kelas, domain konstruksi, lisensi CC BY 4.0 — kandidat utama. <strong>SH17</strong>: 8.099 citra, 17 kelas, industri, lisensi CC BY-NC-SA 4.0 — opsi tambahan. Keduanya <em>belum siap otomatis</em>: saya harus audit berkas, anotasi, asal, duplikasi, dan ketentuan lisensi. Jumlah yang saya sebut dari dokumentasi, bukan audit sendiri.",
+    warn:"Jangan bilang 'dataset sudah siap dipakai'. Audit belum dilakukan.",
+    tip:"Bedakan: kandidat ≠ dataset final.",
+    src:"§3.2.1; slide 9"
+  },
+  {
+    type:"qa", cat:"Dataset",
+    q:"Dataset publik tidak punya label 'tanpa rompi'. Bagaimana melatih kelas negatif?",
+    a:"Tidak menganggap kotak rompi yang tidak ada sebagai <em>torso_no_vest</em>. Anotator meninjau ulang gambar dan <strong>hanya memberi label negatif ketika tubuh atas terlihat jelas dan memang tidak mengenakan rompi target</strong>. Citra yang informasinya kurang diberi tanda <em>tidak dapat dinilai</em>, bukan dipaksa kelas negatif. Sama untuk head_no_helmet.",
+    warn:"Jangan bilang 'tidak ada kotak rompi = tidak pakai rompi'. Itu logika yang salah.",
+    tip:"Kata kunci: 'terlihat jelas', 'tidak dapat dinilai', bukan asumsi.",
+    src:"§3.2.1, Tabel 3.2"
+  },
+  {
+    type:"qa", cat:"Dataset",
+    q:"Bagaimana mencegah data leakage jika banyak frame dari satu video?",
+    a:"Pembagian dilakukan berdasarkan <strong>kelompok sumber</strong>, bukan mengacak semua frame individual. Frame dari video yang sama, gambar induk dan variasinya, atau duplikat <em>harus berada pada subset yang sama</em>. Rekaman kampus dipisahkan berdasarkan partisipan/sesi. Augmentasi hanya pada data latih. Manifest, seed, dan pemeriksaan duplikasi disimpan sebelum evaluasi.",
+    warn:"Jangan bilang 'train 70%, val 15%, test 15% secara acak' — itu data leakage.",
+    tip:"Kata kunci: 'group-based split', 'per partisipan/sesi'.",
+    src:"§3.2.2"
+  },
+  {
+    type:"qa", cat:"Dataset",
+    q:"Mengapa 16 mahasiswa dan 120 klip uji? Apakah sampel valid secara statistik?",
+    a:"Itu rencana praktis awal, <strong>bukan jumlah final hasil power analysis</strong>. 6 partisipan validasi + 10 uji, masing-masing 4 kombinasi APD × 3 pengulangan = 72 klip validasi + 120 klip uji. Klip pengulangan dari orang yang sama <em>bukan sampel independen</em>. Jumlah ditinjau setelah pilot dan bimbingan. Jika inferensi superioritas direncanakan, ukuran sampel harus dari efek pilot.",
+    warn:"Jangan klaim 120 klip = 120 sampel independen.",
+    tip:"Unit independen utama adalah partisipan/sesi, bukan klip.",
+    src:"§3.2.2; slide 9"
+  },
+
+  // ══════════════ E. MODEL & INSTALASI ══════════════
+  {
+    type:"qa", cat:"Model",
+    q:"Mengapa YOLO11n, bukan YOLOv8 atau model yang lebih besar?",
+    a:"YOLO11n dipilih sebagai kandidat awal karena <strong>relatif ringan untuk video real-time pada laptop/PC</strong>. Bukan karena lebih baru = lebih baik. Kelayakannya harus dinilai melalui precision, recall, mAP, dan kecepatan pada perangkat serta data aktual. Jika tidak layak, kandidat final ditinjau pada tahap validasi.",
+    warn:"Jangan klaim YOLO11n pasti lebih baik karena lebih baru.",
+    tip:"Selalu tutup dengan: 'dibuktikan melalui data uji, bukan asumsi'.",
+    src:"§2.2; §3.3–3.4; slide 10"
+  },
+  {
+    type:"qa", cat:"Model",
+    q:"Bagaimana membedakan helm dipakai, helm dipegang, dan helm milik orang lain?",
+    a:"Kotak person dilacak dan APD diasosiasikan secara <strong>geometris dengan wilayah kepala dan torso orang yang tepat</strong>. Helm di tangan tidak memenuhi definisi helmet_worn. Jika kotak APD cocok lebih dari satu orang atau bukti bertentangan, statusnya <em>tidak dapat dinilai</em>. Satu APD tidak boleh untuk dua orang. Ambang asosiasi ditetapkan pada validasi.",
+    warn:"Jangan bilang 'sistem akan selalu bisa membedakannya'.",
+    tip:"Tekankan: asosiasi geometris + status 'tidak dapat dinilai' untuk kasus ambigu.",
+    src:"§3.2.1; §3.4.1"
+  },
+  {
+    type:"qa", cat:"Model",
+    q:"Apa fungsi ByteTrack? Apakah sistem bisa mengetahui nama pekerja?",
+    a:"ByteTrack menghubungkan deteksi antar-frame menjadi <strong>track_id sementara</strong> agar bukti status terkumpul pada orang yang sama. Track ID <em>bukan identitas personal</em>, bukan pengenalan wajah, tidak tahu nama. Ketika terjadi pergantian ID atau oklusi, kesalahan asosiasi dan duplikasi diukur — tidak dianggap identitas selalu benar.",
+    warn:"Jangan bilang sistem bisa mengidentifikasi siapa orangnya.",
+    tip:"track_id = ID sementara, bukan nama/identitas.",
+    src:"§2.3; §3.4.1–3.4.2"
+  },
+
+  // ══════════════ F. VALIDASI TEMPORAL ══════════════
+  {
+    type:"qa", cat:"Temporal",
+    q:"Mengapa 5 slot/detik, minimal 1 detik, maksimal 2 detik, dan rasio 80%?",
+    a:"Parameter rancangan yang <strong>menyeimbangkan bukti multi-slot dan latensi</strong>. Grid 0,2 detik memberi basis waktu sama untuk A dan B. B dapat konfirmasi sejak 1 detik jika: n≥5, m≥5, m/n≥60%, v/m≥80%, slot terakhir negatif. n=slot terjadwal, m=slot yang dapat dinilai, v=slot negatif valid. <em>Angka ini bukan optimal atau standar K3</em> — disetel di validasi, dikunci sebelum test.",
+    warn:"Jangan bilang angka ini sudah terbukti optimal.",
+    tip:"Hafal: n, m, v dan 4 kriteria B. Ini sering ditanya.",
+    src:"§3.4.2; slide 11"
+  },
+  {
+    type:"qa", cat:"Temporal",
+    q:"Contoh: n=8, m=6, v=5, slot terakhir negatif. Apakah metode B memicu peristiwa?",
+    a:"<strong>Ya</strong>. n=8≥5 ✓, m=6≥5 ✓, m/n=6/8=75%≥60% ✓, v/m=5/6≈83%≥80% ✓, slot terakhir negatif ✓. Semua kriteria terpenuhi. Jika slot terakhir tidak negatif → belum memenuhi syarat. <em>Ini contoh hitung hipotetis, bukan hasil pengujian.</em>",
+    warn:"Jangan lupa cek slot terakhir — sering dijebak di sini.",
+    tip:"Hitung pelan: n≥5, m≥5, m/n≥0.6, v/m≥0.8, slot terakhir negatif.",
+    src:"§3.4.2; contoh ilustratif"
+  },
+  {
+    type:"qa", cat:"Temporal",
+    q:"Jika pekerja tidak terlihat 2 detik, apakah berarti dia sudah patuh?",
+    a:"<strong>Tidak</strong>. Trek hilang ≥2 detik menyebabkan episode ditutup dengan alasan <em>'bukti terputus'</em>, bukan 'masalah selesai'. Episode juga ditutup jika: keluar ROI, atau kedua APD lengkap selama 5 slot valid berturut-turut. Oklusi tidak dihitung sebagai kepatuhan. Slot tidak dapat dinilai memutus hitungan lengkap stabil.",
+    warn:"Jangan bilang 'tidak terlihat = patuh'.",
+    tip:"3 alasan tutup episode: (1) lengkap stabil 1 dtk, (2) keluar ROI, (3) trek hilang ≥2 dtk.",
+    src:"§3.4.2; Tabel 3.4"
+  },
+  {
+    type:"qa", cat:"Temporal",
+    q:"Apakah metode B tidak sengaja mengabaikan pelanggaran singkat demi precision?",
+    a:"Episode <1 detik <strong>dianalisis terpisah</strong>. Alarm pendek yang cocok tidak masuk TP/FP precision utama, tetapi jumlah, proporsi, duplikasi, dan latensinya <em>tetap dilaporkan</em>. Seluruh beban alarm operasional tetap dicatat sehingga pengecualian tidak menyembunyikan interupsi.",
+    warn:"Jangan bilang episode singkat diabaikan sama sekali.",
+    tip:"Kunci: dilaporkan terpisah, bukan dihapus.",
+    src:"§3.6.1; §3.7.2"
+  },
+
+  // ══════════════ G. DESAIN PENGUJIAN ══════════════
+  {
+    type:"qa", cat:"Pengujian",
+    q:"Bagaimana memastikan peningkatan B bukan karena detektor atau aturan lain berbeda?",
+    a:"A dan B memakai <strong>video, model, confidence threshold, asosiasi, tracking, ROI, grid waktu, penutupan episode, dan deduplikasi yang sama</strong>. Perbedaan yang dibandingkan <em>hanya aturan pemicu</em>: satu slot negatif valid (A) vs temporal multi-slot (B). Konfigurasi dibekukan sebelum pengujian akhir.",
+    warn:"Jangan biarkan variabel lain berubah saat membandingkan A dan B.",
+    tip:"Isolasi variabel = kunci validitas perbandingan.",
+    src:"§3.4.2; §3.6.1"
+  },
+  {
+    type:"qa", cat:"Pengujian",
+    q:"Bagaimana ground truth ditetapkan tanpa mengikuti keputusan model?",
+    a:"Anotator <strong>secara independen</strong> menandai ID orang sebenarnya, ROI, dan status tiap APD per slot pada video simulasi. Mereka tidak memakai track_id prediksi. Dua penilai menilai subset terpisah; ketidaksepakatan ditinjau bersama. <em>Kesepakatan penilai (persen kesepakatan, Cohen's kappa bila memungkinkan) dilaporkan.</em>",
+    warn:"Jangan biarkan anotator melihat hasil model saat memberi ground truth.",
+    tip:"Ground truth harus dibuat sebelum model dijalankan pada test set.",
+    src:"§3.2.2; §3.6.1"
+  },
+  {
+    type:"qa", cat:"Pengujian",
+    q:"Kalau model memicu dua alarm untuk satu orang atau salah jenis APD, bagaimana?",
+    a:"Episode prediksi dipadankan <strong>satu-ke-satu</strong> dengan episode ground truth orang yang sama (pemetaan ID + tumpang tindih waktu). Prediksi tambahan untuk episode valid yang sudah cocok = <em>duplikasi + FP</em>. Episode valid tanpa pasangan = FN. Salah jenis tidak dihitung TP jenis tersebut; evaluasi per jenis dan exact match dipisah.",
+    warn:"Jangan hitung duplikasi sebagai TP hanya karena ada konfirmasi.",
+    tip:"Matching: 1-ke-1, IoU waktu, lalu cek jenis APD.",
+    src:"§3.6.1; §3.7.2"
+  },
+
+  // ══════════════ H. KOMUNIKASI ══════════════
+  {
+    type:"qa", cat:"Komunikasi",
+    q:"Mengapa panggilan telepon, bukan Telegram saja atau alarm lokal?",
+    a:"Panggilan berpotensi membuat penerima sadar peringatan <strong>tanpa membuka dasbor</strong>, tetapi juga bisa mengganggu atau tidak dijawab. Telegram pernah dipakai pada penelitian APD (Rijal et al., 2026) dan dapat konfirmasi eksplisit. Saya memilih pembanding ini agar dapat <em>mengukur proporsi konfirmasi, waktu, kegagalan, dan gangguan</em> pada skenario yang sama. Saya tidak berasumsi suara pasti lebih baik.",
+    warn:"Jangan bilang 'panggilan telepon pasti lebih baik dari Telegram'.",
+    tip:"Tekankan: ini komparasi empiris, bukan asumsi.",
+    src:"§2.4; §3.5–3.6.2"
+  },
+  {
+    type:"qa", cat:"Komunikasi",
+    q:"Panggilan terjawab berarti pesan diterima, bukan?",
+    a:"<strong>Tidak</strong>. Status 'answered' hanya informasi teknis — mesin penjawab atau orang lain bisa mengangkat. Karena itu saya mengusulkan <em>konfirmasi aktif</em>: tekan tombol 1 (DTMF) setelah pesan suara, atau tombol konfirmasi Telegram yang terkait event_id. Konfirmasi aktif menunjukkan tindakan penerimaan terukur, bukan bukti pemahaman atau tindakan korektif nyata.",
+    warn:"Jangan menyamakan 'answered' dengan 'pesan diterima manusia'.",
+    tip:"answered ≠ dikonfirmasi. Konfirmasi harus aktif (DTMF atau button).",
+    src:"§3.5; §3.6.2; slide 12"
+  },
+  {
+    type:"qa", cat:"Komunikasi",
+    q:"Bagaimana memastikan perbandingan panggilan dan Telegram adil?",
+    a:"Daftar event sintetis <strong>identik</strong>; isi pesan ekuivalen tanpa lampiran tambahan; satu kanal per percobaan. Peserta yang sama menerima kedua kanal; urutan <em>diacak dan diseimbangkan per partisipan</em>; jeda ditetapkan saat pilot. Perangkat, volume, notifikasi, koneksi, aktivitas ringan distandarkan. Retry dan fallback dinonaktifkan selama komparasi.",
+    warn:"Jangan biarkan perbedaan kondisi (volume beda, perangkat beda) merusak perbandingan.",
+    tip:"5 hal yang distandarkan: perangkat, volume, notifikasi, koneksi, aktivitas.",
+    src:"§3.5–3.6.2"
+  },
+  {
+    type:"qa", cat:"Komunikasi",
+    q:"Apakah Twilio pasti bisa menelepon nomor Indonesia?",
+    a:"Twilio adalah <strong>kandidat, bukan layanan yang sudah terbukti</strong>. Saya perlu memeriksa rute +62, akun, nomor, tarif, status callback, dan konfirmasi keypad melalui <em>pilot pada nomor berizin</em>. Jika tidak layak, provider atau gateway lain yang memenuhi fungsi dapat dipertimbangkan. Simulator berguna untuk integrasi awal, tetapi bukan bukti panggilan riil.",
+    warn:"Jangan bilang 'Twilio pasti bisa'. Ini masih asumsi yang perlu dibuktikan.",
+    tip:"Urutan cek: rute +62 → akun → tarif → callback → DTMF → pilot.",
+    src:"§2.4; §3.5; §3.8; slide 12"
+  },
+
+  // ══════════════ I. METRIK & ANALISIS ══════════════
+  {
+    type:"qa", cat:"Metrik",
+    q:"Mengapa tidak cukup accuracy atau mAP 90%?",
+    a:"mAP mengukur kualitas <strong>deteksi kotak objek</strong>, bukan apakah episode ketidaklengkapan terbentuk benar atau peringatan diterima. Kelas tidak seimbang juga membuat accuracy kurang informatif. Saya memisahkan: (1) precision/recall/mAP objek & status, (2) precision/recall peristiwa, alarm palsu/jam, duplikasi, latensi, (3) proporsi & waktu konfirmasi kanal. <em>Setiap level punya definisi TP/FP/FN sendiri.</em>",
+    warn:"Jangan bilang '90% mAP berarti sistem sudah bagus'.",
+    tip:"3 level evaluasi: objek → peristiwa → komunikasi. Masing-masing terpisah.",
+    src:"§3.7, Tabel 3.7–3.9"
+  },
+  {
+    type:"qa", cat:"Metrik",
+    q:"Dari mana target 85%, 90%, 3 detik, 2 alarm/jam, 60 detik berasal?",
+    a:"Sasaran <strong>rancangan awal untuk menilai prototipe</strong>, bukan ambang yang sudah dibuktikan atau standar hukum K3. Target: status precision/recall ≥85%, coverage ≥90%; peristiwa precision ≥90%, recall ≥85%, median latensi ≤3 detik, ≤2 alarm palsu/jam (sesi patuh); komunikasi konfirmasi ≥90% dalam 60 detik. <em>Ditinjau pembimbing sebelum test. Jika tidak tercapai, dilaporkan apa adanya.</em>",
+    warn:"Jangan bilang target ini dari standar K3 atau regulasi tertentu.",
+    tip:"Kata kunci: 'sasaran rancangan', 'ditinjau pembimbing', 'dilaporkan apa adanya'.",
+    src:"§3.7; slide 14"
+  },
+  {
+    type:"qa", cat:"Metrik",
+    q:"Jika B menurunkan alarm palsu tapi recall turun dari 90% jadi 82%, apakah B berhasil?",
+    a:"<strong>Belum memenuhi target</strong>. Penurunan 8 poin melebihi batas maksimal 5 poin; recall 82% juga di bawah target absolut 85%. Pengurangan alarm tidak cukup jika terlalu banyak kejadian terlewat. B juga harus menekan duplikasi dan menambah median latensi maksimal 2 detik dibanding A. <em>Ini evaluasi hipotetis, bukan hasil eksperimen.</em>",
+    warn:"Jangan bilang 'B berhasil karena alarm palsu turun' tanpa cek recall.",
+    tip:"Kriteria relatif B: alarm↓, duplikasi↓, recall turun ≤5pp, latensi tambah ≤2 detik.",
+    src:"§3.7.2; contoh ilustratif"
+  },
+
+  // ══════════════ J. PERTANYAAN JEBAKAN ══════════════
+  {
+    type:"qa", cat:"Jebakan",
+    q:"Jika Telegram lebih cepat, semua target gagal, atau B tidak lebih baik dari A — apakah skripsi Anda gagal?",
+    a:"<strong>Tidak otomatis</strong>. Tujuan adalah mengevaluasi dan menjawab pertanyaan komparatif, bukan membuktikan metode pilihan menang. Jika hasil tidak mendukung, saya melaporkan pembanding, metrik, kegagalan, trade-off, dan analisis kondisi kesalahan. <em>Parameter tidak diubah setelah melihat hasil test untuk memperindah angka.</em>",
+    warn:"Jangan bilang 'skripsi saya pasti berhasil'. Jangan ubah threshold setelah melihat hasil.",
+    tip:"Kekuatan skripsi ada pada kejujuran pelaporan, bukan pada hasil yang bagus.",
+    src:"§3.7.2–3.7.3"
+  },
+  {
+    type:"qa", cat:"Jebakan",
+    q:"Kalau jaringan putus, kamera mati, atau satu pelanggaran memicu panggilan berkali-kali?",
+    a:"Arsitektur <strong>memisahkan analitik video dan komunikasi</strong> melalui log dan antrean lokal. Gangguan kamera/model ditampilkan sebagai gangguan, bukan 'semua patuh'. Peristiwa aktif tidak memicu panggilan baru — deduplikasi dan log status mengendalikan duplikasi. Kegagalan jaringan, callback berulang, timeout, dan pemulihan diuji sebagai <em>skenario integrasi terpisah</em>.",
+    warn:"Jangan bilang 'tidak mungkin terjadi'. Semua kasus failure harus dicatat.",
+    tip:"Kata kunci: 'log lokal', 'deduplikasi', 'skenario integrasi terpisah'.",
+    src:"§3.3.2; §3.4.2; §3.5; Tabel 3.6"
+  },
+  {
+    type:"qa", cat:"Jebakan",
+    q:"Bagaimana kalau penguji meminta bukti prototipe sudah bekerja hari ini?",
+    a:"Saya menunjukkan proposal, diagram, protokol, sumber data kandidat, dan rancangan pengujian yang <strong>benar-benar tersedia saat ini</strong>. Jika belum ada hasil pilot atau pelatihan, saya menyatakannya belum dilakukan. Bukti berikutnya: audit dataset, rekaman simulasi berizin, konfigurasi model, log peristiwa, dan uji kanal nyata. <em>Tidak mengganti hasil aktual dengan diagram atau mockup.</em>",
+    warn:"Jangan pura-pura sudah ada yang belum ada. Jangan tampilkan mockup sebagai hasil nyata.",
+    tip:"Jujur + tunjukkan rencana yang jelas = lebih baik dari hasil palsu.",
+    src:"§3.1–3.8"
+  },
+  {
+    type:"qa", cat:"Jebakan",
+    q:"Apakah solusi ini siap dipasang di proyek konstruksi atau dapat mengurangi kecelakaan?",
+    a:"<strong>Belum</strong>. Pengujian terbatas pada simulasi kampus, 1 kamera, 2 APD, respons mahasiswa. Saya hanya dapat menyimpulkan performa pada kondisi eksperimen yang diuji. Penerapan nyata memerlukan kajian risiko, validasi lingkungan proyek, pengawasan manusia, reliabilitas, privasi, dan biaya operasional. <em>Itu di luar cakupan penelitian ini.</em>",
+    warn:"Jangan over-claim bahwa sistem siap produksi atau mengurangi kecelakaan.",
+    tip:"Kata kunci: 'terbatas pada simulasi', 'validasi lanjutan diperlukan'.",
+    src:"§1.4–1.5; §2.6; §3.8"
+  },
+
+  // ══════════════ KONSEP TEKNIS ══════════════
+  {
+    type:"concept", cat:"Konsep",
+    q:"Apa itu Metode A vs Metode B?",
+    a:"<strong>Metode A (per-frame)</strong>: konfirmasi dari 1 slot negatif valid → cepat tapi rawan alarm palsu. <strong>Metode B (temporal)</strong>: jendela bergulir max 2 detik, 5 slot terjadwal, kriteria n≥5, m≥5, m/n≥60%, v/m≥80%, slot terakhir negatif → lebih stabil, tapi ada latensi tambah. Keduanya pakai detektor, tracking, ROI, dan grid waktu yang sama.",
+    tip:"Visualisasikan: A = satu frame cukup. B = perlu bukti beberapa frame.",
+    src:"§3.4.2"
+  },
+  {
+    type:"concept", cat:"Konsep",
+    q:"Apa itu Track ID dan mengapa bisa berubah?",
+    a:"<strong>Track ID</strong> adalah identitas sementara yang diberikan ByteTrack kepada setiap objek yang dilacak antar-frame. Bisa berubah jika terjadi <em>oklusi</em> (objek tertutup) atau keluar dari pandangan kamera lalu masuk kembali. Ini bukan identitas personal — tidak ada nama, wajah, atau data pribadi.",
+    tip:"Pergantian ID = potensi duplikasi episode. Harus dicatat sebagai limitasi.",
+    src:"§2.3; §3.4.1"
+  },
+  {
+    type:"concept", cat:"Konsep",
+    q:"Apa itu ROI (Region of Interest) dalam sistem ini?",
+    a:"ROI adalah <strong>batas analisis komputasional</strong> pada frame kamera — area yang dianggap zona akses konstruksi. Pemeran di luar ROI tidak memicu peringatan. Pemeran yang terpotong saat melintasi batas ROI diberi status <em>belum dapat dinilai</em> sampai cukup terlihat. ROI tidak mengendalikan akses fisik.",
+    tip:"ROI = zona virtual di dalam gambar, bukan pagar nyata.",
+    src:"§3.3.1"
+  },
+  {
+    type:"concept", cat:"Konsep",
+    q:"Apa beda 'tidak dapat dinilai' vs 'tidak memakai APD'?",
+    a:"<strong>Tidak memakai APD</strong>: ada bukti negatif yang jelas — kepala terlihat tanpa helm, torso terlihat tanpa rompi. <strong>Tidak dapat dinilai</strong>: bukti visual tidak cukup — tertutup, blur, posisi ambigu. <em>Ketidakhadiran kotak APD bukan bukti tidak memakai.</em> Status ini mencegah alarm dari ketidakpastian visual.",
+    tip:"Ini fondasi kebenaran sistem — salah mengartikan ini = sistem alarm salah.",
+    src:"§3.2.1; §3.4.1"
+  },
+  {
+    type:"concept", cat:"Konsep",
+    q:"Apa itu transfer learning dan konfigurasi awal YOLO11n?",
+    a:"<strong>Transfer learning</strong>: memakai bobot pretrained lalu menyesuaikan dengan kelas APD penelitian. Konfigurasi awal: input 640×640px, max 100 epoch, early stopping dari validasi, batch sesuai memori. <em>Ini kandidat, bukan parameter optimal</em> — disetel di validasi, dikunci sebelum test.",
+    tip:"Kata kunci: 'disetel di validasi', 'dikunci sebelum test'.",
+    src:"§3.4.1"
+  },
+  {
+    type:"concept", cat:"Konsep",
+    q:"Apa beda precision, recall, dan F1 pada level OBJEK vs level PERISTIWA?",
+    a:"<strong>Level objek</strong>: TP = kotak prediksi cocok dengan kotak anotasi (IoU≥0.5). <strong>Level peristiwa</strong>: TP = episode prediksi cocok dengan episode ground truth (orang sama, tumpang tindih waktu, jenis APD benar). <em>mAP objek bagus tidak otomatis berarti peristiwa bagus</em> — bisa deteksi objek benar tapi episode salah.",
+    tip:"3 level evaluasi: (1) objek, (2) status per orang, (3) episode/peristiwa.",
+    src:"§3.7"
+  },
+  {
+    type:"concept", cat:"Konsep",
+    q:"Apa itu alarm palsu per jam (False Alarm Rate)?",
+    a:"Jumlah <strong>FP episode (termasuk duplikasi)</strong> dibagi jam paparan ROI yang dapat dinilai. Sesi patuh dilaporkan terpisah. Target: ≤2 alarm palsu/jam pada sesi patuh terkontrol. <em>Beban semua alarm termasuk alarm pendek dan duplikasi juga dilaporkan</em> agar tidak menyembunyikan interupsi.",
+    tip:"FP ≠ hanya salah deteksi. Duplikasi juga FP.",
+    src:"§3.7.2, Tabel 3.8"
+  },
+  {
+    type:"concept", cat:"Konsep",
+    q:"Apa itu exact match dalam evaluasi jenis APD?",
+    a:"<strong>Exact match</strong>: himpunan jenis APD pada konfirmasi pertama prediksi <em>sama persis</em> dengan status negatif valid pada episode ground truth. Jika model memicu 'helm tidak ada' padahal ground truth 'rompi tidak ada' → bukan TP jenis tersebut. Evaluasi per jenis dan exact match dilaporkan terpisah.",
+    tip:"Exact match lebih ketat dari sekedar 'ada peristiwa yang cocok'.",
+    src:"§3.6.1; §3.7.2"
+  },
+  {
+    type:"concept", cat:"Konsep",
+    q:"Apa itu konfirmasi aktif dan mengapa berbeda dari pesan terkirim?",
+    a:"<strong>Konfirmasi aktif</strong>: tindakan nyata penerima — tekan tombol 1 (DTMF) pada panggilan, atau tekan tombol pada Telegram yang terhubung event_id. <strong>Pesan terkirim / panggilan terjawab</strong>: status teknis saja — mesin penjawab bisa menjawab. <em>Konfirmasi aktif ≠ pemahaman pesan ≠ tindakan korektif ≠ keselamatan terjamin.</em>",
+    tip:"4 level berbeda: queued → sent → answered → acknowledged. Yang diukur: acknowledged.",
+    src:"§3.5; §3.6.2"
+  },
+  {
+    type:"concept", cat:"Konsep",
+    q:"Apa itu hierarki pengendalian (hierarchy of controls) dan posisi APD di sana?",
+    a:"Urutan: <strong>Eliminasi → Substitusi → Pengendalian Teknis → Administratif → APD</strong>. APD adalah lapisan <em>terakhir</em> (NIOSH, 2024). Sistem monitoring kamera termasuk pengendalian administratif/monitoring. Ini bukan pengendalian bahaya pada sumbernya. Helm dan rompi dipilih karena fungsi perlindungan dan keterlihatan, serta dapat diamati kamera.",
+    tip:"APD = lapisan terakhir. Monitoring = administratif. Jangan balik urutannya.",
+    src:"§2.1"
+  },
+  {
+    type:"concept", cat:"Konsep",
+    q:"Apa itu data leakage dan bagaimana mencegahnya?",
+    a:"<strong>Data leakage</strong>: informasi dari test set 'bocor' ke training sehingga hasil evaluasi terlalu optimis. Pencegahan: pembagian berdasarkan kelompok sumber (bukan acak frame), rekaman kampus dipisah per partisipan/sesi, augmentasi hanya di train, manifest + seed disimpan, duplikasi diperiksa sebelum split dibekukan.",
+    tip:"Leakage paling umum: frame dari video yang sama masuk train dan test.",
+    src:"§3.2.2"
+  },
+  {
+    type:"concept", cat:"Konsep",
+    q:"Apa itu CHVG dan SH17? Perbedaan utamanya?",
+    a:"<strong>CHVG</strong>: 1.699 citra, 8 kelas, domain konstruksi, CC BY 4.0, disimpan di Figshare (Ferdous & Ahsan, 2022) — kandidat utama. <strong>SH17</strong>: 8.099 citra, 17 kelas, domain industri manufaktur, CC BY-NC-SA 4.0 (Ahmad & Rahimi, 2025) — opsi tambahan setelah audit. Keduanya tidak punya kelas negatif eksplisit (torso_no_vest) yang siap pakai.",
+    tip:"CC BY = boleh komersial. CC BY-NC-SA = tidak boleh komersial, harus share-alike.",
+    src:"§3.2.1"
+  },
+  {
+    type:"concept", cat:"Konsep",
+    q:"Apa itu ByteTrack dan mengapa dipilih?",
+    a:"<strong>ByteTrack</strong> (Zhang et al., 2022): algoritma multi-object tracking yang mengasosiasikan deteksi pada setiap frame, termasuk deteksi dengan confidence rendah, untuk mengurangi fragmentasi trek. Menghasilkan track_id sementara untuk melacak objek yang sama antar-frame. Dipilih sebagai kandidat — keputusan final mengikuti bimbingan dan ketersediaan perangkat.",
+    tip:"ByteTrack bukan identifikasi personal — hanya ID sementara per sesi.",
+    src:"§2.3; §3.4.1"
+  },
+  {
+    type:"concept", cat:"Konsep",
+    q:"Apa itu mAP@0.50 vs mAP@0.50:0.95?",
+    a:"<strong>mAP@0.50</strong>: rata-rata AP semua kelas pada IoU threshold 0.5 — deteksi dianggap benar jika overlap ≥50%. <strong>mAP@0.50:0.95</strong>: rata-rata AP di berbagai threshold (0.50, 0.55, ..., 0.95) — lebih ketat, standar COCO. <em>mAP bukan persentase kepatuhan pekerja</em> — hanya kualitas deteksi kotak.",
+    tip:"mAP@0.50:0.95 lebih ketat dari mAP@0.50. Keduanya ukuran kualitas bounding box.",
+    src:"§3.7.1, Tabel 3.7"
+  },
+  {
+    type:"concept", cat:"Konsep",
+    q:"Apa itu IoU (Intersection over Union)?",
+    a:"<strong>IoU</strong> = luas irisan dua kotak / luas gabungan dua kotak. Dipakai untuk menentukan apakah prediksi 'cocok' dengan anotasi. IoU ≥ 0.5 biasanya dianggap deteksi valid. Digunakan juga untuk matching episode prediksi dengan ground truth (tumpang tindih waktu minimal 1 slot).",
+    tip:"IoU = seberapa besar dua kotak tumpang tindih, dari 0 (tidak ada) sampai 1 (persis sama).",
+    src:"§3.7.1"
+  },
+  {
+    type:"concept", cat:"Konsep",
+    q:"Apa batasan utama penelitian ini yang harus selalu disebutkan?",
+    a:"1. Hanya simulasi kampus — tidak di proyek aktif. 2. Satu kamera, satu ROI, dua APD. 3. Partisipan mahasiswa — bukan petugas K3 profesional. 4. Tidak ada identifikasi wajah atau nama pekerja. 5. Tidak membuktikan penurunan kecelakaan atau efektivitas penerapan nyata. 6. Parameter disetel dari validasi, bukan standar industri.",
+    warn:"Jangan lupa sebutkan batasan saat menjawab pertanyaan apapun tentang kegunaan sistem.",
+    tip:"6 batasan ini harus hafal — penguji sering menguji ini.",
+    src:"§1.4"
+  },
+];
+
+// ── State ──────────────────────────────────────────────────────────────────────
+let deck=[], filtered=[], idx=0, shown=false;
+let counts={p:0,h:0,b:0};
+let activeFilter='ALL';
+let activeMode='qa';
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function buildFilters(){
+  const cats=[...new Set(filtered.map(c=>c.cat))];
+  const bar=document.getElementById('filter-bar');
+  bar.innerHTML='';
+  ['ALL',...cats].forEach(c=>{
+    const b=document.createElement('button');
+    b.className='fb'+(c==='ALL'?' on':'');
+    b.textContent=c==='ALL'?'Semua':c;
+    b.onclick=()=>setFilter(c,b);
+    bar.appendChild(b);
+  });
+}
+
+function setFilter(cat,btn){
+  activeFilter=cat;
+  document.querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  const base = activeMode==='qa'
+    ? ALL_CARDS.filter(c=>c.type==='qa')
+    : ALL_CARDS.filter(c=>c.type==='concept');
+  filtered = cat==='ALL' ? base : base.filter(c=>c.cat===cat);
+  deck=shuffle([...filtered]);
+  idx=0;shown=false;counts={p:0,h:0,b:0};
+  updateCounts();renderCard();
+}
+
+function updateCounts(){
+  document.getElementById('cnt-p').textContent=counts.p;
+  document.getElementById('cnt-h').textContent=counts.h;
+  document.getElementById('cnt-b').textContent=counts.b;
+  const done=counts.p+counts.h+counts.b;
+  const total=deck.length;
+  document.getElementById('ctr-txt').textContent=(idx<total?(idx+1):total)+' / '+total;
+  document.getElementById('pl-done').textContent=done+' selesai';
+  document.getElementById('pl-left').textContent=(total-done)+' sisa';
+  document.getElementById('pbar').style.width=(total?Math.round(done/total*100):0)+'%';
+  document.getElementById('cur-cat').textContent=activeFilter==='ALL'?'ALL':activeFilter;
+  document.getElementById('sub-info').textContent='Yanuar · '+total+' kartu · '+(activeMode==='qa'?'Tanya Jawab':'Konsep Teknis');
+}
+
+function renderCard(){
+  const area=document.getElementById('card-area');
+  const btnRow=document.getElementById('btn-row');
+  if(idx>=deck.length){btnRow.style.display='none';area.innerHTML=renderResult();return;}
+  const c=deck[idx];
+  shown=false;btnRow.style.display='none';
+  const isLong=c.q.length>80;
+  area.innerHTML=`
+  <div class="card" id="main-card" onclick="showAnswer()">
+    <div class="card-badges">
+      <span class="card-num">#${idx+1} / ${deck.length}</span>
+      <span class="cat-badge" style="background:#1e293b;color:#a5b4fc;border:1px solid #334155">${c.cat}</span>
+      ${c.type==='qa'?'<span class="cat-badge" style="background:#1a0a1a;color:#c084fc;border:1px solid #6b21a8">❓ Penguji</span>':'<span class="cat-badge" style="background:#0a1a0a;color:#4ade80;border:1px solid #166534">📖 Konsep</span>'}
+    </div>
+    <div class="${isLong?'q-text-sm':'q-text'}">${c.q}</div>
+    <div class="tap">👆 Tap untuk lihat jawaban</div>
+  </div>`;
+  updateCounts();
+}
+
+function showAnswer(){
+  if(shown)return;
+  shown=true;
+  const c=deck[idx];
+  const card=document.getElementById('main-card');
+  if(card){const tap=card.querySelector('.tap');if(tap)tap.remove();}
+  let warnHtml = c.warn ? `<div class="warn-box">⚠️ <strong>Jangan bilang:</strong> ${c.warn}</div>` : '';
+  let tipHtml = c.tip ? `<div class="tip-box">💡 <strong>Kunci:</strong> ${c.tip}</div>` : '';
+  if(card){
+    card.insertAdjacentHTML('beforeend',`
+      <div class="ans">
+        <div class="dl"></div>
+        <div class="atag">Jawaban</div>
+        <div class="ans-box">
+          <div class="ans-main">${c.a}</div>
+          ${warnHtml}
+          ${tipHtml}
+          ${c.src?`<div class="ans-src">📌 ${c.src}</div>`:''}
+        </div>
+      </div>`);
+  }
+  document.getElementById('btn-row').style.display='flex';
+}
+
+function rate(r){
+  counts[r]++;idx++;shown=false;
+  document.getElementById('btn-row').style.display='none';
+  renderCard();
+}
+
+function renderResult(){
+  const total=deck.length;
+  const pct=Math.round(counts.p/total*100);
+  return`<div class="res">
+    <div class="res-ico">${pct>=80?'🏆':pct>=60?'💪':'📚'}</div>
+    <div class="res-title">${pct>=80?'Siap Seminar!':pct>=60?'Sudah bagus, terus latihan!':'Pelajari lagi dulu...'}</div>
+    <div class="res-sub">Paham <strong>${counts.p}</strong> dari <strong>${total}</strong> pertanyaan (${pct}%).</div>
+    <div class="srow">
+      <div class="sbox sbp"><div class="sn">${counts.p}</div><div class="sl">✅ Paham</div></div>
+      <div class="sbox sbh"><div class="sn">${counts.h}</div><div class="sl">🔄 Review</div></div>
+      <div class="sbox sbb"><div class="sn">${counts.b}</div><div class="sl">❌ Belum</div></div>
+    </div>
+    <button class="retry-btn" onclick="retryAll()">🔄 Ulangi Semua</button>
+    <button class="next-btn" onclick="retryHard()">❌ Ulangi yang Belum</button>
+  </div>`;
+}
+
+function retryAll(){deck=shuffle([...filtered]);idx=0;shown=false;counts={p:0,h:0,b:0};updateCounts();renderCard();}
+function retryHard(){deck=shuffle(deck.length?deck:[...filtered]);idx=0;shown=false;counts={p:0,h:0,b:0};updateCounts();renderCard();}
+
+document.querySelectorAll('input[name="mode"]').forEach(r=>{
+  r.addEventListener('change',()=>{
+    activeMode=r.value;
+    activeFilter='ALL';
+    const base = activeMode==='qa'
+      ? ALL_CARDS.filter(c=>c.type==='qa')
+      : ALL_CARDS.filter(c=>c.type==='concept');
+    filtered=[...base];
+    deck=shuffle([...filtered]);idx=0;shown=false;counts={p:0,h:0,b:0};
+    buildFilters();updateCounts();renderCard();
+  });
+});
+
+// init
+activeMode='qa';
+filtered=ALL_CARDS.filter(c=>c.type==='qa');
+deck=shuffle([...filtered]);
+buildFilters();
+updateCounts();
+renderCard();
+</script>
+</body>
+</html>

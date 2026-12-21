@@ -49,6 +49,16 @@ const flashcards = [
   // MANDARIN
   // ══════════════════════════════════════════
   {
+    id: 'SEMPRO1',
+    category: 'Skripsi',
+    categoryColor: '#0f172a', categoryTextColor: '#a5b4fc',
+    icon: '🎓',
+    title: 'Seminar Proposal — Latihan Menjawab',
+    kartu: 40,
+    level: '40 Pertanyaan Penguji · 15 Konsep Teknis · Dark Mode',
+    route: '/game/yanuar-sempro',
+  },
+  {
     id: 'ASE1',
     category: 'English',
     categoryColor: '#fef3e2', categoryTextColor: '#b45309',
