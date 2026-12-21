@@ -51,6 +51,7 @@ function App() {
       <Route path="/game/satish-kinship" element={<GamePage file="flashcard_lengkap_intact/satish_kinship.html" title="Satish — 親屬稱謂 Kinship Unit" />} />
       <Route path="/game/satish-english" element={<GamePage file="flashcard_lengkap_intact/satish_english.html" title="Satish — English Vocabulary" />} />
       <Route path="/game/yanuar-sempro" element={<GamePage file="flashcard_lengkap_intact/yanuar_sempro.html" title="Yanuar — Seminar Proposal APD" />} />
+      <Route path="/game/yanuar-istilah" element={<GamePage file="flashcard_lengkap_intact/yanuar_istilah.html" title="Yanuar — Istilah Skripsi APD" />} />
       <Route path="/game/convenience-store" element={<GamePage file="flashcard_lengkap_intact/convenience_store.html" title="便利商店 — Percakapan Kasir Taiwan" />} />
       <Route path="/game/nfu-group-chat" element={<GamePage file="flashcard_lengkap_intact/nfu_group_chat.html" title="NFU Internship Group Chat" />} />
       <Route path="/game/discourse-markers" element={<GamePage file="flashcard_lengkap_intact/discourse_markers.html" title="Discourse Markers — Kata Penghubung" />} />

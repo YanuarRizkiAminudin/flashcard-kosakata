@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yanuar — Istilah Skripsi APD</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#0f172a;font-family:"DM Sans",sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px 12px 40px;}
+#app{width:100%;max-width:580px;}
+h1{font-size:14px;font-weight:700;color:#e2e8f0;text-align:center;margin-bottom:3px;}
+.sub{font-size:11px;color:#475569;text-align:center;margin-bottom:10px;}
+.filters{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-bottom:8px;}
+.fb{padding:5px 12px;border-radius:99px;border:1px solid #334155;background:#1e293b;color:#64748b;font-size:11px;font-weight:600;cursor:pointer;transition:all .15s;}
+.fb:hover{border-color:#818cf8;color:#a5b4fc;}
+.fb.on{background:#4f46e5;color:#fff;border-color:#4f46e5;}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;}
+.badge{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:3px 11px;border-radius:99px;background:#1e293b;color:#818cf8;border:1px solid #334155;}
+.ctr{font-size:12px;color:#475569;}
+.pbar-bg{height:3px;background:#1e293b;border-radius:99px;margin-bottom:.4rem;}
+.pbar{height:3px;background:linear-gradient(90deg,#4f46e5,#06b6d4);border-radius:99px;transition:width .4s;}
+.plabels{display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:.6rem;}
+.pills{display:flex;gap:6px;margin-bottom:.7rem;}
+.pill{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;padding:5px 4px;border-radius:99px;border:1px solid;font-size:11px;font-weight:500;}
+.pl-p{background:#052e16;border-color:#166534;color:#4ade80;}
+.pl-h{background:#1c1917;border-color:#78350f;color:#fbbf24;}
+.pl-b{background:#1a0505;border-color:#7f1d1d;color:#f87171;}
+.dot{width:5px;height:5px;border-radius:50%;display:inline-block;}
+.dp{background:#4ade80;}.dh{background:#fbbf24;}.db{background:#f87171;}
+.card{background:#1e293b;border:1px solid #334155;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.5);min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem 1.4rem;margin-bottom:.8rem;cursor:pointer;position:relative;overflow:hidden;transition:transform .15s;}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#4f46e5,#06b6d4);}
+.card:hover{transform:translateY(-2px);}
+.card-badges{display:flex;gap:6px;margin-bottom:.7rem;flex-wrap:wrap;justify-content:center;}
+.card-num{font-size:10px;font-weight:600;color:#475569;background:#0f172a;border:1px solid #334155;border-radius:99px;padding:2px 8px;}
+.cat-b{font-size:10px;font-weight:700;border-radius:99px;padding:2px 10px;border:1px solid #334155;}
+.term{font-size:32px;font-weight:700;color:#e2e8f0;text-align:center;line-height:1.2;}
+.term-sm{font-size:22px;font-weight:700;color:#e2e8f0;text-align:center;line-height:1.3;}
+.tap{font-size:11px;color:#475569;margin-top:.8rem;text-align:center;}
+.ans{margin-top:.7rem;width:100%;animation:fup .2s ease;}
+@keyframes fup{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:translateY(0);}}
+.dl{width:30px;height:1px;background:#334155;margin:0 auto .5rem;}
+.ans-box{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:12px 14px;width:100%;}
+.def{font-size:14px;color:#cbd5e1;line-height:1.65;}
+.def strong{color:#a5b4fc;}
+.analogi{font-size:12px;color:#67e8f9;margin-top:7px;padding-top:7px;border-top:1px solid #1e293b;line-height:1.5;}
+.analogi::before{content:"💡 ";font-size:13px;}
+.btnrow{display:flex;gap:7px;margin-bottom:.7rem;}
+.cb{flex:1;padding:9px 4px;border-radius:12px;border:1.5px solid;font-family:"DM Sans",sans-serif;font-size:11px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:all .14s;}
+.cb-ico{font-size:15px;}.cb-sub{font-size:9px;opacity:.7;}
+.cb-p{background:#052e16;border-color:#166534;color:#4ade80;}
+.cb-h{background:#1c1917;border-color:#78350f;color:#fbbf24;}
+.cb-b{background:#1a0505;border-color:#7f1d1d;color:#f87171;}
+.res{text-align:center;padding:.8rem 0;}
+.res-ico{font-size:48px;margin-bottom:.6rem;}
+.res-title{font-size:18px;font-weight:700;color:#e2e8f0;margin-bottom:.3rem;}
+.res-sub{font-size:12px;color:#64748b;margin-bottom:1rem;line-height:1.6;}
+.srow{display:flex;gap:7px;margin-bottom:1rem;}
+.sbox{flex:1;padding:9px 4px;border-radius:12px;border:1px solid;text-align:center;}
+.sn{font-size:20px;font-weight:700;}.sl{font-size:10px;margin-top:2px;}
+.sbp{background:#052e16;border-color:#166534;color:#4ade80;}
+.sbh{background:#1c1917;border-color:#78350f;color:#fbbf24;}
+.sbb{background:#1a0505;border-color:#7f1d1d;color:#f87171;}
+.retry-btn,.next-btn{width:100%;padding:12px;border-radius:12px;border:none;font-family:"DM Sans",sans-serif;font-size:14px;font-weight:700;cursor:pointer;margin-bottom:7px;}
+.retry-btn{background:linear-gradient(135deg,#4f46e5,#06b6d4);color:#fff;}
+.next-btn{background:#1e293b;color:#94a3b8;border:1px solid #334155;}
+</style>
+</head>
+<body>
+<div id="app">
+  <h1>📚 Istilah Skripsi — APD Computer Vision</h1>
+  <p class="sub" id="sub-info">Yanuar · Istilah yang jarang dipahami mahasiswa baru</p>
+
+  <div class="filters" id="filter-bar"></div>
+
+  <div class="topbar">
+    <span class="badge" id="cur-cat">ALL</span>
+    <span class="ctr" id="ctr-txt">1 / 1</span>
+  </div>
+  <div class="pbar-bg"><div class="pbar" id="pbar" style="width:0%"></div></div>
+  <div class="plabels"><span id="pl-done">0 done</span><span id="pl-left">0 left</span></div>
+  <div class="pills">
+    <div class="pill pl-p"><span class="dot dp"></span><span id="cnt-p">0</span> Ngerti</div>
+    <div class="pill pl-h"><span class="dot dh"></span><span id="cnt-h">0</span> Review</div>
+    <div class="pill pl-b"><span class="dot db"></span><span id="cnt-b">0</span> Belum</div>
+  </div>
+
+  <div id="card-area"></div>
+
+  <div class="btnrow" id="btn-row" style="display:none">
+    <button class="cb cb-p" onclick="rate('p')"><span class="cb-ico">✅</span><span>Ngerti</span><span class="cb-sub">Paham</span></button>
+    <button class="cb cb-h" onclick="rate('h')"><span class="cb-ico">🔄</span><span>Review</span><span class="cb-sub">Kurang yakin</span></button>
+    <button class="cb cb-b" onclick="rate('b')"><span class="cb-ico">❌</span><span>Belum</span><span class="cb-sub">Bingung</span></button>
+  </div>
+</div>
+
+<script>
+const ALL = [
+
+  // ══════ COMPUTER VISION ══════
+  {t:"Computer Vision",cat:"CV",
+   d:"Bidang ilmu komputer yang mengajarkan mesin <strong>melihat dan memahami gambar/video</strong> seperti manusia.",
+   a:"Seperti mata manusia, tapi diprogram. Kamera = mata, algoritma = otak yang mengenali objek."},
+
+  {t:"Object Detection",cat:"CV",
+   d:"Tugas menemukan objek dalam gambar: <strong>di mana posisinya (bounding box) dan apa kelasnya</strong>.",
+   a:"Berbeda dari klasifikasi (hanya 'apa ini?') — deteksi juga jawab 'di mana?' dan bisa deteksi banyak objek sekaligus."},
+
+  {t:"Bounding Box",cat:"CV",
+   d:"Kotak persegi panjang yang <strong>mengelilingi objek</strong> hasil deteksi. Dinyatakan sebagai koordinat (x, y, lebar, tinggi).",
+   a:"Bayangkan kotak merah yang kamu gambar mengelilingi orang di foto — itulah bounding box."},
+
+  {t:"Confidence Score",cat:"CV",
+   d:"Nilai 0–1 yang menunjukkan <strong>seberapa yakin model</strong> bahwa prediksinya benar.",
+   a:"Seperti persentase keyakinan: 0.95 = 'saya 95% yakin ini helm', 0.3 = 'saya kurang yakin'."},
+
+  {t:"Confidence Threshold",cat:"CV",
+   d:"Batas nilai confidence — prediksi <strong>di bawah batas ini diabaikan</strong>, di atas batas diterima.",
+   a:"Seperti nilai minimum ujian. Kalau threshold 0.5, prediksi dengan confidence 0.4 dibuang."},
+
+  {t:"YOLO (You Only Look Once)",cat:"CV",
+   d:"Keluarga model deteksi objek yang <strong>sangat cepat</strong> karena memproses seluruh gambar sekaligus dalam satu kali inferensi.",
+   a:"Kebanyakan model lihat gambar berkali-kali. YOLO cukup sekali lihat — makanya namanya 'You Only Look Once'."},
+
+  {t:"YOLO11n",cat:"CV",
+   d:"Varian YOLO11 yang paling <strong>ringan dan kecil</strong> ('n' = nano). Cocok untuk laptop/PC tanpa GPU besar.",
+   a:"Seperti motor matic vs mobil sport — lebih kecil, lebih hemat, cukup untuk keperluan sehari-hari."},
+
+  {t:"Transfer Learning",cat:"CV",
+   d:"Memakai <strong>bobot/pengetahuan model yang sudah dilatih sebelumnya</strong> (pretrained) lalu disesuaikan untuk tugas baru.",
+   a:"Seperti chef profesional belajar masak masakan baru — tidak mulai dari nol, tinggal penyesuaian."},
+
+  {t:"Pretrained Weights",cat:"CV",
+   d:"Parameter model yang sudah dilatih pada <strong>dataset besar sebelumnya</strong> (misalnya ImageNet atau COCO).",
+   a:"Seperti otak yang sudah belajar banyak hal sebelumnya — saat belajar hal baru, lebih cepat."},
+
+  {t:"Inferensi",cat:"CV",
+   d:"Proses <strong>menjalankan model</strong> pada data baru untuk menghasilkan prediksi. Berbeda dari training (melatih).",
+   a:"Training = belajar. Inferensi = ujian. Kamu ingin inferensi yang cepat saat sistem jalan real-time."},
+
+  {t:"Epoch",cat:"CV",
+   d:"Satu kali model <strong>melihat seluruh data training</strong> dari awal sampai akhir.",
+   a:"Kalau punya 1000 gambar, 1 epoch = model melihat 1000 gambar itu. 100 epoch = diulang 100 kali."},
+
+  {t:"Early Stopping",cat:"CV",
+   d:"Menghentikan training lebih awal ketika <strong>performa di validation set tidak lagi membaik</strong>, mencegah overfitting.",
+   a:"Seperti berhenti belajar kalau nilai ujian latihan sudah tidak naik — daripada malah hapal soal, bukan konsep."},
+
+  {t:"Overfitting",cat:"CV",
+   d:"Model terlalu <strong>hafal data training</strong> sehingga performa di data baru (test) jelek.",
+   a:"Seperti mahasiswa yang hafal soal latihan tapi gagal saat soal ujian sedikit berbeda."},
+
+  {t:"Augmentasi Data",cat:"CV",
+   d:"Memperbanyak data training dengan <strong>memodifikasi gambar</strong> (flip, rotasi, brightness, dll) tanpa menambah foto baru.",
+   a:"Seperti memotret benda dari berbagai sudut — model jadi lebih kenal objek dari banyak posisi."},
+
+  {t:"IoU (Intersection over Union)",cat:"CV",
+   d:"Ukuran <strong>seberapa besar dua bounding box tumpang tindih</strong>. Rumus: luas irisan ÷ luas gabungan. Nilai 0–1.",
+   a:"IoU 1.0 = kotak prediksi persis sama dengan kotak ground truth. IoU 0 = tidak ada tumpang tindih sama sekali."},
+
+  {t:"mAP (mean Average Precision)",cat:"CV",
+   d:"Rata-rata AP (Area under Precision-Recall curve) untuk <strong>semua kelas</strong>. Ukuran kualitas deteksi objek secara keseluruhan.",
+   a:"Bukan persentase kepatuhan pekerja! Hanya ukuran seberapa bagus model mendeteksi kotak objek."},
+
+  {t:"AP (Average Precision)",cat:"CV",
+   d:"Luas area di bawah <strong>kurva Precision-Recall</strong> untuk satu kelas tertentu.",
+   a:"Semakin tinggi AP, semakin bagus model mendeteksi kelas itu di berbagai threshold confidence."},
+
+  {t:"Precision-Recall Curve",cat:"CV",
+   d:"Grafik yang menunjukkan trade-off antara <strong>precision dan recall</strong> saat threshold confidence diubah-ubah.",
+   a:"Kalau threshold dinaikkan: precision naik tapi recall turun. Kalau diturunkan: kebalikannya."},
+
+  {t:"Resolution Input (640×640)",cat:"CV",
+   d:"Ukuran gambar yang dimasukkan ke model. <strong>640×640 piksel</strong> adalah ukuran standar YOLO yang menyeimbangkan akurasi dan kecepatan.",
+   a:"Gambar asli dari kamera bisa 1920×1080, tapi sebelum masuk model di-resize dulu ke 640×640."},
+
+  // ══════ TRACKING ══════
+  {t:"Multi-Object Tracking",cat:"Tracking",
+   d:"Melacak <strong>beberapa objek sekaligus</strong> antar-frame video — memberikan setiap objek ID yang konsisten.",
+   a:"Seperti mengikuti banyak orang di video — pastikan 'orang A' di frame 1 tetap dikenal sebagai 'orang A' di frame 10."},
+
+  {t:"ByteTrack",cat:"Tracking",
+   d:"Algoritma tracking yang mengasosiasikan deteksi antar-frame, termasuk deteksi <strong>confidence rendah</strong>, untuk mengurangi putusnya trek.",
+   a:"Kebanyakan tracker buang deteksi confidence rendah. ByteTrack tetap memakainya secara hati-hati — jadi objek tidak mudah hilang."},
+
+  {t:"Track ID",cat:"Tracking",
+   d:"Nomor <strong>identitas sementara</strong> yang diberikan tracker kepada setiap objek selama dilacak. Bukan nama, bukan identitas personal.",
+   a:"Seperti nomor antrian — orang yang sama bisa dapat nomor berbeda kalau sempat keluar dan masuk lagi."},
+
+  {t:"Fragmentasi Trek",cat:"Tracking",
+   d:"Satu orang yang sama <strong>mendapat beberapa Track ID berbeda</strong> karena terputus saat oklusi atau keluar frame.",
+   a:"Seperti nametag yang ganti-ganti. Ini masalah — sistem bisa anggap satu orang sebagai dua orang berbeda."},
+
+  {t:"Oklusi",cat:"Tracking",
+   d:"Objek yang <strong>tertutup/terhalang</strong> oleh objek lain atau batas frame sehingga tidak bisa diamati.",
+   a:"Orang berdiri di belakang tiang = oklusi. Status APD-nya tidak bisa dinilai saat itu."},
+
+  {t:"Association (Asosiasi)",cat:"Tracking",
+   d:"Proses menghubungkan deteksi di frame baru dengan <strong>trek yang sudah ada</strong> dari frame sebelumnya.",
+   a:"Tracker melihat deteksi baru dan bertanya: 'Ini orang yang sama dengan yang di frame sebelumnya, atau orang baru?'"},
+
+  {t:"Hungarian Algorithm",cat:"Tracking",
+   d:"Algoritma optimasi untuk <strong>mencocokkan prediksi dengan ground truth</strong> secara one-to-one (satu-ke-satu) dengan biaya minimal.",
+   a:"Seperti menjodohkan penari dengan pasangannya — setiap prediksi cocok dengan tepat satu anotasi, tidak ada yang dobel."},
+
+  // ══════ EVALUASI ══════
+  {t:"Precision",cat:"Evaluasi",
+   d:"Dari semua yang diprediksi positif, <strong>berapa persen yang benar-benar positif</strong>. TP ÷ (TP + FP).",
+   a:"Precision tinggi = sedikit alarm palsu. 'Kalau saya bilang ada pelanggaran, saya biasanya benar.'"},
+
+  {t:"Recall",cat:"Evaluasi",
+   d:"Dari semua yang seharusnya terdeteksi (positif), <strong>berapa persen yang berhasil ditemukan</strong>. TP ÷ (TP + FN).",
+   a:"Recall tinggi = sedikit kejadian yang terlewat. 'Kalau ada pelanggaran, saya biasanya berhasil menemukan.'"},
+
+  {t:"F1-Score",cat:"Evaluasi",
+   d:"Rata-rata harmonik precision dan recall. Berguna saat <strong>kelas tidak seimbang</strong> (imbalanced class).",
+   a:"F1 = 2 × (P × R) ÷ (P + R). Tinggi hanya kalau keduanya tinggi — tidak bisa tinggi F1 kalau salah satu jelek."},
+
+  {t:"True Positive (TP)",cat:"Evaluasi",
+   d:"Prediksi positif yang <strong>memang benar</strong>. Model bilang ada pelanggaran, dan memang ada.",
+   a:"Model deteksi helm tidak dipakai, ground truth juga bilang tidak dipakai = TP."},
+
+  {t:"False Positive (FP)",cat:"Evaluasi",
+   d:"Prediksi positif yang <strong>salah</strong> — alarm palsu. Model bilang ada pelanggaran, padahal tidak.",
+   a:"Model deteksi helm tidak dipakai, padahal helm dipakai = FP = alarm palsu."},
+
+  {t:"False Negative (FN)",cat:"Evaluasi",
+   d:"Prediksi negatif yang <strong>salah</strong> — kejadian terlewat. Ada pelanggaran tapi model tidak mendeteksi.",
+   a:"Ada orang tanpa helm tapi model tidak memperingatkan = FN = kejadian terlewat."},
+
+  {t:"True Negative (TN)",cat:"Evaluasi",
+   d:"Prediksi negatif yang <strong>benar</strong>. Model tidak alarm, dan memang tidak ada pelanggaran.",
+   a:"Semua APD lengkap, model diam = TN. Ini yang diharapkan saat sesi patuh."},
+
+  {t:"Alarm Palsu (False Alarm)",cat:"Evaluasi",
+   d:"Peringatan yang dikirim padahal <strong>tidak ada pelanggaran sesungguhnya</strong>. Menyebabkan interupsi sia-sia.",
+   a:"Seperti alarm kebakaran berbunyi saat tidak ada api. Kalau terlalu sering, orang mulai mengabaikannya."},
+
+  {t:"Coverage",cat:"Evaluasi",
+   d:"Proporsi observasi yang <strong>bisa dinilai sistem</strong> (tidak 'tidak dapat dinilai'). Coverage ≥90% ditargetkan.",
+   a:"Kalau 100 slot, 10 tidak bisa dinilai = coverage 90%. Makin tinggi coverage, makin sering sistem bisa memberi keputusan."},
+
+  {t:"Latensi Deteksi",cat:"Evaluasi",
+   d:"Waktu dari <strong>mulai episode pelanggaran</strong> sampai sistem mengonfirmasi peristiwa. Diukur dalam detik.",
+   a:"Targetnya ≤3 detik. Kalau 10 detik baru alarm, sudah terlambat untuk konstruksi."},
+
+  {t:"Duplikasi Peristiwa",cat:"Evaluasi",
+   d:"Satu kejadian pelanggaran menghasilkan <strong>lebih dari satu peringatan</strong> — peringatan berulang untuk episode yang sama.",
+   a:"Seperti kamu kirim pesan WhatsApp 3 kali untuk hal yang sama. Ini masalah kalau terjadi pada alarm."},
+
+  {t:"Ground Truth",cat:"Evaluasi",
+   d:"<strong>Label yang dianggap benar</strong> sebagai acuan evaluasi — dibuat oleh manusia secara independen dari prediksi model.",
+   a:"Jawaban kunci ujian. Model dibandingkan dengan ini untuk tahu seberapa benar prediksinya."},
+
+  {t:"Inter-Rater Agreement",cat:"Evaluasi",
+   d:"Tingkat <strong>kesepakatan antara dua atau lebih penilai</strong> yang memberi label secara terpisah. Diukur dengan Cohen's Kappa.",
+   a:"Kalau dua orang menonton video yang sama dan 95% setuju status APD-nya, agreement 95%."},
+
+  {t:"Cohen's Kappa",cat:"Evaluasi",
+   d:"Statistik untuk mengukur inter-rater agreement yang <strong>mengoreksi kebetulan</strong>. Nilai 0–1, makin tinggi makin sepakat.",
+   a:"Berbeda dari persen kesepakatan biasa — kappa memperhitungkan kemungkinan sepakat secara kebetulan."},
+
+  {t:"Confusion Matrix",cat:"Evaluasi",
+   d:"Tabel yang menampilkan <strong>TP, FP, FN, TN</strong> untuk setiap kelas — membantu lihat di mana model sering salah.",
+   a:"Seperti rapor detail — tidak hanya nilai akhir, tapi kamu bagus di mana dan jelek di mana."},
+
+  // ══════ DATA ══════
+  {t:"Dataset",cat:"Data",
+   d:"Kumpulan data (gambar + label) yang digunakan untuk <strong>melatih, memvalidasi, dan menguji</strong> model.",
+   a:"Tanpa dataset, model tidak bisa belajar. Kualitas dataset sangat menentukan kualitas model."},
+
+  {t:"Anotasi",cat:"Data",
+   d:"Proses <strong>memberi label pada data</strong> — menggambar bounding box dan menentukan kelas setiap objek di gambar.",
+   a:"Kalau punya 1000 foto, anotasi = gambar kotak di setiap helm, rompi, dan orang di setiap foto. Sangat melelahkan."},
+
+  {t:"Train / Val / Test Split",cat:"Data",
+   d:"Pembagian dataset menjadi 3 bagian: <strong>training</strong> (melatih), <strong>validation</strong> (menyetel parameter), <strong>test</strong> (evaluasi final).",
+   a:"Target 70:15:15. Test set TIDAK BOLEH dilihat sampai evaluasi akhir — seperti soal ujian yang disegel."},
+
+  {t:"Data Leakage",cat:"Data",
+   d:"Informasi dari <strong>test set bocor ke training</strong> — menyebabkan model terlihat bagus di evaluasi tapi sebenarnya tidak.",
+   a:"Kalau frame dari video yang sama masuk train dan test, model 'menghafal' video itu. Hasilnya palsu."},
+
+  {t:"Group-Based Split",cat:"Data",
+   d:"Pembagian data berdasarkan <strong>kelompok sumber</strong> (per video/partisipan), bukan per frame secara acak.",
+   a:"Semua frame dari video A masuk train, semua dari video B masuk test. Mencegah data leakage."},
+
+  {t:"Imbalanced Class",cat:"Data",
+   d:"Jumlah sampel antar kelas <strong>tidak seimbang</strong> — satu kelas jauh lebih banyak dari yang lain.",
+   a:"Kalau 90% gambar helm dipakai dan 10% tanpa helm, model cenderung selalu prediksi 'dipakai' dan tetap akurasi 90%."},
+
+  {t:"CHVG Dataset",cat:"Data",
+   d:"Dataset 1.699 citra, 8 kelas, domain konstruksi. Lisensi <strong>CC BY 4.0</strong> (boleh dipakai bebas dengan atribusi). Kandidat utama.",
+   a:"CC BY = boleh digunakan, dimodifikasi, termasuk komersial — asal cantumkan sumber aslinya."},
+
+  {t:"SH17 Dataset",cat:"Data",
+   d:"Dataset 8.099 citra, 17 kelas, domain industri/manufaktur. Lisensi <strong>CC BY-NC-SA 4.0</strong>. Kandidat tambahan.",
+   a:"CC BY-NC-SA = boleh dipakai tapi TIDAK untuk komersial, dan harus share dengan lisensi yang sama."},
+
+  {t:"Manifest Dataset",cat:"Data",
+   d:"Daftar file dataset beserta metadata: <strong>ID, versi, lisensi, hash, subset, asal</strong>. Disimpan agar bisa direproduksi.",
+   a:"Seperti daftar isi perpustakaan — tahu buku mana masuk rak training, mana masuk rak test."},
+
+  // ══════ SISTEM ══════
+  {t:"Region of Interest (ROI)",cat:"Sistem",
+   d:"Area <strong>batas analisis virtual</strong> pada frame kamera. Hanya objek di dalam ROI yang dievaluasi.",
+   a:"Bayangkan kotak zona di dalam gambar kamera. Orang di luar kotak = diabaikan sistem."},
+
+  {t:"Frame",cat:"Sistem",
+   d:"Satu <strong>gambar tunggal</strong> dari video. Video = kumpulan banyak frame yang diputar cepat.",
+   a:"Video 30fps = 30 frame per detik = 30 foto per detik yang dianalisis model."},
+
+  {t:"FPS (Frames Per Second)",cat:"Sistem",
+   d:"Jumlah frame yang diproses model <strong>per detik</strong>. Menentukan seberapa real-time sistem bekerja.",
+   a:"30 FPS = sistem menganalisis 30 foto per detik. Kalau terlalu lambat (5 FPS), sistem tertinggal dari video asli."},
+
+  {t:"Slot Waktu",cat:"Sistem",
+   d:"Interval waktu tetap (0,2 detik) untuk <strong>mengevaluasi status APD</strong>. Dalam penelitian ini: 5 slot per detik.",
+   a:"Seperti memotret orang setiap 0,2 detik untuk diperiksa APD-nya. Jadi 5 foto per detik."},
+
+  {t:"Episode / Peristiwa",cat:"Sistem",
+   d:"Satu <strong>kejadian ketidaklengkapan APD</strong> yang terkonfirmasi untuk satu orang, dari awal terdeteksi sampai ditutup.",
+   a:"Berbeda dari frame atau slot — episode bisa berlangsung beberapa detik untuk satu orang tertentu."},
+
+  {t:"Jendela Bergulir (Sliding Window)",cat:"Sistem",
+   d:"Jendela waktu yang <strong>bergeser maju</strong> setiap slot baru. Metode B menggunakan jendela maksimal 2 detik.",
+   a:"Seperti melihat 10 foto terakhir terus menerus — setiap detik baru, foto paling lama dibuang dan foto baru masuk."},
+
+  {t:"Event ID",cat:"Sistem",
+   d:"Nomor <strong>identitas unik</strong> setiap peristiwa yang terkonfirmasi. Dipakai untuk menghubungkan log dengan konfirmasi.",
+   a:"Seperti nomor struk belanja — setiap kejadian punya nomor sendiri agar tidak tertukar saat dilacak."},
+
+  {t:"Queue / Antrean",cat:"Sistem",
+   d:"Daftar peristiwa yang <strong>menunggu untuk dikirim</strong>. Memisahkan analitik video dari pengiriman peringatan.",
+   a:"Seperti antrean di kasir — video terus dianalisis, pesan peringatan menunggu giliran dikirim."},
+
+  {t:"Log Lokal",cat:"Sistem",
+   d:"Penyimpanan data peristiwa <strong>di perangkat sendiri</strong>, terpisah dari jaringan. Tidak hilang kalau internet mati.",
+   a:"Seperti catatan di buku fisik — walau sinyal hilang, catatannya tetap ada."},
+
+  {t:"Dasbor",cat:"Sistem",
+   d:"Antarmuka visual yang menampilkan <strong>status sistem secara real-time</strong>: video, daftar kejadian, status peringatan.",
+   a:"Seperti panel instrumen mobil — tidak mengendalikan mesin, tapi menampilkan semua informasi penting."},
+
+  {t:"DTMF (Dual-Tone Multi-Frequency)",cat:"Sistem",
+   d:"Sinyal nada yang dikirim saat <strong>menekan tombol di telepon</strong>. Dipakai sebagai konfirmasi aktif pada panggilan.",
+   a:"Saat rekaman suara bilang 'tekan 1 untuk konfirmasi' dan kamu tekan 1 — itulah DTMF."},
+
+  {t:"Callback",cat:"Sistem",
+   d:"Notifikasi otomatis dari layanan ke sistem kita saat <strong>status panggilan berubah</strong> (mulai, berdering, terjawab, gagal).",
+   a:"Twilio menelepon orang, lalu Twilio 'melaporkan balik' ke server kamu: 'panggilan terjawab jam 10:05'."},
+
+  {t:"API (Application Programming Interface)",cat:"Sistem",
+   d:"Cara dua aplikasi <strong>berkomunikasi dan bertukar data</strong>. Twilio dan Telegram punya API untuk dikirim pesan/panggilan.",
+   a:"Seperti menu restoran — kamu pesan (kirim request), dapur (server) proses, lalu hasilnya dikirim balik."},
+
+  // ══════ STATISTIK ══════
+  {t:"Hipotesis Null",cat:"Statistik",
+   d:"Asumsi awal bahwa <strong>tidak ada perbedaan</strong> antara dua metode yang dibandingkan.",
+   a:"H0: 'Metode A dan B menghasilkan recall yang sama.' Penelitian mencoba membuktikan atau menolak ini."},
+
+  {t:"Trade-off",cat:"Statistik",
+   d:"Pertukaran di mana <strong>meningkatkan satu hal menyebabkan hal lain memburuk</strong>.",
+   a:"Precision vs recall: kalau precision dinaikkan (lebih selektif), recall biasanya turun (lebih banyak terlewat)."},
+
+  {t:"Power Analysis",cat:"Statistik",
+   d:"Perhitungan <strong>berapa banyak sampel dibutuhkan</strong> agar eksperimen dapat mendeteksi perbedaan yang bermakna.",
+   a:"Seperti menghitung berapa koin yang harus dilempar untuk membuktikan suatu koin tidak adil."},
+
+  {t:"Deskriptif-Komparatif",cat:"Statistik",
+   d:"Analisis yang <strong>menggambarkan dan membandingkan</strong> dua kondisi tanpa mengklaim salah satu pasti lebih baik secara statistik.",
+   a:"'Metode A rata-rata 2.1 alarm/jam, metode B rata-rata 0.8 alarm/jam' — itu deskriptif-komparatif."},
+
+  {t:"Median vs Mean (Rata-rata)",cat:"Statistik",
+   d:"<strong>Median</strong> = nilai tengah (tidak terpengaruh outlier). <strong>Mean</strong> = rata-rata biasa (terpengaruh outlier).",
+   a:"Latensi diukur dengan median karena satu kasus lambat yang ekstrem tidak merusak gambaran keseluruhan."},
+
+  {t:"Persentil ke-95",cat:"Statistik",
+   d:"Nilai di mana <strong>95% data ada di bawahnya</strong>. Dipakai untuk menggambarkan skenario terburuk yang masih 'normal'.",
+   a:"Latensi P95 = 8 detik artinya 95% peristiwa selesai dalam 8 detik, hanya 5% yang lebih lama."},
+
+  // ══════ K3 ══════
+  {t:"APD (Alat Pelindung Diri)",cat:"K3",
+   d:"Perlengkapan yang melindungi pekerja dari bahaya di tempat kerja. Dalam penelitian ini: <strong>helm dan rompi visibilitas tinggi</strong>.",
+   a:"APD adalah lapisan perlindungan TERAKHIR dalam hierarki pengendalian — bukan solusi utama K3."},
+
+  {t:"Hierarki Pengendalian",cat:"K3",
+   d:"Urutan prioritas pengendalian bahaya: <strong>Eliminasi → Substitusi → Teknis → Administratif → APD</strong>.",
+   a:"APD paling bawah karena paling lemah — hanya melindungi orangnya, tidak menghilangkan bahaya."},
+
+  {t:"K3 (Keselamatan dan Kesehatan Kerja)",cat:"K3",
+   d:"Bidang yang mengatur <strong>pencegahan kecelakaan dan penyakit akibat kerja</strong> melalui berbagai pengendalian.",
+   a:"Sistem kamera APD ini hanya membantu monitoring visual — bukan menggantikan seluruh sistem K3."},
+
+  {t:"Rompi Visibilitas Tinggi",cat:"K3",
+   d:"Rompi berwarna cerah (oranye/kuning) dengan <strong>strip reflektif</strong> agar pekerja mudah terlihat, terutama di dekat kendaraan.",
+   a:"Bukan sembarang rompi — harus yang berstripe reflektif agar terlihat dari jauh dan saat cahaya rendah."},
+
+  {t:"Simulasi Terkontrol",cat:"K3",
+   d:"Pengujian dalam <strong>kondisi yang diatur dan aman</strong>, bukan di lingkungan nyata yang berbahaya.",
+   a:"Eksperimen ini di kampus dengan mahasiswa, bukan di proyek konstruksi aktif — semua skenario dibuat aman."},
+
+  {t:"Research Gap",cat:"Akademik",
+   d:"<strong>Celah dalam literatur</strong> — pertanyaan yang belum dijawab atau kombinasi yang belum pernah dievaluasi sebelumnya.",
+   a:"Bukan berarti belum ada yang pakai YOLO atau Telegram. Tapi belum ada yang bandingan keduanya di kondisi identik dengan konfirmasi aktif."},
+
+  {t:"Kontribusi Empiris",cat:"Akademik",
+   d:"Kontribusi berupa <strong>hasil pengukuran nyata</strong> dari eksperimen, bukan teori atau algoritma baru.",
+   a:"'Saya mengukur dan melaporkan bahwa B lebih baik dari A dalam kondisi X' = kontribusi empiris."},
+
+  {t:"Replikasi",cat:"Akademik",
+   d:"Kemampuan peneliti lain untuk <strong>mengulang eksperimen</strong> yang sama dan mendapat hasil serupa.",
+   a:"Makanya konfigurasi, seed, manifest data, dan parameter harus disimpan dan dilaporkan dengan detail."},
+
+  {t:"Protokol Penelitian",cat:"Akademik",
+   d:"Dokumen yang menentukan <strong>semua prosedur penelitian secara rinci sebelum eksperimen dimulai</strong>.",
+   a:"Seperti resep masak yang ditulis sebelum mulai memasak — tidak boleh diubah saat sudah masak."},
+
+  {t:"Dikunci (Frozen/Lock)",cat:"Akademik",
+   d:"Parameter, konfigurasi, atau protokol yang <strong>tidak boleh diubah</strong> setelah tahap validasi selesai.",
+   a:"Kalau parameter disetel di validasi lalu dipakai di test — itu adil. Kalau diubah setelah lihat hasil test — itu curang."},
+
+];
+
+// ── State ──────────────────────────────────────────────────────────────────────
+let deck=[], filtered=[], idx=0, shown=false;
+let counts={p:0,h:0,b:0};
+let activeFilter='ALL';
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function buildFilters(){
+  const cats=[...new Set(ALL.map(c=>c.cat))];
+  const bar=document.getElementById('filter-bar');
+  bar.innerHTML='';
+  ['ALL',...cats].forEach(c=>{
+    const b=document.createElement('button');
+    b.className='fb'+(c==='ALL'?' on':'');
+    b.textContent=c==='ALL'?'Semua':c;
+    b.onclick=()=>setFilter(c,b);
+    bar.appendChild(b);
+  });
+}
+
+function setFilter(cat,btn){
+  activeFilter=cat;
+  document.querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  filtered=cat==='ALL'?[...ALL]:ALL.filter(c=>c.cat===cat);
+  deck=shuffle([...filtered]);
+  idx=0;shown=false;counts={p:0,h:0,b:0};
+  updateCounts();renderCard();
+}
+
+function updateCounts(){
+  document.getElementById('cnt-p').textContent=counts.p;
+  document.getElementById('cnt-h').textContent=counts.h;
+  document.getElementById('cnt-b').textContent=counts.b;
+  const done=counts.p+counts.h+counts.b;
+  const total=deck.length;
+  document.getElementById('ctr-txt').textContent=(idx<total?(idx+1):total)+' / '+total;
+  document.getElementById('pl-done').textContent=done+' paham';
+  document.getElementById('pl-left').textContent=(total-done)+' sisa';
+  document.getElementById('pbar').style.width=(total?Math.round(done/total*100):0)+'%';
+  document.getElementById('cur-cat').textContent=activeFilter==='ALL'?'ALL':activeFilter;
+  document.getElementById('sub-info').textContent='Yanuar · '+total+' istilah · '+activeFilter;
+}
+
+function renderCard(){
+  const area=document.getElementById('card-area');
+  const btnRow=document.getElementById('btn-row');
+  if(idx>=deck.length){btnRow.style.display='none';area.innerHTML=renderResult();return;}
+  const c=deck[idx];
+  shown=false;btnRow.style.display='none';
+  const isLong=c.t.length>18;
+  const catColors={
+    'CV':'#1e3a5f','Tracking':'#1a2e1a','Evaluasi':'#2d1a1a','Data':'#1a1a2d',
+    'Sistem':'#1a2d2d','Statistik':'#2d2d1a','K3':'#2d1a2d','Akademik':'#1a2a1a'
+  };
+  const catTextColors={
+    'CV':'#7dd3fc','Tracking':'#86efac','Evaluasi':'#fca5a5','Data':'#c4b5fd',
+    'Sistem':'#67e8f9','Statistik':'#fde68a','K3':'#f9a8d4','Akademik':'#a3e635'
+  };
+  area.innerHTML=`
+  <div class="card" id="main-card" onclick="showAnswer()">
+    <div class="card-badges">
+      <span class="card-num">#${idx+1} / ${deck.length}</span>
+      <span class="cat-b" style="background:${catColors[c.cat]||'#1e293b'};color:${catTextColors[c.cat]||'#a5b4fc'}">${c.cat}</span>
+    </div>
+    <div class="${isLong?'term-sm':'term'}">${c.t}</div>
+    <div class="tap">👆 Tap untuk lihat definisi</div>
+  </div>`;
+  updateCounts();
+}
+
+function showAnswer(){
+  if(shown)return;
+  shown=true;
+  const c=deck[idx];
+  const card=document.getElementById('main-card');
+  if(card){const tap=card.querySelector('.tap');if(tap)tap.remove();}
+  if(card){
+    card.insertAdjacentHTML('beforeend',`
+      <div class="ans">
+        <div class="dl"></div>
+        <div class="ans-box">
+          <div class="def">${c.d}</div>
+          ${c.a?`<div class="analogi">${c.a}</div>`:''}
+        </div>
+      </div>`);
+  }
+  document.getElementById('btn-row').style.display='flex';
+}
+
+function rate(r){
+  counts[r]++;idx++;shown=false;
+  document.getElementById('btn-row').style.display='none';
+  renderCard();
+}
+
+function renderResult(){
+  const total=deck.length;
+  const pct=Math.round(counts.p/total*100);
+  return`<div class="res">
+    <div class="res-ico">${pct>=80?'🏆':pct>=60?'💪':'📚'}</div>
+    <div class="res-title">${pct>=80?'Siap Sempro!':pct>=60?'Sudah bagus!':'Masih perlu belajar'}</div>
+    <div class="res-sub">Paham <strong>${counts.p}</strong> dari <strong>${total}</strong> istilah (${pct}%).</div>
+    <div class="srow">
+      <div class="sbox sbp"><div class="sn">${counts.p}</div><div class="sl">✅ Ngerti</div></div>
+      <div class="sbox sbh"><div class="sn">${counts.h}</div><div class="sl">🔄 Review</div></div>
+      <div class="sbox sbb"><div class="sn">${counts.b}</div><div class="sl">❌ Belum</div></div>
+    </div>
+    <button class="retry-btn" onclick="retryAll()">🔄 Ulangi Semua</button>
+    <button class="next-btn" onclick="retryHard()">❌ Ulangi yang Belum Ngerti</button>
+  </div>`;
+}
+
+function retryAll(){deck=shuffle([...filtered]);idx=0;shown=false;counts={p:0,h:0,b:0};updateCounts();renderCard();}
+function retryHard(){deck=shuffle(deck.length?deck:[...filtered]);idx=0;shown=false;counts={p:0,h:0,b:0};updateCounts();renderCard();}
+
+buildFilters();
+filtered=[...ALL];
+deck=shuffle([...filtered]);
+updateCounts();
+renderCard();
+</script>
+</body>
+</html>
