@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yanuar — Glosarium Skripsi Bag. 2</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#0f172a;font-family:"DM Sans",sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px 12px 40px;}
+#app{width:100%;max-width:580px;}
+h1{font-size:14px;font-weight:700;color:#e2e8f0;text-align:center;margin-bottom:3px;}
+.sub{font-size:11px;color:#475569;text-align:center;margin-bottom:10px;}
+.filters{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-bottom:8px;}
+.fb{padding:5px 11px;border-radius:99px;border:1px solid #334155;background:#1e293b;color:#64748b;font-size:11px;font-weight:600;cursor:pointer;transition:all .15s;}
+.fb:hover{border-color:#818cf8;color:#a5b4fc;}
+.fb.on{background:#4f46e5;color:#fff;border-color:#4f46e5;}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;}
+.badge{font-size:11px;font-weight:700;padding:3px 11px;border-radius:99px;background:#1e293b;color:#818cf8;border:1px solid #334155;}
+.ctr{font-size:12px;color:#475569;}
+.pbar-bg{height:3px;background:#1e293b;border-radius:99px;margin-bottom:.4rem;}
+.pbar{height:3px;background:linear-gradient(90deg,#4f46e5,#06b6d4);border-radius:99px;transition:width .4s;}
+.plabels{display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:.6rem;}
+.pills{display:flex;gap:6px;margin-bottom:.7rem;}
+.pill{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;padding:5px 4px;border-radius:99px;border:1px solid;font-size:11px;font-weight:500;}
+.pl-p{background:#052e16;border-color:#166534;color:#4ade80;}
+.pl-h{background:#1c1917;border-color:#78350f;color:#fbbf24;}
+.pl-b{background:#1a0505;border-color:#7f1d1d;color:#f87171;}
+.dot{width:5px;height:5px;border-radius:50%;display:inline-block;}
+.dp{background:#4ade80;}.dh{background:#fbbf24;}.db{background:#f87171;}
+.card{background:#1e293b;border:1px solid #334155;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.5);min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.4rem 1.4rem;margin-bottom:.8rem;cursor:pointer;position:relative;overflow:hidden;transition:transform .15s;}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--acc,linear-gradient(90deg,#4f46e5,#06b6d4));}
+.card:hover{transform:translateY(-2px);}
+.card-badges{display:flex;gap:6px;margin-bottom:.7rem;flex-wrap:wrap;justify-content:center;}
+.card-num{font-size:10px;font-weight:600;color:#475569;background:#0f172a;border:1px solid #334155;border-radius:99px;padding:2px 8px;}
+.cat-b{font-size:10px;font-weight:700;border-radius:99px;padding:2px 10px;border:1px solid;}
+.term{font-size:34px;font-weight:700;color:#e2e8f0;text-align:center;line-height:1.2;}
+.term-sm{font-size:22px;font-weight:700;color:#e2e8f0;text-align:center;line-height:1.3;}
+.term-xs{font-size:16px;font-weight:700;color:#e2e8f0;text-align:center;line-height:1.4;}
+.tap{font-size:11px;color:#475569;margin-top:.8rem;text-align:center;}
+.ans{margin-top:.7rem;width:100%;animation:fup .2s ease;}
+@keyframes fup{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:translateY(0);}}
+.dl{width:30px;height:1px;background:#334155;margin:0 auto .5rem;}
+.ans-box{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:12px 14px;width:100%;}
+.def{font-size:15px;font-weight:600;color:#cbd5e1;line-height:1.6;text-align:center;}
+.extra{font-size:12px;color:#94a3b8;margin-top:7px;text-align:center;line-height:1.5;border-top:1px solid #1e293b;padding-top:7px;}
+.btnrow{display:flex;gap:7px;margin-bottom:.7rem;}
+.cb{flex:1;padding:9px 4px;border-radius:12px;border:1.5px solid;font-family:"DM Sans",sans-serif;font-size:11px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:all .14s;}
+.cb-ico{font-size:15px;}.cb-sub{font-size:9px;opacity:.7;}
+.cb-p{background:#052e16;border-color:#166534;color:#4ade80;}
+.cb-h{background:#1c1917;border-color:#78350f;color:#fbbf24;}
+.cb-b{background:#1a0505;border-color:#7f1d1d;color:#f87171;}
+.res{text-align:center;padding:.8rem 0;}
+.res-ico{font-size:48px;margin-bottom:.6rem;}
+.res-title{font-size:18px;font-weight:700;color:#e2e8f0;margin-bottom:.3rem;}
+.res-sub{font-size:12px;color:#64748b;margin-bottom:1rem;line-height:1.6;}
+.srow{display:flex;gap:7px;margin-bottom:1rem;}
+.sbox{flex:1;padding:9px 4px;border-radius:12px;border:1px solid;text-align:center;}
+.sn{font-size:20px;font-weight:700;}.sl{font-size:10px;margin-top:2px;}
+.sbp{background:#052e16;border-color:#166534;color:#4ade80;}
+.sbh{background:#1c1917;border-color:#78350f;color:#fbbf24;}
+.sbb{background:#1a0505;border-color:#7f1d1d;color:#f87171;}
+.retry-btn,.next-btn{width:100%;padding:12px;border-radius:12px;border:none;font-family:"DM Sans",sans-serif;font-size:14px;font-weight:700;cursor:pointer;margin-bottom:7px;}
+.retry-btn{background:linear-gradient(135deg,#4f46e5,#06b6d4);color:#fff;}
+.next-btn{background:#1e293b;color:#94a3b8;border:1px solid #334155;}
+</style>
+</head>
+<body>
+<div id="app">
+  <h1>📖 Glosarium Skripsi — Bag. 2</h1>
+  <p class="sub" id="sub-info">Yanuar · Bimbingan · Kualitas · Literatur · Statistik · Teknis · Manajemen</p>
+  <div class="filters" id="filter-bar"></div>
+  <div class="topbar">
+    <span class="badge" id="cur-cat">ALL</span>
+    <span class="ctr" id="ctr-txt">1 / 1</span>
+  </div>
+  <div class="pbar-bg"><div class="pbar" id="pbar" style="width:0%"></div></div>
+  <div class="plabels"><span id="pl-done">0 paham</span><span id="pl-left">0 sisa</span></div>
+  <div class="pills">
+    <div class="pill pl-p"><span class="dot dp"></span><span id="cnt-p">0</span> Ngerti</div>
+    <div class="pill pl-h"><span class="dot dh"></span><span id="cnt-h">0</span> Review</div>
+    <div class="pill pl-b"><span class="dot db"></span><span id="cnt-b">0</span> Belum</div>
+  </div>
+  <div id="card-area"></div>
+  <div class="btnrow" id="btn-row" style="display:none">
+    <button class="cb cb-p" onclick="rate('p')"><span class="cb-ico">✅</span><span>Ngerti</span><span class="cb-sub">Paham</span></button>
+    <button class="cb cb-h" onclick="rate('h')"><span class="cb-ico">🔄</span><span>Review</span><span class="cb-sub">Kurang yakin</span></button>
+    <button class="cb cb-b" onclick="rate('b')"><span class="cb-ico">❌</span><span>Belum</span><span class="cb-sub">Bingung</span></button>
+  </div>
+</div>
+<script>
+const CAT_STYLE = {
+  "Bimbingan":  {bg:"#1a1a2a", tx:"#c4b5fd", acc:"#7c3aed,#a855f7"},
+  "Kualitas":   {bg:"#0a2a1a", tx:"#6ee7b7", acc:"#059669,#10b981"},
+  "Literatur":  {bg:"#0a1a2a", tx:"#7dd3fc", acc:"#0369a1,#06b6d4"},
+  "Statistik":  {bg:"#2a1a0a", tx:"#fde68a", acc:"#b45309,#f59e0b"},
+  "Teknis":     {bg:"#1a0a2a", tx:"#f9a8d4", acc:"#9d174d,#ec4899"},
+  "Manajemen":  {bg:"#0a1a1a", tx:"#67e8f9", acc:"#0e7490,#22d3ee"},
+};
+
+const ALL = [
+  // ══════ 8. BIMBINGAN & SEMINAR ══════
+  {t:"Minor",                cat:"Bimbingan", d:"Bersifat kecil, tidak memengaruhi substansi utama penelitian", x:"Revisi minor = perbaikan typo, kalimat, atau format"},
+  {t:"Mayor",                cat:"Bimbingan", d:"Bersifat besar, memengaruhi isi atau struktur penelitian secara signifikan", x:"Revisi mayor = ubah rumusan masalah, tambah eksperimen"},
+  {t:"Revisi Minor",         cat:"Bimbingan", d:"Perbaikan kecil tanpa mengubah inti penelitian", x:"Contoh: perbaiki ejaan, rapikan tabel, tambah keterangan gambar"},
+  {t:"Revisi Mayor",         cat:"Bimbingan", d:"Perbaikan besar yang memengaruhi substansi penelitian", x:"Contoh: ubah metode, tambah dataset, ubah tujuan penelitian"},
+  {t:"Substansi",            cat:"Bimbingan", d:"Isi utama dan esensi dari suatu karya atau argumen"},
+  {t:"Esensi",               cat:"Bimbingan", d:"Inti atau hal paling mendasar dari suatu hal"},
+  {t:"Koreksi",              cat:"Bimbingan", d:"Perbaikan terhadap kesalahan yang ditemukan"},
+  {t:"Revisi",               cat:"Bimbingan", d:"Perubahan yang dilakukan untuk memperbaiki suatu karya"},
+  {t:"Refinement",           cat:"Bimbingan", d:"Penyempurnaan detail agar lebih tepat dan berkualitas"},
+  {t:"Kelayakan",            cat:"Bimbingan", d:"Tingkat kepantasan suatu hal untuk diterima atau dilanjutkan"},
+  {t:"Kelayakan Bersyarat",  cat:"Bimbingan", d:"Dinyatakan layak setelah memenuhi syarat yang ditetapkan penguji"},
+  {t:"Argumentasi",          cat:"Bimbingan", d:"Rangkaian alasan yang mendukung suatu pendapat atau keputusan"},
+  {t:"Rasional",             cat:"Bimbingan", d:"Masuk akal dan dapat dibenarkan secara logis"},
+  {t:"Logis",                cat:"Bimbingan", d:"Sesuai dengan penalaran yang runtut dan benar"},
+  {t:"Kontradiksi",          cat:"Bimbingan", d:"Pertentangan antara dua pernyataan yang tidak bisa keduanya benar"},
+  {t:"Inkonsistensi",        cat:"Bimbingan", d:"Ketidakkonsistenan — pernyataan atau data yang saling bertentangan dalam satu tulisan"},
+  {t:"Konsistensi",          cat:"Bimbingan", d:"Keselarasan yang tetap antarbagian tulisan atau data"},
+  {t:"Ambiguitas",           cat:"Bimbingan", d:"Makna yang tidak jelas atau bisa ditafsirkan lebih dari satu cara"},
+  {t:"Perspektif",           cat:"Bimbingan", d:"Sudut pandang tertentu dalam melihat suatu permasalahan"},
+  {t:"Interpretasi",         cat:"Bimbingan", d:"Penafsiran makna dari suatu data atau informasi"},
+  {t:"Klarifikasi",          cat:"Bimbingan", d:"Penjelasan untuk memperjelas sesuatu yang membingungkan"},
+  {t:"Konfirmasi",           cat:"Bimbingan", d:"Memastikan kebenaran suatu informasi atau keputusan"},
+  {t:"Implikasi",            cat:"Bimbingan", d:"Dampak atau konsekuensi yang mengikuti suatu keputusan atau temuan"},
+  {t:"Komprehensif",         cat:"Bimbingan", d:"Mencakup banyak aspek secara menyeluruh dan lengkap"},
+  {t:"Spesifik",             cat:"Bimbingan", d:"Bersifat khusus dan tidak umum — merujuk pada hal tertentu"},
+  {t:"Konkret",              cat:"Bimbingan", d:"Nyata, jelas, dan dapat dibuktikan"},
+  {t:"Abstrak",              cat:"Bimbingan", d:"Bersifat tidak konkret — gagasan atau konsep yang tidak langsung terlihat"},
+  {t:"Konseptual",           cat:"Bimbingan", d:"Berdasarkan konsep atau kerangka pemikiran"},
+  {t:"Teoretis",             cat:"Bimbingan", d:"Berdasarkan teori, belum tentu diterapkan secara langsung"},
+  {t:"Teknis",               cat:"Bimbingan", d:"Berkaitan dengan cara pelaksanaan dan implementasi"},
+  {t:"Praktis",              cat:"Bimbingan", d:"Berkaitan dengan penerapan langsung dalam situasi nyata"},
+  {t:"Administratif",        cat:"Bimbingan", d:"Berkaitan dengan prosedur dan aturan formal"},
+  {t:"Finalisasi",           cat:"Bimbingan", d:"Proses penyelesaian dan penetapan akhir"},
+  {t:"Rekomendasi",          cat:"Bimbingan", d:"Saran berdasarkan pertimbangan yang diberikan kepada peneliti"},
+  {t:"Prioritas",            cat:"Bimbingan", d:"Hal yang didahulukan karena lebih penting"},
+  {t:"Aspek",                cat:"Bimbingan", d:"Bagian atau sisi tertentu dari suatu hal yang diperhatikan"},
+  {t:"Konsekuensi",          cat:"Bimbingan", d:"Akibat yang harus diterima dari suatu keputusan atau tindakan"},
+
+  // ══════ 9. KUALITAS PENELITIAN ══════
+  {t:"Subjektif",             cat:"Kualitas", d:"Berdasarkan pendapat atau perasaan pribadi, bukan fakta"},
+  {t:"Objektif",              cat:"Kualitas", d:"Berdasarkan fakta yang dapat diverifikasi, bukan opini"},
+  {t:"Validitas",             cat:"Kualitas", d:"Tingkat ketepatan — apakah instrumen mengukur yang seharusnya diukur"},
+  {t:"Reliabilitas",          cat:"Kualitas", d:"Tingkat konsistensi — hasil yang sama jika diulang dalam kondisi serupa"},
+  {t:"Integritas",            cat:"Kualitas", d:"Kejujuran dan kepatuhan pada prinsip ilmiah dalam penelitian"},
+  {t:"Kredibilitas",          cat:"Kualitas", d:"Tingkat kepercayaan terhadap penelitian berdasarkan kualitas prosesnya"},
+  {t:"Akurasi",               cat:"Kualitas", d:"Tingkat ketepatan hasil terhadap nilai yang sesungguhnya"},
+  {t:"Presisi",               cat:"Kualitas", d:"Tingkat ketelitian dan kecermatan pengukuran"},
+  {t:"Terukur",               cat:"Kualitas", d:"Dapat diukur secara konkret dengan instrumen yang jelas"},
+  {t:"Sistematis",            cat:"Kualitas", d:"Mengikuti urutan dan prosedur yang teratur"},
+  {t:"Terstruktur",           cat:"Kualitas", d:"Memiliki susunan yang jelas dan rapi"},
+  {t:"Faktual",               cat:"Kualitas", d:"Berdasarkan kenyataan yang dapat dibuktikan"},
+  {t:"Kontekstual",           cat:"Kualitas", d:"Sesuai dan relevan dengan konteks penelitian"},
+  {t:"Transparansi",          cat:"Kualitas", d:"Keterbukaan informasi tentang proses dan hasil penelitian"},
+  {t:"Elaborasi",             cat:"Kualitas", d:"Penjelasan lebih terperinci untuk memperjelas suatu poin"},
+  {t:"Koherensi",             cat:"Kualitas", d:"Keterhubungan logis antarbagian sehingga tulisan mudah dipahami"},
+  {t:"Keselarasan",           cat:"Kualitas", d:"Kesesuaian antarbagian penelitian — tujuan, metode, dan hasil selaras"},
+  {t:"Keterlacakan",          cat:"Kualitas", d:"Kemudahan menelusuri sumber data, keputusan, atau proses kembali ke asalnya"},
+  {t:"Definisi Operasional",  cat:"Kualitas", d:"Definisi berdasarkan cara pengukuran konkret, bukan definisi kamus"},
+  {t:"Keterbatasan",          cat:"Kualitas", d:"Hal-hal yang membatasi cakupan atau kekuatan penelitian"},
+  {t:"Ruang Lingkup",         cat:"Kualitas", d:"Cakupan yang tercakup dan tidak tercakup dalam penelitian"},
+  {t:"Efektivitas",           cat:"Kualitas", d:"Tingkat tercapainya tujuan yang ditetapkan"},
+  {t:"Efisiensi",             cat:"Kualitas", d:"Penggunaan sumber daya secara hemat untuk mencapai hasil"},
+  {t:"Kriteria",              cat:"Kualitas", d:"Dasar atau standar yang digunakan untuk melakukan penilaian"},
+
+  // ══════ 10. KAJIAN LITERATUR ══════
+  {t:"Publikasi",           cat:"Literatur", d:"Karya ilmiah yang sudah diterbitkan dan dapat diakses publik"},
+  {t:"Jurnal Ilmiah",       cat:"Literatur", d:"Terbitan berkala yang memuat hasil penelitian yang sudah peer review"},
+  {t:"Prosiding",           cat:"Literatur", d:"Kumpulan makalah dari suatu konferensi ilmiah"},
+  {t:"DOI",                 cat:"Literatur", d:"Digital Object Identifier — identitas digital unik setiap publikasi ilmiah"},
+  {t:"Metadata",            cat:"Literatur", d:"Informasi tentang suatu data, bukan isi datanya sendiri"},
+  {t:"Indeksasi",           cat:"Literatur", d:"Pencatatan jurnal dalam basis data ilmiah seperti Scopus atau SINTA"},
+  {t:"SINTA",               cat:"Literatur", d:"Science and Technology Index — sistem indeks jurnal ilmiah Indonesia"},
+  {t:"Scopus",              cat:"Literatur", d:"Basis data publikasi ilmiah internasional yang bereputasi tinggi"},
+  {t:"Sumber Primer",       cat:"Literatur", d:"Sumber informasi asli — hasil penelitian langsung, bukan rangkuman orang lain"},
+  {t:"Sumber Sekunder",     cat:"Literatur", d:"Sumber yang membahas atau merangkum sumber primer"},
+  {t:"State of the Art",    cat:"Literatur", d:"Perkembangan penelitian terkini dalam suatu bidang"},
+  {t:"Tinjauan Sistematis", cat:"Literatur", d:"Kajian literatur menggunakan prosedur terstruktur dan kriteria seleksi yang jelas"},
+  {t:"Kerangka Konsep",     cat:"Literatur", d:"Gambaran hubungan antarkonsep utama dalam penelitian"},
+  {t:"Landasan Teori",      cat:"Literatur", d:"Teori-teori yang mendasari dan mendukung penelitian"},
+  {t:"Studi Terdahulu",     cat:"Literatur", d:"Penelitian sebelumnya yang relevan dan dijadikan rujukan"},
+  {t:"Matriks Literatur",   cat:"Literatur", d:"Tabel perbandingan yang merangkum penelitian-penelitian terdahulu"},
+  {t:"Bibliografi",         cat:"Literatur", d:"Daftar lengkap sumber rujukan yang digunakan"},
+  {t:"Mutakhir",            cat:"Literatur", d:"Terbaru — merujuk pada penelitian atau informasi yang paling baru"},
+  {t:"Reputasi",            cat:"Literatur", d:"Tingkat nama baik atau kredibilitas suatu jurnal atau lembaga"},
+  {t:"Peer Review",         cat:"Literatur", d:"Pemeriksaan karya ilmiah oleh pakar sejawat sebelum diterbitkan"},
+
+  // ══════ 11. STATISTIK & ANALISIS ══════
+  {t:"Absolut",              cat:"Statistik", d:"Nilai langsung tanpa pembanding — misalnya '5 alarm' bukan '50%'"},
+  {t:"Relatif",              cat:"Statistik", d:"Nilai berdasarkan perbandingan — misalnya '50% lebih rendah dari A'"},
+  {t:"Korelasi",             cat:"Statistik", d:"Hubungan antara dua variabel — satu berubah, yang lain cenderung berubah"},
+  {t:"Kausalitas",           cat:"Statistik", d:"Hubungan sebab-akibat yang terbukti — satu hal menyebabkan hal lain"},
+  {t:"Distribusi",           cat:"Statistik", d:"Sebaran nilai data dalam suatu kelompok"},
+  {t:"Margin of Error",      cat:"Statistik", d:"Batas ketidakpastian estimasi — seberapa besar kemungkinan salah"},
+  {t:"Deviasi",              cat:"Statistik", d:"Penyimpangan nilai dari acuan atau nilai rata-rata"},
+  {t:"Standar Deviasi",      cat:"Statistik", d:"Ukuran rata-rata penyebaran data dari nilai mean"},
+  {t:"Rerata",               cat:"Statistik", d:"Nilai rata-rata dari sekumpulan data"},
+  {t:"Frekuensi",            cat:"Statistik", d:"Jumlah kemunculan suatu nilai atau kejadian dalam data"},
+  {t:"Rasio",                cat:"Statistik", d:"Perbandingan dua nilai dalam bentuk pecahan"},
+  {t:"Agregasi",             cat:"Statistik", d:"Penggabungan sejumlah data menjadi satu nilai ringkasan"},
+  {t:"Normalisasi",          cat:"Statistik", d:"Penyesuaian skala data agar dapat dibandingkan secara adil"},
+  {t:"Ambang Batas",         cat:"Statistik", d:"Nilai batas yang menentukan apakah suatu keputusan diambil atau tidak"},
+  {t:"Inferensial",          cat:"Statistik", d:"Penarikan kesimpulan tentang populasi berdasarkan sampel"},
+  {t:"Deskriptif",           cat:"Statistik", d:"Menggambarkan data yang diperoleh tanpa menarik kesimpulan lebih luas"},
+  {t:"Deskriptif-Komparatif",cat:"Statistik", d:"Menggambarkan dan membandingkan hasil dua kondisi secara langsung"},
+  {t:"Stratifikasi",         cat:"Statistik", d:"Pengelompokan data berdasarkan kategori tertentu sebelum analisis"},
+  {t:"Variabilitas",         cat:"Statistik", d:"Tingkat keragaman nilai dalam sekumpulan data"},
+  {t:"Uji Berpasangan",      cat:"Statistik", d:"Pengujian statistik terhadap dua data dari subjek yang sama"},
+  {t:"Randomisasi",          cat:"Statistik", d:"Pengacakan untuk memastikan tidak ada pola sistematis yang bias"},
+  {t:"Interval Kepercayaan", cat:"Statistik", d:"Rentang estimasi yang dengan tingkat kepercayaan tertentu berisi nilai sebenarnya"},
+  {t:"Statistical Power",    cat:"Statistik", d:"Kemampuan uji statistik mendeteksi efek nyata jika memang ada"},
+  {t:"Superioritas",         cat:"Statistik", d:"Keunggulan yang terbukti secara statistik dibandingkan metode pembanding"},
+  {t:"Prevalensi",           cat:"Statistik", d:"Proporsi kejadian tertentu dalam suatu populasi pada waktu tertentu"},
+
+  // ══════ 12. TEKNIS TAMBAHAN ══════
+  {t:"Algoritma",         cat:"Teknis", d:"Urutan langkah yang terstruktur untuk menyelesaikan suatu masalah"},
+  {t:"Arsitektur Sistem", cat:"Teknis", d:"Susunan dan hubungan antarkomponen dalam suatu sistem"},
+  {t:"Konfigurasi",       cat:"Teknis", d:"Pengaturan nilai dan parameter sistem sebelum dijalankan"},
+  {t:"Spesifikasi",       cat:"Teknis", d:"Rincian karakteristik teknis yang harus dipenuhi sistem"},
+  {t:"Implementasi",      cat:"Teknis", d:"Proses penerapan desain menjadi sistem yang berjalan"},
+  {t:"Instalasi",         cat:"Teknis", d:"Proses pemasangan perangkat keras atau lunak"},
+  {t:"Deployment",        cat:"Teknis", d:"Penerapan sistem pada lingkungan penggunaan nyata"},
+  {t:"Komputasi",         cat:"Teknis", d:"Proses pengolahan informasi menggunakan komputer"},
+  {t:"Detektor",          cat:"Teknis", d:"Komponen sistem yang bertugas mendeteksi objek atau kejadian"},
+  {t:"Modul",             cat:"Teknis", d:"Bagian dari sistem yang memiliki fungsi tertentu dan dapat bekerja sendiri"},
+  {t:"Adaptasi",          cat:"Teknis", d:"Penyesuaian sistem atau model terhadap kondisi atau data baru"},
+  {t:"Optimasi",          cat:"Teknis", d:"Upaya memperbaiki performa sistem untuk mendapatkan hasil terbaik"},
+  {t:"Skalabilitas",      cat:"Teknis", d:"Kemampuan sistem menangani pertumbuhan beban tanpa degradasi"},
+  {t:"Fungsional",        cat:"Teknis", d:"Berkaitan dengan fungsi utama yang harus dapat dilakukan sistem"},
+  {t:"Nonfungsional",     cat:"Teknis", d:"Berkaitan dengan kualitas sistem: kecepatan, keamanan, keandalan"},
+  {t:"Anomali",           cat:"Teknis", d:"Kondisi yang menyimpang dari pola normal dan perlu dicatat"},
+  {t:"Diskret",           cat:"Teknis", d:"Berupa nilai-nilai terpisah, tidak kontinu — misalnya jumlah alarm"},
+  {t:"Kontinu",           cat:"Teknis", d:"Berlangsung atau berubah secara berkelanjutan tanpa jeda"},
+  {t:"Timestamp",         cat:"Teknis", d:"Penanda waktu yang dicatat secara otomatis saat suatu kejadian terjadi"},
+  {t:"Debugging",         cat:"Teknis", d:"Proses mencari dan memperbaiki kesalahan dalam kode program"},
+  {t:"Repository",        cat:"Teknis", d:"Tempat penyimpanan kode atau data yang terkelola dan dapat dilacak"},
+  {t:"Log",               cat:"Teknis", d:"Catatan otomatis aktivitas sistem yang berguna untuk analisis dan debugging"},
+  {t:"Mekanisme",         cat:"Teknis", d:"Cara suatu proses bekerja secara internal"},
+  {t:"Kondisi Ideal",     cat:"Teknis", d:"Keadaan terbaik yang diharapkan — jarang terjadi di dunia nyata"},
+  {t:"Fluktuasi",         cat:"Teknis", d:"Perubahan naik-turun yang tidak menentu pada suatu nilai"},
+
+  // ══════ 13. MANAJEMEN PENELITIAN ══════
+  {t:"Luaran",              cat:"Manajemen", d:"Hasil konkret yang ditargetkan dari suatu penelitian atau proyek"},
+  {t:"Deliverable",         cat:"Manajemen", d:"Hasil pekerjaan spesifik yang diserahkan kepada pembimbing atau penguji"},
+  {t:"Milestone",           cat:"Manajemen", d:"Tahapan pencapaian penting dalam jadwal penelitian"},
+  {t:"Timeline",            cat:"Manajemen", d:"Urutan jadwal kegiatan beserta tenggat waktunya"},
+  {t:"Versioning",          cat:"Manajemen", d:"Pengelolaan versi dokumen agar perubahan dapat dilacak"},
+  {t:"Changelog",           cat:"Manajemen", d:"Catatan ringkas setiap perubahan yang dilakukan pada dokumen atau kode"},
+  {t:"Dependency",          cat:"Manajemen", d:"Ketergantungan — satu langkah tidak bisa dimulai sebelum langkah lain selesai"},
+  {t:"Feasibility",         cat:"Manajemen", d:"Kelayakan pelaksanaan ditinjau dari sumber daya, waktu, dan kondisi"},
+  {t:"Progres",             cat:"Manajemen", d:"Perkembangan pekerjaan dibandingkan dengan target yang ditetapkan"},
+  {t:"Tentatif",            cat:"Manajemen", d:"Belum ditetapkan secara pasti — masih dapat berubah"},
+  {t:"Krusial",             cat:"Manajemen", d:"Sangat penting dan menentukan keberhasilan penelitian"},
+  {t:"Defensibel",          cat:"Manajemen", d:"Dapat dipertanggungjawabkan dan dipertahankan saat diuji penguji"},
+  {t:"Preliminary",         cat:"Manajemen", d:"Bersifat pendahuluan — belum final, masih akan dikembangkan"},
+  {t:"Empirical Evidence",  cat:"Manajemen", d:"Bukti yang diperoleh dari pengamatan atau eksperimen nyata"},
+  {t:"Research Ethics",     cat:"Manajemen", d:"Prinsip etika yang mengatur pelaksanaan penelitian secara bertanggung jawab"},
+];
+
+// ── State ──────────────────────────────────────────────────────────────────────
+let deck=[], filtered=[], idx=0, shown=false;
+let counts={p:0,h:0,b:0};
+let activeFilter='ALL';
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function buildFilters(){
+  const cats=[...new Set(ALL.map(c=>c.cat))];
+  const bar=document.getElementById('filter-bar');
+  bar.innerHTML='';
+  ['ALL',...cats].forEach(c=>{
+    const b=document.createElement('button');
+    b.className='fb'+(c==='ALL'?' on':'');
+    b.textContent=c==='ALL'?'Semua':c;
+    b.onclick=()=>setFilter(c,b);
+    bar.appendChild(b);
+  });
+}
+
+function setFilter(cat,btn){
+  activeFilter=cat;
+  document.querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  filtered=cat==='ALL'?[...ALL]:ALL.filter(c=>c.cat===cat);
+  deck=shuffle([...filtered]);
+  idx=0;shown=false;counts={p:0,h:0,b:0};
+  updateCounts();renderCard();
+}
+
+function updateCounts(){
+  document.getElementById('cnt-p').textContent=counts.p;
+  document.getElementById('cnt-h').textContent=counts.h;
+  document.getElementById('cnt-b').textContent=counts.b;
+  const done=counts.p+counts.h+counts.b;
+  const total=deck.length;
+  document.getElementById('ctr-txt').textContent=(idx<total?(idx+1):total)+' / '+total;
+  document.getElementById('pl-done').textContent=done+' paham';
+  document.getElementById('pl-left').textContent=(total-done)+' sisa';
+  document.getElementById('pbar').style.width=(total?Math.round(done/total*100):0)+'%';
+  document.getElementById('cur-cat').textContent=activeFilter==='ALL'?'ALL':activeFilter;
+  document.getElementById('sub-info').textContent='Yanuar · '+total+' istilah · '+activeFilter;
+}
+
+function renderCard(){
+  const area=document.getElementById('card-area');
+  const btnRow=document.getElementById('btn-row');
+  if(idx>=deck.length){btnRow.style.display='none';area.innerHTML=renderResult();return;}
+  const c=deck[idx];
+  shown=false;btnRow.style.display='none';
+  const s=CAT_STYLE[c.cat]||{bg:"#1e293b",tx:"#a5b4fc",acc:"#4f46e5,#06b6d4"};
+  const len=c.t.length;
+  const cls=len>20?'term-xs':len>14?'term-sm':'term';
+  area.innerHTML=`
+  <div class="card" id="main-card" onclick="showAnswer()" style="--acc:linear-gradient(90deg,${s.acc})">
+    <div class="card-badges">
+      <span class="card-num">#${idx+1} / ${deck.length}</span>
+      <span class="cat-b" style="background:${s.bg};color:${s.tx};border-color:${s.tx}44">${c.cat}</span>
+    </div>
+    <div class="${cls}">${c.t}</div>
+    <div class="tap">👆 Tap untuk lihat arti</div>
+  </div>`;
+  updateCounts();
+}
+
+function showAnswer(){
+  if(shown)return;
+  shown=true;
+  const c=deck[idx];
+  const card=document.getElementById('main-card');
+  if(card){const tap=card.querySelector('.tap');if(tap)tap.remove();}
+  const extraHtml=c.x?`<div class="extra">💡 ${c.x}</div>`:'';
+  if(card){
+    card.insertAdjacentHTML('beforeend',`
+      <div class="ans">
+        <div class="dl"></div>
+        <div class="ans-box">
+          <div class="def">${c.d}</div>
+          ${extraHtml}
+        </div>
+      </div>`);
+  }
+  document.getElementById('btn-row').style.display='flex';
+}
+
+function rate(r){
+  counts[r]++;idx++;shown=false;
+  document.getElementById('btn-row').style.display='none';
+  renderCard();
+}
+
+function renderResult(){
+  const total=deck.length;
+  const pct=Math.round(counts.p/total*100);
+  return`<div class="res">
+    <div class="res-ico">${pct>=80?'🏆':pct>=60?'💪':'📚'}</div>
+    <div class="res-title">${pct>=80?'Siap Sempro!':pct>=60?'Sudah bagus!':'Pelajari lagi...'}</div>
+    <div class="res-sub">Paham <strong>${counts.p}</strong> dari <strong>${total}</strong> istilah (${pct}%).</div>
+    <div class="srow">
+      <div class="sbox sbp"><div class="sn">${counts.p}</div><div class="sl">✅ Ngerti</div></div>
+      <div class="sbox sbh"><div class="sn">${counts.h}</div><div class="sl">🔄 Review</div></div>
+      <div class="sbox sbb"><div class="sn">${counts.b}</div><div class="sl">❌ Belum</div></div>
+    </div>
+    <button class="retry-btn" onclick="retryAll()">🔄 Ulangi Semua</button>
+    <button class="next-btn" onclick="retryHard()">❌ Ulangi yang Belum</button>
+  </div>`;
+}
+
+function retryAll(){deck=shuffle([...filtered]);idx=0;shown=false;counts={p:0,h:0,b:0};updateCounts();renderCard();}
+function retryHard(){deck=shuffle(deck.length?deck:[...filtered]);idx=0;shown=false;counts={p:0,h:0,b:0};updateCounts();renderCard();}
+
+buildFilters();
+filtered=[...ALL];
+deck=shuffle([...filtered]);
+updateCounts();
+renderCard();
+</script>
+</body>
+</html>
