@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yanuar — Glosarium Skripsi Lengkap</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#0f172a;font-family:"DM Sans",sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px 12px 40px;}
+#app{width:100%;max-width:580px;}
+h1{font-size:14px;font-weight:700;color:#e2e8f0;text-align:center;margin-bottom:3px;}
+.sub{font-size:11px;color:#475569;text-align:center;margin-bottom:10px;}
+.filters{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-bottom:8px;}
+.fb{padding:5px 11px;border-radius:99px;border:1px solid #334155;background:#1e293b;color:#64748b;font-size:11px;font-weight:600;cursor:pointer;transition:all .15s;}
+.fb:hover{border-color:#818cf8;color:#a5b4fc;}
+.fb.on{background:#4f46e5;color:#fff;border-color:#4f46e5;}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;}
+.badge{font-size:11px;font-weight:700;padding:3px 11px;border-radius:99px;background:#1e293b;color:#818cf8;border:1px solid #334155;}
+.ctr{font-size:12px;color:#475569;}
+.pbar-bg{height:3px;background:#1e293b;border-radius:99px;margin-bottom:.4rem;}
+.pbar{height:3px;background:linear-gradient(90deg,#4f46e5,#06b6d4);border-radius:99px;transition:width .4s;}
+.plabels{display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:.6rem;}
+.pills{display:flex;gap:6px;margin-bottom:.7rem;}
+.pill{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;padding:5px 4px;border-radius:99px;border:1px solid;font-size:11px;font-weight:500;}
+.pl-p{background:#052e16;border-color:#166534;color:#4ade80;}
+.pl-h{background:#1c1917;border-color:#78350f;color:#fbbf24;}
+.pl-b{background:#1a0505;border-color:#7f1d1d;color:#f87171;}
+.dot{width:5px;height:5px;border-radius:50%;display:inline-block;}
+.dp{background:#4ade80;}.dh{background:#fbbf24;}.db{background:#f87171;}
+.card{background:#1e293b;border:1px solid #334155;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.5);min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.4rem 1.4rem;margin-bottom:.8rem;cursor:pointer;position:relative;overflow:hidden;transition:transform .15s;}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--acc,linear-gradient(90deg,#4f46e5,#06b6d4));}
+.card:hover{transform:translateY(-2px);}
+.card-badges{display:flex;gap:6px;margin-bottom:.7rem;flex-wrap:wrap;justify-content:center;}
+.card-num{font-size:10px;font-weight:600;color:#475569;background:#0f172a;border:1px solid #334155;border-radius:99px;padding:2px 8px;}
+.cat-b{font-size:10px;font-weight:700;border-radius:99px;padding:2px 10px;border:1px solid;}
+.term{font-size:34px;font-weight:700;color:#e2e8f0;text-align:center;line-height:1.2;}
+.term-sm{font-size:22px;font-weight:700;color:#e2e8f0;text-align:center;line-height:1.3;}
+.tap{font-size:11px;color:#475569;margin-top:.8rem;text-align:center;}
+.ans{margin-top:.7rem;width:100%;animation:fup .2s ease;}
+@keyframes fup{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:translateY(0);}}
+.dl{width:30px;height:1px;background:#334155;margin:0 auto .5rem;}
+.ans-box{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:12px 14px;width:100%;}
+.def{font-size:15px;font-weight:600;color:#cbd5e1;line-height:1.6;text-align:center;}
+.def strong{color:#a5b4fc;}
+.contoh{font-size:12px;color:#94a3b8;margin-top:7px;line-height:1.5;text-align:center;font-style:italic;}
+.btnrow{display:flex;gap:7px;margin-bottom:.7rem;}
+.cb{flex:1;padding:9px 4px;border-radius:12px;border:1.5px solid;font-family:"DM Sans",sans-serif;font-size:11px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:all .14s;}
+.cb-ico{font-size:15px;}.cb-sub{font-size:9px;opacity:.7;}
+.cb-p{background:#052e16;border-color:#166534;color:#4ade80;}
+.cb-h{background:#1c1917;border-color:#78350f;color:#fbbf24;}
+.cb-b{background:#1a0505;border-color:#7f1d1d;color:#f87171;}
+.res{text-align:center;padding:.8rem 0;}
+.res-ico{font-size:48px;margin-bottom:.6rem;}
+.res-title{font-size:18px;font-weight:700;color:#e2e8f0;margin-bottom:.3rem;}
+.res-sub{font-size:12px;color:#64748b;margin-bottom:1rem;line-height:1.6;}
+.srow{display:flex;gap:7px;margin-bottom:1rem;}
+.sbox{flex:1;padding:9px 4px;border-radius:12px;border:1px solid;text-align:center;}
+.sn{font-size:20px;font-weight:700;}.sl{font-size:10px;margin-top:2px;}
+.sbp{background:#052e16;border-color:#166534;color:#4ade80;}
+.sbh{background:#1c1917;border-color:#78350f;color:#fbbf24;}
+.sbb{background:#1a0505;border-color:#7f1d1d;color:#f87171;}
+.retry-btn,.next-btn{width:100%;padding:12px;border-radius:12px;border:none;font-family:"DM Sans",sans-serif;font-size:14px;font-weight:700;cursor:pointer;margin-bottom:7px;}
+.retry-btn{background:linear-gradient(135deg,#4f46e5,#06b6d4);color:#fff;}
+.next-btn{background:#1e293b;color:#94a3b8;border:1px solid #334155;}
+</style>
+</head>
+<body>
+<div id="app">
+  <h1>📖 Glosarium Skripsi — Istilah Lengkap</h1>
+  <p class="sub" id="sub-info">Yanuar · 7 Kategori · Semua istilah penting skripsi</p>
+  <div class="filters" id="filter-bar"></div>
+  <div class="topbar">
+    <span class="badge" id="cur-cat">ALL</span>
+    <span class="ctr" id="ctr-txt">1 / 1</span>
+  </div>
+  <div class="pbar-bg"><div class="pbar" id="pbar" style="width:0%"></div></div>
+  <div class="plabels"><span id="pl-done">0 paham</span><span id="pl-left">0 sisa</span></div>
+  <div class="pills">
+    <div class="pill pl-p"><span class="dot dp"></span><span id="cnt-p">0</span> Ngerti</div>
+    <div class="pill pl-h"><span class="dot dh"></span><span id="cnt-h">0</span> Review</div>
+    <div class="pill pl-b"><span class="dot db"></span><span id="cnt-b">0</span> Belum</div>
+  </div>
+  <div id="card-area"></div>
+  <div class="btnrow" id="btn-row" style="display:none">
+    <button class="cb cb-p" onclick="rate('p')"><span class="cb-ico">✅</span><span>Ngerti</span><span class="cb-sub">Paham</span></button>
+    <button class="cb cb-h" onclick="rate('h')"><span class="cb-ico">🔄</span><span>Review</span><span class="cb-sub">Kurang yakin</span></button>
+    <button class="cb cb-b" onclick="rate('b')"><span class="cb-ico">❌</span><span>Belum</span><span class="cb-sub">Bingung</span></button>
+  </div>
+</div>
+<script>
+const CAT_STYLE = {
+  "Akademik":   {bg:"#1e1a3a", tx:"#c4b5fd", acc:"#7c3aed,#a855f7"},
+  "Metodologi": {bg:"#0a2a1a", tx:"#6ee7b7", acc:"#059669,#10b981"},
+  "CV":         {bg:"#0a1a2a", tx:"#7dd3fc", acc:"#0369a1,#06b6d4"},
+  "Evaluasi":   {bg:"#2a0a0a", tx:"#fca5a5", acc:"#dc2626,#f87171"},
+  "Dataset/AI": {bg:"#1a1a0a", tx:"#fde68a", acc:"#b45309,#f59e0b"},
+  "Peringatan": {bg:"#0a1a1a", tx:"#67e8f9", acc:"#0e7490,#22d3ee"},
+  "K3/Etika":   {bg:"#1a0a1a", tx:"#f9a8d4", acc:"#9d174d,#ec4899"},
+};
+
+const ALL = [
+  // ══════ 1. AKADEMIK ══════
+  {t:"Fenomena",        cat:"Akademik",  d:"Kejadian nyata yang diamati dan menjadi dasar penelitian"},
+  {t:"Urgensi",         cat:"Akademik",  d:"Alasan mengapa penelitian ini penting dan perlu segera dilakukan"},
+  {t:"Indikator",       cat:"Akademik",  d:"Ukuran konkret yang dipakai untuk menilai ketercapaian tujuan"},
+  {t:"Objektivitas",    cat:"Akademik",  d:"Penilaian berdasarkan fakta, bukan opini pribadi"},
+  {t:"Subjektivitas",   cat:"Akademik",  d:"Penilaian berdasarkan pendapat pribadi"},
+  {t:"Referensi",       cat:"Akademik",  d:"Sumber yang dirujuk untuk mendukung pernyataan"},
+  {t:"Sitasi",          cat:"Akademik",  d:"Pengutipan sumber dalam teks tulisan ilmiah"},
+  {t:"Literatur",       cat:"Akademik",  d:"Kumpulan sumber ilmiah yang relevan dengan topik"},
+  {t:"Relevansi",       cat:"Akademik",  d:"Tingkat keterkaitan suatu hal dengan topik penelitian"},
+  {t:"Research Gap",    cat:"Akademik",  d:"Celah dalam literatur — pertanyaan yang belum dijawab penelitian sebelumnya"},
+  {t:"Novelty",         cat:"Akademik",  d:"Kebaruan yang membedakan penelitian ini dari yang sudah ada"},
+  {t:"Kontribusi",      cat:"Akademik",  d:"Sumbangan hasil penelitian bagi ilmu pengetahuan atau praktik"},
+  {t:"Metodologi",      cat:"Akademik",  d:"Cara sistematis dan terstruktur dalam melakukan penelitian"},
+  {t:"Empiris",         cat:"Akademik",  d:"Berdasarkan pengamatan atau eksperimen nyata, bukan teori saja"},
+  {t:"Fundamental",     cat:"Akademik",  d:"Bersifat mendasar dan menjadi pondasi pemahaman"},
+  {t:"Asumsi",          cat:"Akademik",  d:"Anggapan awal yang diterima tanpa dibuktikan dulu"},
+  {t:"Hipotesis",       cat:"Akademik",  d:"Dugaan sementara yang dapat diuji secara ilmiah"},
+  {t:"Variabel",        cat:"Akademik",  d:"Faktor yang diukur, diubah, atau dikontrol dalam penelitian"},
+  {t:"Parameter",       cat:"Akademik",  d:"Nilai pengaturan yang menentukan perilaku sistem atau model"},
+  {t:"Validasi",        cat:"Akademik",  d:"Pemeriksaan apakah sesuatu mengukur apa yang seharusnya diukur"},
+  {t:"Verifikasi",      cat:"Akademik",  d:"Pemeriksaan apakah sesuatu benar dan sesuai dengan spesifikasi"},
+  {t:"Signifikansi",    cat:"Akademik",  d:"Kebermaknaan suatu hasil — apakah cukup penting untuk diperhatikan"},
+  {t:"Justifikasi",     cat:"Akademik",  d:"Alasan atau pembenaran yang mendukung suatu keputusan"},
+  {t:"Sintesis",        cat:"Akademik",  d:"Penggabungan berbagai informasi menjadi satu pemahaman baru"},
+  {t:"Generalisasi",    cat:"Akademik",  d:"Penerapan kesimpulan dari sampel ke kelompok yang lebih luas"},
+
+  // ══════ 2. METODOLOGI ══════
+  {t:"Prototipe",             cat:"Metodologi", d:"Model awal sebuah sistem yang belum final, dibuat untuk diuji"},
+  {t:"Kuantitatif",           cat:"Metodologi", d:"Penelitian berdasarkan data angka dan statistik"},
+  {t:"Kualitatif",            cat:"Metodologi", d:"Penelitian berdasarkan deskripsi, makna, dan narasi"},
+  {t:"Komparatif",            cat:"Metodologi", d:"Membandingkan dua atau lebih kondisi/metode secara sistematis"},
+  {t:"Eksperimental",         cat:"Metodologi", d:"Penelitian yang melakukan percobaan untuk menguji hubungan sebab-akibat"},
+  {t:"Simulasi Terkontrol",   cat:"Metodologi", d:"Percobaan dalam kondisi yang diatur — bukan di lingkungan nyata"},
+  {t:"Observasi",             cat:"Metodologi", d:"Pengumpulan data dengan mengamati secara langsung"},
+  {t:"Partisipan",            cat:"Metodologi", d:"Orang yang secara sukarela mengikuti penelitian"},
+  {t:"Sampel",                cat:"Metodologi", d:"Bagian dari populasi yang dipilih untuk diteliti"},
+  {t:"Populasi",              cat:"Metodologi", d:"Keseluruhan kelompok yang menjadi sasaran penelitian"},
+  {t:"Instrumen Penelitian",  cat:"Metodologi", d:"Alat yang digunakan untuk mengumpulkan data"},
+  {t:"Skenario Pengujian",    cat:"Metodologi", d:"Kondisi spesifik yang dirancang untuk menguji sistem"},
+  {t:"Pilot Test",            cat:"Metodologi", d:"Pengujian pendahuluan sebelum eksperimen utama"},
+  {t:"Protokol",              cat:"Metodologi", d:"Aturan dan prosedur pelaksanaan yang sudah ditetapkan sebelumnya"},
+  {t:"Kriteria Keberhasilan", cat:"Metodologi", d:"Syarat yang harus dipenuhi agar penelitian dianggap berhasil"},
+  {t:"Reproduksibilitas",     cat:"Metodologi", d:"Kemampuan peneliti lain mengulang eksperimen dan mendapat hasil serupa"},
+  {t:"Independensi",          cat:"Metodologi", d:"Sampel atau observasi yang tidak saling memengaruhi satu sama lain"},
+  {t:"Eksploratif",           cat:"Metodologi", d:"Bersifat penjajakan awal untuk memahami fenomena yang belum banyak diteliti"},
+  {t:"Bias",                  cat:"Metodologi", d:"Kecenderungan sistematis yang menyimpangkan hasil dari kebenaran"},
+  {t:"Representatif",         cat:"Metodologi", d:"Sampel yang mewakili karakteristik populasi secara akurat"},
+  {t:"Mitigasi",              cat:"Metodologi", d:"Upaya yang dilakukan untuk mengurangi atau mencegah risiko"},
+
+  // ══════ 3. COMPUTER VISION ══════
+  {t:"Computer Vision",       cat:"CV", d:"Bidang ilmu yang mengajarkan komputer memahami gambar dan video"},
+  {t:"Object Detection",      cat:"CV", d:"Menemukan objek dalam gambar: posisi (bounding box) dan kelasnya"},
+  {t:"YOLO",                  cat:"CV", d:"Model deteksi objek cepat yang memproses seluruh gambar sekaligus (You Only Look Once)"},
+  {t:"ByteTrack",             cat:"CV", d:"Algoritma pelacakan multi-objek yang menggunakan deteksi confidence rendah sekalipun"},
+  {t:"Bounding Box",          cat:"CV", d:"Kotak persegi panjang yang mengelilingi objek hasil deteksi"},
+  {t:"Object Tracking",       cat:"CV", d:"Melacak objek yang sama di banyak frame video secara konsisten"},
+  {t:"Track ID",              cat:"CV", d:"Nomor identitas sementara yang diberikan ke setiap objek yang dilacak — bukan identitas pribadi"},
+  {t:"ROI",                   cat:"CV", d:"Region of Interest — area batas analisis virtual dalam frame kamera"},
+  {t:"Frame",                 cat:"CV", d:"Satu gambar tunggal dari video. Video = kumpulan banyak frame"},
+  {t:"FPS",                   cat:"CV", d:"Frames Per Second — jumlah frame yang diproses per detik"},
+  {t:"Temporal",              cat:"CV", d:"Berkaitan dengan urutan waktu dalam video"},
+  {t:"Validasi Temporal",     cat:"CV", d:"Pemeriksaan status APD berdasarkan beberapa frame sebelum mengambil keputusan"},
+  {t:"Per-frame",             cat:"CV", d:"Keputusan diambil berdasarkan satu frame saja — bisa cepat tapi rawan alarm palsu"},
+  {t:"Inferensi",             cat:"CV", d:"Proses menjalankan model pada data baru untuk menghasilkan prediksi"},
+  {t:"Confidence Score",      cat:"CV", d:"Nilai 0–1 yang menunjukkan seberapa yakin model terhadap prediksinya"},
+  {t:"Confidence Threshold",  cat:"CV", d:"Batas minimum confidence — prediksi di bawah ini diabaikan"},
+  {t:"Asosiasi Objek",        cat:"CV", d:"Proses mengaitkan APD (helm/rompi) dengan orang yang memakainya"},
+  {t:"Oklusi",                cat:"CV", d:"Objek tertutup sebagian atau seluruhnya oleh objek lain"},
+  {t:"Overlap",               cat:"CV", d:"Tumpang tindih antara dua bounding box"},
+  {t:"Fragmentasi",           cat:"CV", d:"Pelacakan terputus — satu orang mendapat Track ID berbeda karena oklusi"},
+  {t:"Torso",                 cat:"CV", d:"Bagian tubuh atas manusia — tempat rompi diamati"},
+  {t:"Iluminansi",            cat:"CV", d:"Intensitas cahaya yang mengenai suatu permukaan"},
+  {t:"Lux",                   cat:"CV", d:"Satuan iluminansi — mengukur seberapa terang suatu area"},
+  {t:"Sliding Window",        cat:"CV", d:"Jendela waktu yang bergeser maju setiap slot baru untuk mengumpulkan bukti"},
+
+  // ══════ 4. EVALUASI ══════
+  {t:"Precision",           cat:"Evaluasi", d:"Dari semua prediksi positif, berapa persen yang benar? TP ÷ (TP+FP)"},
+  {t:"Recall",              cat:"Evaluasi", d:"Dari semua yang seharusnya positif, berapa persen yang ditemukan? TP ÷ (TP+FN)"},
+  {t:"Coverage",            cat:"Evaluasi", d:"Proporsi observasi yang dapat dinilai sistem (tidak 'tidak dapat dinilai')"},
+  {t:"Accuracy",            cat:"Evaluasi", d:"Proporsi seluruh prediksi yang benar — kurang informatif jika kelas tidak seimbang"},
+  {t:"F1-Score",            cat:"Evaluasi", d:"Rata-rata harmonik precision dan recall. Tinggi hanya jika keduanya tinggi"},
+  {t:"Latensi",             cat:"Evaluasi", d:"Waktu keterlambatan dari kejadian sampai sistem merespons"},
+  {t:"False Alarm",         cat:"Evaluasi", d:"Alarm yang muncul padahal tidak ada pelanggaran — prediksi positif yang salah"},
+  {t:"True Positive (TP)",  cat:"Evaluasi", d:"Prediksi positif yang memang benar — ada pelanggaran, model mendeteksinya"},
+  {t:"False Positive (FP)", cat:"Evaluasi", d:"Prediksi positif yang salah — tidak ada pelanggaran, model bilang ada"},
+  {t:"False Negative (FN)", cat:"Evaluasi", d:"Prediksi negatif yang salah — ada pelanggaran, model tidak mendeteksinya"},
+  {t:"True Negative (TN)",  cat:"Evaluasi", d:"Prediksi negatif yang benar — tidak ada pelanggaran, model diam"},
+  {t:"Ground Truth",        cat:"Evaluasi", d:"Label kebenaran yang dibuat manusia secara independen sebagai acuan evaluasi"},
+  {t:"Confusion Matrix",    cat:"Evaluasi", d:"Tabel yang menampilkan TP, FP, FN, TN — memperlihatkan pola kesalahan model"},
+  {t:"IoU",                 cat:"Evaluasi", d:"Intersection over Union — ukuran tumpang tindih dua bounding box. 0 = tidak ada, 1 = persis sama"},
+  {t:"Average Precision",   cat:"Evaluasi", d:"Luas area di bawah kurva Precision-Recall untuk satu kelas tertentu"},
+  {t:"mAP",                 cat:"Evaluasi", d:"Mean Average Precision — rata-rata AP untuk semua kelas. Ukuran kualitas deteksi"},
+  {t:"Exact Match",         cat:"Evaluasi", d:"Kecocokan sempurna — jenis APD yang diprediksi sama persis dengan ground truth"},
+  {t:"Median",              cat:"Evaluasi", d:"Nilai tengah setelah data diurutkan — tidak terpengaruh nilai ekstrem"},
+  {t:"Persentil",           cat:"Evaluasi", d:"Nilai yang menunjukkan posisi dalam distribusi. P95 = 95% data ada di bawah nilai ini"},
+  {t:"Proporsi",            cat:"Evaluasi", d:"Bagian dari keseluruhan, dinyatakan dalam pecahan atau persen"},
+  {t:"Duplikasi",           cat:"Evaluasi", d:"Peringatan berulang untuk episode yang sama — dihitung sebagai FP tambahan"},
+  {t:"Baseline",            cat:"Evaluasi", d:"Metode acuan yang dipakai sebagai pembanding untuk mengukur peningkatan"},
+  {t:"Trade-off",           cat:"Evaluasi", d:"Pertukaran — meningkatkan satu hal menyebabkan hal lain memburuk (misal: precision vs recall)"},
+  {t:"Poin Persentase",     cat:"Evaluasi", d:"Selisih dua nilai persentase. 85% ke 90% = naik 5 poin persentase"},
+  {t:"Reliability",         cat:"Evaluasi", d:"Keandalan — sistem menghasilkan hasil yang konsisten di berbagai kondisi"},
+  {t:"Episode",             cat:"Evaluasi", d:"Satu rangkaian kejadian ketidaklengkapan APD untuk satu orang, dari awal sampai ditutup"},
+
+  // ══════ 5. DATASET / AI ══════
+  {t:"Dataset",           cat:"Dataset/AI", d:"Kumpulan data (gambar + label) untuk melatih dan menguji model"},
+  {t:"Anotasi",           cat:"Dataset/AI", d:"Pemberian label pada data — menggambar bounding box dan menentukan kelas objek"},
+  {t:"Label",             cat:"Dataset/AI", d:"Penanda kelas yang diberikan pada setiap objek dalam data"},
+  {t:"Preprocessing",     cat:"Dataset/AI", d:"Pengolahan awal data sebelum dimasukkan ke model (resize, normalisasi, dll)"},
+  {t:"Training",          cat:"Dataset/AI", d:"Proses melatih model menggunakan data berlabel agar bisa membuat prediksi"},
+  {t:"Validation",        cat:"Dataset/AI", d:"Data yang dipakai saat pengembangan untuk menyetel parameter — belum data uji final"},
+  {t:"Testing",           cat:"Dataset/AI", d:"Pengujian akhir model pada data yang tidak pernah dilihat sebelumnya"},
+  {t:"Transfer Learning", cat:"Dataset/AI", d:"Memanfaatkan bobot model yang sudah dilatih sebelumnya lalu disesuaikan ke tugas baru"},
+  {t:"Pretrained Model",  cat:"Dataset/AI", d:"Model yang sudah dilatih pada dataset besar — siap dijadikan titik awal training"},
+  {t:"Data Leakage",      cat:"Dataset/AI", d:"Informasi test set bocor ke training — menyebabkan hasil evaluasi palsu terlalu bagus"},
+  {t:"Augmentasi",        cat:"Dataset/AI", d:"Memperbanyak variasi data training dengan modifikasi gambar (flip, rotasi, brightness)"},
+  {t:"Overfitting",       cat:"Dataset/AI", d:"Model terlalu hafal data training — performa jelek di data baru"},
+  {t:"Underfitting",      cat:"Dataset/AI", d:"Model gagal mempelajari pola dari data — performa jelek di mana-mana"},
+  {t:"Epoch",             cat:"Dataset/AI", d:"Satu putaran pelatihan di mana model melihat seluruh data training"},
+  {t:"Batch",             cat:"Dataset/AI", d:"Kelompok kecil data yang diproses sekaligus dalam satu langkah training"},
+  {t:"Hyperparameter",    cat:"Dataset/AI", d:"Pengaturan proses training (learning rate, epoch, batch size) yang ditentukan sebelum training"},
+  {t:"Early Stopping",    cat:"Dataset/AI", d:"Menghentikan training lebih awal ketika performa validasi tidak membaik lagi"},
+  {t:"Seed",              cat:"Dataset/AI", d:"Nilai awal pengaturan acak — memastikan eksperimen dapat diulang dengan hasil sama"},
+  {t:"Subset",            cat:"Dataset/AI", d:"Bagian dari kumpulan data (train, val, atau test)"},
+  {t:"Manifest",          cat:"Dataset/AI", d:"Daftar file dataset beserta metadata — ID, versi, lisensi, subset"},
+  {t:"Cohen's Kappa",     cat:"Dataset/AI", d:"Ukuran kesepakatan antarpenilai yang mengoreksi kebetulan. Nilai 0–1"},
+  {t:"Dataset Audit",     cat:"Dataset/AI", d:"Pemeriksaan kualitas dataset — cek label, duplikasi, asal, dan lisensi"},
+
+  // ══════ 6. PERINGATAN ══════
+  {t:"Trigger",        cat:"Peringatan", d:"Pemicu — kondisi yang menyebabkan sistem mengambil tindakan"},
+  {t:"Event",          cat:"Peringatan", d:"Peristiwa yang terkonfirmasi dan dicatat oleh sistem"},
+  {t:"Event ID",       cat:"Peringatan", d:"Nomor identitas unik setiap peristiwa agar tidak tertukar"},
+  {t:"Notifikasi",     cat:"Peringatan", d:"Pemberitahuan yang dikirim ke penerima saat peristiwa terjadi"},
+  {t:"Integrasi",      cat:"Peringatan", d:"Penggabungan beberapa sistem agar dapat bekerja bersama"},
+  {t:"API",            cat:"Peringatan", d:"Application Programming Interface — cara dua program berkomunikasi dan bertukar data"},
+  {t:"Callback",       cat:"Peringatan", d:"Pemberitahuan balik dari layanan ke sistem kita saat status berubah"},
+  {t:"DTMF",           cat:"Peringatan", d:"Sinyal nada tombol telepon — dipakai sebagai konfirmasi aktif pada panggilan"},
+  {t:"Acknowledgement",cat:"Peringatan", d:"Konfirmasi aktif dari penerima bahwa pesan/peringatan telah diterima"},
+  {t:"Timeout",        cat:"Peringatan", d:"Batas waktu terlampaui — konfirmasi tidak datang dalam waktu yang ditentukan"},
+  {t:"Retry",          cat:"Peringatan", d:"Mencoba kembali mengirim pesan setelah gagal atau timeout"},
+  {t:"Fallback",       cat:"Peringatan", d:"Mekanisme alternatif yang diaktifkan saat metode utama gagal"},
+  {t:"Queue",          cat:"Peringatan", d:"Antrean peristiwa yang menunggu giliran dikirim"},
+  {t:"Gateway",        cat:"Peringatan", d:"Penghubung antara sistem dan jaringan komunikasi (telepon, Telegram, dll)"},
+  {t:"Real-time",      cat:"Peringatan", d:"Berlangsung saat kejadian terjadi, tanpa penundaan berarti"},
+  {t:"End-to-end",     cat:"Peringatan", d:"Dari awal hingga akhir — mencakup seluruh alur sistem dari input sampai konfirmasi"},
+  {t:"Cooldown",       cat:"Peringatan", d:"Jeda wajib sebelum pemicu berikutnya diizinkan — mencegah alarm berulang"},
+  {t:"Deduplikasi",    cat:"Peringatan", d:"Pencegahan alarm atau data ganda untuk peristiwa yang sama"},
+  {t:"Idempotensi",    cat:"Peringatan", d:"Pengulangan operasi tidak menambah efek — mengirim callback dua kali hasilnya sama"},
+
+  // ══════ 7. K3 / ETIKA ══════
+  {t:"APD",                 cat:"K3/Etika", d:"Alat Pelindung Diri — perlengkapan yang melindungi pekerja dari bahaya"},
+  {t:"K3",                  cat:"K3/Etika", d:"Keselamatan dan Kesehatan Kerja — bidang pencegahan kecelakaan dan penyakit akibat kerja"},
+  {t:"SMKK",                cat:"K3/Etika", d:"Sistem Manajemen Keselamatan Konstruksi — kerangka K3 khusus proyek konstruksi"},
+  {t:"Kepatuhan",           cat:"K3/Etika", d:"Ketaatan terhadap aturan atau standar yang berlaku"},
+  {t:"Inspeksi",            cat:"K3/Etika", d:"Pemeriksaan kondisi lapangan untuk memastikan kepatuhan dan keamanan"},
+  {t:"SOP",                 cat:"K3/Etika", d:"Standard Operating Procedure — prosedur kerja baku yang harus diikuti"},
+  {t:"Hierarki Pengendalian",cat:"K3/Etika",d:"Urutan prioritas: Eliminasi → Substitusi → Teknis → Administratif → APD"},
+  {t:"Anonimisasi",         cat:"K3/Etika", d:"Penghilangan identitas pribadi dari data agar tidak bisa dilacak ke individu"},
+  {t:"Retensi Data",        cat:"K3/Etika", d:"Jangka waktu data boleh disimpan sebelum harus dihapus"},
+  {t:"Informed Consent",    cat:"K3/Etika", d:"Persetujuan partisipan setelah menerima penjelasan lengkap tentang penelitian"},
+];
+
+// ── State ──────────────────────────────────────────────────────────────────────
+let deck=[], filtered=[], idx=0, shown=false;
+let counts={p:0,h:0,b:0};
+let activeFilter='ALL';
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function buildFilters(){
+  const cats=[...new Set(ALL.map(c=>c.cat))];
+  const bar=document.getElementById('filter-bar');
+  bar.innerHTML='';
+  ['ALL',...cats].forEach(c=>{
+    const b=document.createElement('button');
+    b.className='fb'+(c==='ALL'?' on':'');
+    b.textContent=c==='ALL'?'Semua':c;
+    b.onclick=()=>setFilter(c,b);
+    bar.appendChild(b);
+  });
+}
+
+function setFilter(cat,btn){
+  activeFilter=cat;
+  document.querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  filtered=cat==='ALL'?[...ALL]:ALL.filter(c=>c.cat===cat);
+  deck=shuffle([...filtered]);
+  idx=0;shown=false;counts={p:0,h:0,b:0};
+  updateCounts();renderCard();
+}
+
+function updateCounts(){
+  document.getElementById('cnt-p').textContent=counts.p;
+  document.getElementById('cnt-h').textContent=counts.h;
+  document.getElementById('cnt-b').textContent=counts.b;
+  const done=counts.p+counts.h+counts.b;
+  const total=deck.length;
+  document.getElementById('ctr-txt').textContent=(idx<total?(idx+1):total)+' / '+total;
+  document.getElementById('pl-done').textContent=done+' paham';
+  document.getElementById('pl-left').textContent=(total-done)+' sisa';
+  document.getElementById('pbar').style.width=(total?Math.round(done/total*100):0)+'%';
+  document.getElementById('cur-cat').textContent=activeFilter==='ALL'?'ALL':activeFilter;
+  document.getElementById('sub-info').textContent='Yanuar · '+total+' istilah · '+activeFilter;
+}
+
+function renderCard(){
+  const area=document.getElementById('card-area');
+  const btnRow=document.getElementById('btn-row');
+  if(idx>=deck.length){btnRow.style.display='none';area.innerHTML=renderResult();return;}
+  const c=deck[idx];
+  shown=false;btnRow.style.display='none';
+  const s=CAT_STYLE[c.cat]||{bg:"#1e293b",tx:"#a5b4fc",acc:"#4f46e5,#06b6d4"};
+  const isLong=c.t.length>18;
+  area.innerHTML=`
+  <div class="card" id="main-card" onclick="showAnswer()" style="--acc:linear-gradient(90deg,${s.acc})">
+    <div class="card-badges">
+      <span class="card-num">#${idx+1} / ${deck.length}</span>
+      <span class="cat-b" style="background:${s.bg};color:${s.tx};border-color:${s.tx}44">${c.cat}</span>
+    </div>
+    <div class="${isLong?'term-sm':'term'}">${c.t}</div>
+    <div class="tap">👆 Tap untuk lihat arti</div>
+  </div>`;
+  updateCounts();
+}
+
+function showAnswer(){
+  if(shown)return;
+  shown=true;
+  const c=deck[idx];
+  const card=document.getElementById('main-card');
+  if(card){const tap=card.querySelector('.tap');if(tap)tap.remove();}
+  if(card){
+    card.insertAdjacentHTML('beforeend',`
+      <div class="ans">
+        <div class="dl"></div>
+        <div class="ans-box">
+          <div class="def">${c.d}</div>
+        </div>
+      </div>`);
+  }
+  document.getElementById('btn-row').style.display='flex';
+}
+
+function rate(r){
+  counts[r]++;idx++;shown=false;
+  document.getElementById('btn-row').style.display='none';
+  renderCard();
+}
+
+function renderResult(){
+  const total=deck.length;
+  const pct=Math.round(counts.p/total*100);
+  return`<div class="res">
+    <div class="res-ico">${pct>=80?'🏆':pct>=60?'💪':'📚'}</div>
+    <div class="res-title">${pct>=80?'Siap Sempro!':pct>=60?'Sudah bagus!':'Pelajari lagi...'}</div>
+    <div class="res-sub">Paham <strong>${counts.p}</strong> dari <strong>${total}</strong> istilah (${pct}%).</div>
+    <div class="srow">
+      <div class="sbox sbp"><div class="sn">${counts.p}</div><div class="sl">✅ Ngerti</div></div>
+      <div class="sbox sbh"><div class="sn">${counts.h}</div><div class="sl">🔄 Review</div></div>
+      <div class="sbox sbb"><div class="sn">${counts.b}</div><div class="sl">❌ Belum</div></div>
+    </div>
+    <button class="retry-btn" onclick="retryAll()">🔄 Ulangi Semua</button>
+    <button class="next-btn" onclick="retryHard()">❌ Ulangi yang Belum</button>
+  </div>`;
+}
+
+function retryAll(){deck=shuffle([...filtered]);idx=0;shown=false;counts={p:0,h:0,b:0};updateCounts();renderCard();}
+function retryHard(){deck=shuffle(deck.length?deck:[...filtered]);idx=0;shown=false;counts={p:0,h:0,b:0};updateCounts();renderCard();}
+
+buildFilters();
+filtered=[...ALL];
+deck=shuffle([...filtered]);
+updateCounts();
+renderCard();
+</script>
+</body>
+</html>

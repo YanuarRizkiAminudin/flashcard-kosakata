@@ -69,6 +69,16 @@ const flashcards = [
     route: '/game/yanuar-istilah',
   },
   {
+    id: 'SEMPRO3',
+    category: 'Skripsi',
+    categoryColor: '#0f172a', categoryTextColor: '#86efac',
+    icon: '📖',
+    title: 'Glosarium Skripsi — 7 Kategori Lengkap',
+    kartu: 147,
+    level: 'Akademik · Metodologi · CV · Evaluasi · Dataset · Peringatan · K3',
+    route: '/game/yanuar-glosarium',
+  },
+  {
     id: 'ASE1',
     category: 'English',
     categoryColor: '#fef3e2', categoryTextColor: '#b45309',
