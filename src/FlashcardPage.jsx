@@ -45,6 +45,8 @@ const flashcards = [
     level: 'Racing · Feelings · Actions · Characters · Themes · Dialogue · Places',
     route: '/game/cars3-vocab',
   },
+  {
+    id: 'SAT4',
     category: 'English',
     categoryColor: '#f0fdf4', categoryTextColor: '#15803d',
     icon: '📖',
