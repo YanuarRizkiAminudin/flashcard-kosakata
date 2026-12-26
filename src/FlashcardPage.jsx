@@ -41,8 +41,8 @@ const flashcards = [
     categoryColor: '#1a0a00', categoryTextColor: '#fbbf24',
     icon: '🏎️',
     title: 'Cars 3 — Vocabulary Flashcard',
-    kartu: 142,
-    level: 'Racing · Feelings · Actions · Characters · Themes · Dialogue · Places',
+    kartu: 1000,
+    level: 'Racing · Feelings · Actions · Characters · Idioms · Film · 1000 Cards',
     route: '/game/cars3-vocab',
   },
   {
@@ -54,6 +54,16 @@ const flashcards = [
     kartu: 268,
     level: 'Apology · Occasions · Requests · Character · Time · Social · Mail',
     route: '/game/satish-english',
+  },
+  {
+    id: 'SAT5',
+    category: 'English',
+    categoryColor: '#f0fdf4', categoryTextColor: '#15803d',
+    icon: '📝',
+    title: 'Satish — English Vocabulary 2',
+    kartu: 115,
+    level: 'Apology · Occasions · Requests · Character · Actions · Time',
+    route: '/game/satish-english2',
   },
   // ══════════════════════════════════════════
   // MANDARIN
