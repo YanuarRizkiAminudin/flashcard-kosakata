@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cars 3 — Vocabulary Flashcard</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#1a0a00;font-family:"DM Sans",sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px 12px 40px;}
+#app{width:100%;max-width:580px;}
+h1{font-size:14px;font-weight:700;color:#fef3c7;text-align:center;margin-bottom:3px;}
+.sub{font-size:11px;color:#78350f;text-align:center;margin-bottom:10px;}
+.filters{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-bottom:8px;}
+.fb{padding:5px 11px;border-radius:99px;border:1px solid #78350f;background:#1c0d00;color:#92400e;font-size:11px;font-weight:600;cursor:pointer;transition:all .15s;}
+.fb:hover{border-color:#f59e0b;color:#fbbf24;}
+.fb.on{background:#b45309;color:#fff;border-color:#b45309;}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;}
+.badge{font-size:11px;font-weight:700;padding:3px 11px;border-radius:99px;background:#1c0d00;color:#fbbf24;border:1px solid #78350f;}
+.ctr{font-size:12px;color:#78350f;}
+.pbar-bg{height:3px;background:#1c0d00;border-radius:99px;margin-bottom:.4rem;}
+.pbar{height:3px;background:linear-gradient(90deg,#b45309,#f59e0b);border-radius:99px;transition:width .4s;}
+.plabels{display:flex;justify-content:space-between;font-size:11px;color:#78350f;margin-bottom:.6rem;}
+.pills{display:flex;gap:6px;margin-bottom:.7rem;}
+.pill{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;padding:5px 4px;border-radius:99px;border:1px solid;font-size:11px;font-weight:500;}
+.pl-p{background:#052e16;border-color:#166534;color:#4ade80;}
+.pl-h{background:#1c1917;border-color:#78350f;color:#fbbf24;}
+.pl-b{background:#1a0505;border-color:#7f1d1d;color:#f87171;}
+.dot{width:5px;height:5px;border-radius:50%;display:inline-block;}
+.dp{background:#4ade80;}.dh{background:#fbbf24;}.db{background:#f87171;}
+.card{background:#1c0d00;border:1px solid #78350f;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.6);min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.4rem;margin-bottom:.8rem;cursor:pointer;position:relative;overflow:hidden;transition:transform .15s;}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#b45309,#f59e0b);}
+.card:hover{transform:translateY(-2px);}
+.card-badges{display:flex;gap:6px;margin-bottom:.7rem;flex-wrap:wrap;justify-content:center;}
+.card-num{font-size:10px;font-weight:600;color:#78350f;background:#0f0500;border:1px solid #78350f;border-radius:99px;padding:2px 8px;}
+.cat-b{font-size:10px;font-weight:700;border-radius:99px;padding:2px 10px;border:1px solid;}
+.term{font-size:34px;font-weight:700;color:#fef3c7;text-align:center;line-height:1.2;}
+.term-sm{font-size:24px;font-weight:700;color:#fef3c7;text-align:center;line-height:1.3;}
+.term-xs{font-size:17px;font-weight:700;color:#fef3c7;text-align:center;line-height:1.4;}
+.pos{font-size:11px;color:#b45309;text-align:center;margin-top:4px;font-style:italic;}
+.tap{font-size:11px;color:#78350f;margin-top:.8rem;text-align:center;}
+.ans{margin-top:.7rem;width:100%;animation:fup .2s ease;}
+@keyframes fup{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:translateY(0);}}
+.dl{width:30px;height:1px;background:#78350f;margin:0 auto .5rem;}
+.ans-box{background:#0f0500;border:1px solid #78350f;border-radius:12px;padding:12px 14px;width:100%;}
+.def{font-size:15px;font-weight:600;color:#fde68a;line-height:1.6;text-align:center;}
+.ex{font-size:12px;color:#a16207;margin-top:7px;text-align:center;line-height:1.5;padding-top:7px;border-top:1px solid #1c0d00;font-style:italic;}
+.btnrow{display:flex;gap:7px;margin-bottom:.7rem;}
+.cb{flex:1;padding:9px 4px;border-radius:12px;border:1.5px solid;font-family:"DM Sans",sans-serif;font-size:11px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:all .14s;}
+.cb-ico{font-size:15px;}.cb-sub{font-size:9px;opacity:.7;}
+.cb-p{background:#052e16;border-color:#166534;color:#4ade80;}
+.cb-h{background:#1c1917;border-color:#78350f;color:#fbbf24;}
+.cb-b{background:#1a0505;border-color:#7f1d1d;color:#f87171;}
+.res{text-align:center;padding:.8rem 0;}
+.res-ico{font-size:48px;margin-bottom:.6rem;}
+.res-title{font-size:18px;font-weight:700;color:#fef3c7;margin-bottom:.3rem;}
+.res-sub{font-size:12px;color:#92400e;margin-bottom:1rem;line-height:1.6;}
+.srow{display:flex;gap:7px;margin-bottom:1rem;}
+.sbox{flex:1;padding:9px 4px;border-radius:12px;border:1px solid;text-align:center;}
+.sn{font-size:20px;font-weight:700;}.sl{font-size:10px;margin-top:2px;}
+.sbp{background:#052e16;border-color:#166534;color:#4ade80;}
+.sbh{background:#1c1917;border-color:#78350f;color:#fbbf24;}
+.sbb{background:#1a0505;border-color:#7f1d1d;color:#f87171;}
+.retry-btn,.next-btn{width:100%;padding:12px;border-radius:12px;border:none;font-family:"DM Sans",sans-serif;font-size:14px;font-weight:700;cursor:pointer;margin-bottom:7px;}
+.retry-btn{background:linear-gradient(135deg,#b45309,#f59e0b);color:#fff;}
+.next-btn{background:#1c0d00;color:#a16207;border:1px solid #78350f;}
+</style>
+</head>
+<body>
+<div id="app">
+  <h1>🏎️ Cars 3 — Vocabulary</h1>
+  <p class="sub" id="sub-info">Lightning McQueen · Jackson Storm · Cruz Ramirez</p>
+  <div class="filters" id="filter-bar"></div>
+  <div class="topbar">
+    <span class="badge" id="cur-cat">ALL</span>
+    <span class="ctr" id="ctr-txt">1 / 1</span>
+  </div>
+  <div class="pbar-bg"><div class="pbar" id="pbar" style="width:0%"></div></div>
+  <div class="plabels"><span id="pl-done">0 done</span><span id="pl-left">0 left</span></div>
+  <div class="pills">
+    <div class="pill pl-p"><span class="dot dp"></span><span id="cnt-p">0</span> Got it</div>
+    <div class="pill pl-h"><span class="dot dh"></span><span id="cnt-h">0</span> Review</div>
+    <div class="pill pl-b"><span class="dot db"></span><span id="cnt-b">0</span> Again</div>
+  </div>
+  <div id="card-area"></div>
+  <div class="btnrow" id="btn-row" style="display:none">
+    <button class="cb cb-p" onclick="rate('p')"><span class="cb-ico">✅</span><span>Got it</span><span class="cb-sub">Easy</span></button>
+    <button class="cb cb-h" onclick="rate('h')"><span class="cb-ico">🔄</span><span>Review</span><span class="cb-sub">Unsure</span></button>
+    <button class="cb cb-b" onclick="rate('b')"><span class="cb-ico">❌</span><span>Again</span><span class="cb-sub">Hard</span></button>
+  </div>
+</div>
+<script>
+const ALL = [
+  // ══════ RACING VOCAB ══════
+  {w:"speed",p:"noun",d:"how fast something moves",cat:"Racing",ex:"Speed, I am speed!"},
+  {w:"focus",p:"verb/noun",d:"to concentrate; full attention on one thing",cat:"Racing",ex:"OK. Here we go. Focus."},
+  {w:"race",p:"noun/verb",d:"a competition of speed; to compete",cat:"Racing",ex:"I was just preparing for a race."},
+  {w:"rookie",p:"noun",d:"a first-year competitor; beginner",cat:"Racing",ex:"That's Jackson Storm. He's one of the rookies."},
+  {w:"veteran",p:"noun/adj",d:"experienced person who has done something a long time",cat:"Racing",ex:"Unlike the veterans of yesterday..."},
+  {w:"lap",p:"noun",d:"one full trip around a track",cat:"Racing",ex:"Racing is 500 of those — everybody's fighting to move up, lap after lap."},
+  {w:"pit stop",p:"noun",d:"a brief stop during a race for tires and fuel",cat:"Racing",ex:"Into the pits go Lightning McQueen, Bobby Swift and Cal Weathers."},
+  {w:"pole position",p:"noun",d:"starting position at the front of the race grid",cat:"Racing",ex:"Storm settles into the pole position."},
+  {w:"draft",p:"verb/noun",d:"to drive closely behind another car to reduce wind resistance",cat:"Racing",ex:"The next-gens are taking advantage of racin' data."},
+  {w:"downforce",p:"noun",d:"air pressure pushing a car down for better grip",cat:"Racing",ex:"Tire pressure, downforce, weight distribution, aerodynamics."},
+  {w:"aerodynamics",p:"noun",d:"how air moves around an object; affects speed",cat:"Racing",ex:"Storm exploits aerodynamics and all the numbers."},
+  {w:"drag coefficient",p:"noun",d:"a measure of air resistance — lower is faster",cat:"Racing",ex:"2% lower drag coefficient."},
+  {w:"simulator",p:"noun",d:"a machine that imitates a real experience for training",cat:"Racing",ex:"These machines create a virtual racing experience."},
+  {w:"traction",p:"noun",d:"grip between tires and the road surface",cat:"Racing",ex:"Pick a line on the compacted sand — you gotta have traction."},
+  {w:"spin out",p:"phrasal verb",d:"to lose control and skid in circles",cat:"Racing",ex:"Pick a straight line so you don't spin out!"},
+  {w:"finish line",p:"noun",d:"the line that marks the end of a race",cat:"Racing",ex:"Our finish line will be the abandoned pier in the distance."},
+  {w:"top speed",p:"noun",d:"the maximum speed something can reach",cat:"Racing",ex:"Storm, what's your top speed?"},
+  {w:"slump",p:"noun",d:"a period of poor performance",cat:"Racing",ex:"It's just a slump. We'll get 'em next week."},
+  {w:"upset",p:"noun",d:"an unexpected victory by the less-favoured side",cat:"Racing",ex:"It's Jackson Storm for the win. A huge upset!"},
+  {w:"neck and neck",p:"phrase",d:"very close together in a race or competition",cat:"Racing",ex:"Lightning and Cal become neck and neck."},
+  {w:"comeback",p:"noun",d:"a return to success after a period of failure",cat:"Racing",ex:"It was gonna be the comeback story of the year."},
+  {w:"retire",p:"verb",d:"to stop competing permanently",cat:"Racing",ex:"Is he prepared to retire?"},
+  {w:"crew chief",p:"noun",d:"the person in charge of a racing team's strategy and pit stops",cat:"Racing",ex:"His crew chief Smokey is loving it."},
+
+  // ══════ FEELINGS & ATTITUDES ══════
+  {w:"lonely",p:"adj",d:"feeling sad because you are alone",cat:"Feelings",ex:"I just don't want you to be lonely."},
+  {w:"quiet",p:"adj/noun",d:"making little or no noise; calm",cat:"Feelings",ex:"I need a little quiet."},
+  {w:"focus",p:"noun",d:"the state of concentrating fully",cat:"Feelings",ex:"How do you keep your focus racing against Bobby and Cal?"},
+  {w:"confident",p:"adj",d:"feeling sure of yourself and your abilities",cat:"Feelings",ex:"They were bigger, stronger and so confident."},
+  {w:"fearless",p:"adj",d:"without fear; brave",cat:"Feelings",ex:"You seemed so fearless."},
+  {w:"remorseful",p:"adj",d:"feeling deep regret for something you did",cat:"Feelings",ex:"Lightning looks extremely remorseful."},
+  {w:"enraged",p:"adj",d:"extremely angry",cat:"Feelings",ex:"Lightning McQueen, enraged."},
+  {w:"devastated",p:"adj",d:"very shocked and upset",cat:"Feelings",ex:"What should have been a scene of jubilation has turned tragic."},
+  {w:"motivated",p:"adj",d:"having a strong desire to do something",cat:"Feelings",ex:"It's all about motivation, Mr. McQueen."},
+  {w:"reluctant",p:"adj",d:"unwilling; not wanting to do something",cat:"Feelings",ex:"Cruz is reluctant to race in the demolition derby."},
+  {w:"admire",p:"verb",d:"to respect and look up to someone greatly",cat:"Feelings",ex:"I grew up watching you on TV!"},
+  {w:"humiliate",p:"verb",d:"to make someone feel ashamed or embarrassed",cat:"Feelings",ex:"Talk about humiliating."},
+  {w:"regret",p:"verb/noun",d:"to feel sorry about something that happened",cat:"Feelings",ex:"It was my one shot and I didn't take it."},
+  {w:"grief",p:"noun",d:"deep sadness, especially after a loss",cat:"Feelings",ex:"Lightning is very sad watching the video about Doc."},
+  {w:"hope",p:"noun/verb",d:"a feeling that something good will happen",cat:"Feelings",ex:"Mater, you're brilliant. I get to go to Thomasville!"},
+  {w:"determined",p:"adj",d:"having made a firm decision to do something",cat:"Feelings",ex:"I decide when I'm done."},
+
+  // ══════ ACTIONS & VERBS ══════
+  {w:"prepare",p:"verb",d:"to get ready for something",cat:"Actions",ex:"I was just preparing for a race."},
+  {w:"accelerate",p:"verb",d:"to increase speed",cat:"Actions",ex:"His car accelerates and gains on a race car."},
+  {w:"overtake",p:"verb",d:"to pass someone by going faster",cat:"Actions",ex:"Cruz bounces off a wall and flips over Jackson."},
+  {w:"skid",p:"verb",d:"to slide out of control on a surface",cat:"Actions",ex:"Lightning was skidded out of control."},
+  {w:"flip",p:"verb",d:"to turn upside down or over",cat:"Actions",ex:"When Lightning was in the air, and flips."},
+  {w:"crash",p:"verb/noun",d:"to collide violently; a violent collision",cat:"Actions",ex:"After such a devastating crash."},
+  {w:"whistle",p:"verb",d:"to make a high sound by blowing air through your lips",cat:"Actions",ex:"Mater taught how to sing and whistle at the same time."},
+  {w:"visualize",p:"verb",d:"to form a mental picture of something",cat:"Actions",ex:"Visualize yourself driving fast on a steep hill."},
+  {w:"resign",p:"verb",d:"to formally leave a job or position",cat:"Actions",ex:"I resign as your trainer!"},
+  {w:"recruit",p:"verb",d:"to find and hire someone for a job",cat:"Actions",ex:"Tex wants Cruz to race for Team Dinoco."},
+  {w:"exploit",p:"verb",d:"to use something to gain an advantage",cat:"Actions",ex:"Storm achieves his top speeds by exploiting the numbers."},
+  {w:"replace",p:"verb",d:"to take the place of someone or something",cat:"Actions",ex:"I'm giving your number to someone new."},
+  {w:"endorse",p:"verb",d:"to publicly support a product or person",cat:"Actions",ex:"Product endorsements!"},
+  {w:"train",p:"verb",d:"to practise and prepare for a sport or task",cat:"Actions",ex:"I'll train like I did with Doc!"},
+  {w:"wipe out",p:"phrasal verb",d:"to crash or fall badly",cat:"Actions",ex:"Lightning flies into the air and smashes to the field."},
+  {w:"pull over",p:"phrasal verb",d:"to move a vehicle to the side and stop",cat:"Actions",ex:"Mack, pull over! Back it up!"},
+
+  // ══════ CHARACTERS ══════
+  {w:"Lightning McQueen",p:"character",d:"the main character — famous racing car number 95",cat:"Characters",ex:"I am speed."},
+  {w:"Cruz Ramirez",p:"character",d:"Lightning's trainer who secretly dreams of being a racer",cat:"Characters",ex:"I wanted to become a racer forever! Because of you!"},
+  {w:"Jackson Storm",p:"character",d:"the antagonist — a fast next-gen rookie racer",cat:"Characters",ex:"You have no idea what a pleasure it is to finally beat you."},
+  {w:"Mater",p:"character",d:"Lightning's best friend — a rusty tow truck",cat:"Characters",ex:"I just don't want you to be lonely."},
+  {w:"Doc Hudson",p:"character",d:"Lightning's late mentor — the Fabulous Hudson Hornet",cat:"Characters",ex:"That ain't racing. That wasn't even a Sunday drive."},
+  {w:"Smokey",p:"character",d:"Doc Hudson's old crew chief, a wise mentor",cat:"Characters",ex:"Was starting to think I might never meet you."},
+  {w:"Sally Carrera",p:"character",d:"Lightning's girlfriend — a blue Porsche",cat:"Characters",ex:"Don't fear failure. Be afraid of not having the chance."},
+  {w:"Sterling",p:"character",d:"Lightning's new sponsor — prioritises money over racing",cat:"Characters",ex:"I'm not gonna race you."},
+  {w:"Miss Fritter",p:"character",d:"the champion of the Thunder Hollow demolition derby",cat:"Characters",ex:"I'm about to commit a moving violation."},
+  {w:"Louise Nash",p:"character",d:"a legendary retired female racer with 38 wins",cat:"Characters",ex:"Louise Barnstormer Nash had 38 wins!"},
+  {w:"Tex Dinoco",p:"character",d:"the wealthy owner of Team Dinoco",cat:"Characters",ex:"I would be tickled pink to have you race for Team Dinoco."},
+
+  // ══════ STORY THEMES ══════
+  {w:"legacy",p:"noun",d:"something left behind for future generations",cat:"Themes",ex:"I think of this as your legacy."},
+  {w:"mentor",p:"noun",d:"an experienced person who guides someone less experienced",cat:"Themes",ex:"Doc Hudson was Lightning's mentor."},
+  {w:"underdog",p:"noun",d:"a competitor expected to lose",cat:"Themes",ex:"Nobody expected Cruz to win the Florida 500."},
+  {w:"opportunity",p:"noun",d:"a chance to do something",cat:"Themes",ex:"You have the chance. Doc didn't."},
+  {w:"dream",p:"noun/verb",d:"a strong hope or ambition",cat:"Themes",ex:"I wanted to become a racer forever!"},
+  {w:"obstacle",p:"noun",d:"something that makes progress difficult",cat:"Themes",ex:"She trains young racers to push through their own obstacles."},
+  {w:"sacrifice",p:"noun/verb",d:"giving up something important for something else",cat:"Themes",ex:"Cruz gave up her dream of racing to become a trainer."},
+  {w:"courage",p:"noun",d:"bravery; willingness to face fear",cat:"Themes",ex:"Cruz finally finds the courage to race."},
+  {w:"identity",p:"noun",d:"who you truly are",cat:"Themes",ex:"Yes, I do belong on this track!"},
+  {w:"generation",p:"noun",d:"a group of people born around the same time",cat:"Themes",ex:"Jackson Storm is part of the next generation of high-tech racers."},
+  {w:"belong",p:"verb",d:"to be in the right place; to fit in",cat:"Themes",ex:"I figured out that I didn't belong."},
+  {w:"prove",p:"verb",d:"to show that something is true",cat:"Themes",ex:"I was gonna prove them wrong."},
+
+  // ══════ KEY DIALOGUE WORDS ══════
+  {w:"loosen",p:"verb",d:"to make less tight or stiff",cat:"Dialogue",ex:"We need to loosen those ancient joints!"},
+  {w:"ancient",p:"adj",d:"very old",cat:"Dialogue",ex:"We need to loosen those ancient joints!"},
+  {w:"brittle",p:"adj",d:"hard but easily broken; fragile",cat:"Dialogue",ex:"You're brittle like a fossil."},
+  {w:"fossil",p:"noun",d:"remains of an ancient creature; informal: very old person",cat:"Dialogue",ex:"You're brittle like a fossil."},
+  {w:"conventional",p:"adj",d:"following what is usually done; traditional",cat:"Dialogue",ex:"Lightning's taking a somewhat unconventional approach."},
+  {w:"unconventional",p:"adj",d:"not following the usual way",cat:"Dialogue",ex:"Lightning's taking a somewhat unconventional approach."},
+  {w:"crafty",p:"adj",d:"clever, especially in a cunning way",cat:"Dialogue",ex:"McQueen is a crafty veteran champ."},
+  {w:"elder",p:"adj/noun",d:"older; a more experienced person",cat:"Dialogue",ex:"He's the elder statesman of the sport."},
+  {w:"statesman",p:"noun",d:"an experienced and respected leader",cat:"Dialogue",ex:"He's the elder statesman of the sport."},
+  {w:"unprecedented",p:"adj",d:"never done or known before",cat:"Dialogue",ex:"An unprecedented 213 miles an hour."},
+  {w:"probability",p:"noun",d:"how likely something is to happen",cat:"Dialogue",ex:"Storm's probability of winning is 95.2 percent."},
+  {w:"statistical analyst",p:"noun",d:"a person who studies data and numbers",cat:"Dialogue",ex:"I prefer the term statistical analyst."},
+  {w:"cruncher",p:"noun (informal)",d:"someone who works with a lot of numbers",cat:"Dialogue",ex:"Professional number cruncher, Miss Natalie Certain."},
+  {w:"saturation",p:"noun",d:"filling a market completely",cat:"Dialogue",ex:"We are talking saturation on all continents."},
+  {w:"infomercial",p:"noun",d:"a long TV advertisement that looks like a programme",cat:"Dialogue",ex:"Movie deals, infomercials, product endorsements!"},
+  {w:"wrath",p:"noun",d:"extreme, violent anger",cat:"Dialogue",ex:"You're about to feel the wrath of the Lower Belleville County Unified School District!"},
+  {w:"violation",p:"noun",d:"breaking a rule or law",cat:"Dialogue",ex:"I'm about to commit a moving violation."},
+  {w:"incognito",p:"adj/adv",d:"with your identity hidden",cat:"Dialogue",ex:"You, sir, are officially incognito."},
+  {w:"avid",p:"adj",d:"very enthusiastic and keen",cat:"Dialogue",ex:"I'm a fan, maybe your most avid."},
+  {w:"tickled pink",p:"phrase",d:"very pleased and happy",cat:"Dialogue",ex:"I would be tickled pink to have you race for Team Dinoco."},
+  {w:"finito",p:"exclamation",d:"finished; over (from Italian)",cat:"Dialogue",ex:"Last! Final! Finito!"},
+  {w:"flabby",p:"adj",d:"soft and lacking firmness; out of shape",cat:"Dialogue",ex:"With flabby tires!"},
+  {w:"drip pan",p:"noun",d:"a container placed under a machine to catch leaks",cat:"Dialogue",ex:"Is that a drip pan?!"},
+  {w:"paparazzi",p:"noun",d:"photographers who follow famous people",cat:"Dialogue",ex:"Guido: Paparazzi."},
+  {w:"mudflap",p:"noun",d:"a flap behind a wheel to stop mud splashing",cat:"Dialogue",ex:"If I don't win, I'll sell all the mudflaps you got."},
+  {w:"bumper cream",p:"noun",d:"a fictional product for polishing car bumpers",cat:"Dialogue",ex:"We're running out of bumper cream to sell."},
+
+  // ══════ PLACES ══════
+  {w:"Radiator Springs",p:"place",d:"Lightning McQueen's home town",cat:"Places",ex:"Four months later, at Radiator Springs."},
+  {w:"Fireball Beach",p:"place",d:"a famous beach where old racing legends trained",cat:"Places",ex:"Where all the old greats used to race!"},
+  {w:"Thunder Hollow",p:"place",d:"a small town with a demolition derby track",cat:"Places",ex:"There's a dirt track there! That's what I need!"},
+  {w:"Thomasville",p:"place",d:"Doc Hudson's hometown where Smokey lives",cat:"Places",ex:"I get to go to Thomasville!"},
+  {w:"Willy's Butte",p:"place",d:"the famous red-rock track near Radiator Springs",cat:"Places",ex:"Welcome all, to historical Willy's Butte!"},
+  {w:"Florida 500",p:"place/event",d:"the final race of the Piston Cup season",cat:"Places",ex:"Welcome to the Florida International Speedway for the Florida 500."},
+];
+
+// ── State ──────────────────────────────────────────────────────────────────────
+let deck=[], filtered=[], idx=0, shown=false;
+let counts={p:0,h:0,b:0};
+let activeFilter='ALL';
+
+const CAT_COLORS = {
+  "Racing":    {bg:"#1a0a00",tx:"#fbbf24",bc:"#78350f"},
+  "Feelings":  {bg:"#1a0a1a",tx:"#f9a8d4",bc:"#831843"},
+  "Actions":   {bg:"#0a1a0a",tx:"#86efac",bc:"#166534"},
+  "Characters":{bg:"#0a0a1a",tx:"#93c5fd",bc:"#1e3a8a"},
+  "Themes":    {bg:"#1a1a0a",tx:"#fde68a",bc:"#854d0e"},
+  "Dialogue":  {bg:"#0a1a1a",tx:"#67e8f9",bc:"#0e7490"},
+  "Places":    {bg:"#1a0a0a",tx:"#fca5a5",bc:"#7f1d1d"},
+};
+
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function buildFilters(){
+  const cats=[...new Set(ALL.map(c=>c.cat))];
+  const bar=document.getElementById('filter-bar');
+  bar.innerHTML='';
+  ['ALL',...cats].forEach(c=>{
+    const b=document.createElement('button');
+    b.className='fb'+(c==='ALL'?' on':'');
+    b.textContent=c==='ALL'?'All':c;
+    b.onclick=()=>setFilter(c,b);
+    bar.appendChild(b);
+  });
+}
+
+function setFilter(cat,btn){
+  activeFilter=cat;
+  document.querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  filtered=cat==='ALL'?[...ALL]:ALL.filter(c=>c.cat===cat);
+  deck=shuffle([...filtered]);
+  idx=0;shown=false;counts={p:0,h:0,b:0};
+  updateCounts();renderCard();
+}
+
+function updateCounts(){
+  document.getElementById('cnt-p').textContent=counts.p;
+  document.getElementById('cnt-h').textContent=counts.h;
+  document.getElementById('cnt-b').textContent=counts.b;
+  const done=counts.p+counts.h+counts.b;
+  const total=deck.length;
+  document.getElementById('ctr-txt').textContent=(idx<total?(idx+1):total)+' / '+total;
+  document.getElementById('pl-done').textContent=done+' done';
+  document.getElementById('pl-left').textContent=(total-done)+' left';
+  document.getElementById('pbar').style.width=(total?Math.round(done/total*100):0)+'%';
+  document.getElementById('cur-cat').textContent=activeFilter==='ALL'?'ALL':activeFilter;
+  document.getElementById('sub-info').textContent='Cars 3 · '+total+' words · '+activeFilter;
+}
+
+function renderCard(){
+  const area=document.getElementById('card-area');
+  const btnRow=document.getElementById('btn-row');
+  if(idx>=deck.length){btnRow.style.display='none';area.innerHTML=renderResult();return;}
+  const c=deck[idx];
+  shown=false;btnRow.style.display='none';
+  const s=CAT_COLORS[c.cat]||{bg:"#1c0d00",tx:"#fbbf24",bc:"#78350f"};
+  const len=c.w.length;
+  const cls=len>20?'term-xs':len>12?'term-sm':'term';
+  area.innerHTML=`
+  <div class="card" id="main-card" onclick="showAnswer()">
+    <div class="card-badges">
+      <span class="card-num">#${idx+1} / ${deck.length}</span>
+      <span class="cat-b" style="background:${s.bg};color:${s.tx};border-color:${s.bc}">${c.cat}</span>
+    </div>
+    <div class="${cls}">${c.w}</div>
+    <div class="pos">${c.p}</div>
+    <div class="tap">👆 Tap for definition</div>
+  </div>`;
+  updateCounts();
+}
+
+function showAnswer(){
+  if(shown)return;
+  shown=true;
+  const c=deck[idx];
+  const card=document.getElementById('main-card');
+  if(card){const tap=card.querySelector('.tap');if(tap)tap.remove();}
+  const exHtml=c.ex?`<div class="ex">"${c.ex}"</div>`:'';
+  if(card){
+    card.insertAdjacentHTML('beforeend',`
+      <div class="ans">
+        <div class="dl"></div>
+        <div class="ans-box">
+          <div class="def">${c.d}</div>
+          ${exHtml}
+        </div>
+      </div>`);
+  }
+  document.getElementById('btn-row').style.display='flex';
+}
+
+function rate(r){
+  counts[r]++;idx++;shown=false;
+  document.getElementById('btn-row').style.display='none';
+  renderCard();
+}
+
+function renderResult(){
+  const total=deck.length;
+  const pct=Math.round(counts.p/total*100);
+  return`<div class="res">
+    <div class="res-ico">${pct>=80?'🏆':pct>=60?'💪':'📚'}</div>
+    <div class="res-title">${pct>=80?'Ka-chow!':pct>=60?'Speed, I am speed!':'Keep training!'}</div>
+    <div class="res-sub">Got <strong>${counts.p}</strong> out of <strong>${total}</strong> (${pct}%).</div>
+    <div class="srow">
+      <div class="sbox sbp"><div class="sn">${counts.p}</div><div class="sl">✅ Got it</div></div>
+      <div class="sbox sbh"><div class="sn">${counts.h}</div><div class="sl">🔄 Review</div></div>
+      <div class="sbox sbb"><div class="sn">${counts.b}</div><div class="sl">❌ Again</div></div>
+    </div>
+    <button class="retry-btn" onclick="retryAll()">🔄 Race Again</button>
+    <button class="next-btn" onclick="retryHard()">❌ Hard Words Only</button>
+  </div>`;
+}
+
+function retryAll(){deck=shuffle([...filtered]);idx=0;shown=false;counts={p:0,h:0,b:0};updateCounts();renderCard();}
+function retryHard(){deck=shuffle(deck.length?deck:[...filtered]);idx=0;shown=false;counts={p:0,h:0,b:0};updateCounts();renderCard();}
+
+buildFilters();
+filtered=[...ALL];
+deck=shuffle([...filtered]);
+updateCounts();
+renderCard();
+</script>
+</body>
+</html>
