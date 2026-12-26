@@ -41,7 +41,7 @@ const flashcards = [
     categoryColor: '#1a0a00', categoryTextColor: '#fbbf24',
     icon: '🏎️',
     title: 'Cars 3 — Vocabulary Flashcard',
-    kartu: 110,
+    kartu: 142,
     level: 'Racing · Feelings · Actions · Characters · Themes · Dialogue · Places',
     route: '/game/cars3-vocab',
   },
