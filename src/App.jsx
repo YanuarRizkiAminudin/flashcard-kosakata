@@ -50,11 +50,13 @@ function App() {
       <Route path="/game/satish-vocab2" element={<GamePage file="flashcard_lengkap_intact/satish_vocab2.html" title="Satish — 來！學華語 L7–L8" />} />
       <Route path="/game/satish-kinship" element={<GamePage file="flashcard_lengkap_intact/satish_kinship.html" title="Satish — 親屬稱謂 Kinship Unit" />} />
       <Route path="/game/satish-english" element={<GamePage file="flashcard_lengkap_intact/satish_english.html" title="Satish — English Vocabulary" />} />
+      <Route path="/game/satish-english2" element={<GamePage file="flashcard_lengkap_intact/satish_english2.html" title="Satish — English Vocabulary 2" />} />
       <Route path="/game/yanuar-sempro" element={<GamePage file="flashcard_lengkap_intact/yanuar_sempro.html" title="Yanuar — Seminar Proposal APD" />} />
       <Route path="/game/yanuar-istilah" element={<GamePage file="flashcard_lengkap_intact/yanuar_istilah.html" title="Yanuar — Istilah Skripsi APD" />} />
       <Route path="/game/yanuar-glosarium" element={<GamePage file="flashcard_lengkap_intact/yanuar_glosarium.html" title="Yanuar — Glosarium Skripsi Lengkap" />} />
       <Route path="/game/yanuar-glosarium2" element={<GamePage file="flashcard_lengkap_intact/yanuar_glosarium2.html" title="Yanuar — Glosarium Skripsi Bag. 2" />} />
-      <Route path="/game/cars3-vocab" element={<GamePage file="flashcard_lengkap_intact/cars3_vocab.html" title="Cars 3 — Vocabulary Flashcard" />} />
+      <Route path="/game/cars3-vocab" element={<GamePage file="flashcard_lengkap_intact/cars3_vocab.html" title="Cars 3 — Vocabulary Part 1" />} />
+      <Route path="/game/cars3-vocab2" element={<GamePage file="flashcard_lengkap_intact/cars3_vocab2.html" title="Cars 3 — Vocabulary Part 2" />} />
       <Route path="/game/convenience-store" element={<GamePage file="flashcard_lengkap_intact/convenience_store.html" title="便利商店 — Percakapan Kasir Taiwan" />} />
       <Route path="/game/nfu-group-chat" element={<GamePage file="flashcard_lengkap_intact/nfu_group_chat.html" title="NFU Internship Group Chat" />} />
       <Route path="/game/discourse-markers" element={<GamePage file="flashcard_lengkap_intact/discourse_markers.html" title="Discourse Markers — Kata Penghubung" />} />

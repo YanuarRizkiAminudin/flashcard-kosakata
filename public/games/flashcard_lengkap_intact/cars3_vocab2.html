@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cars 3 — Vocabulary Part 2</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#eef2f7;font-family:"DM Sans",sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px 12px 40px;}
+#app{width:100%;max-width:560px;}
+h1{font-size:15px;font-weight:700;color:#1a1814;text-align:center;margin-bottom:3px;}
+.sub{font-size:12px;color:#8a8478;text-align:center;margin-bottom:10px;}
+.mode-sw{display:flex;background:#fff;border:1px solid #e8e4dc;border-radius:99px;padding:3px;gap:2px;margin-bottom:10px;}
+.mode-sw label{flex:1;text-align:center;font-size:11px;font-weight:600;cursor:pointer;padding:6px 8px;border-radius:99px;color:#8a8478;transition:all .2s;user-select:none;}
+.mode-sw input[type=radio]{display:none;}
+.mode-sw input[type=radio]:checked+label{background:linear-gradient(135deg,#dc2626,#f59e0b);color:#fff;box-shadow:0 2px 8px rgba(220,38,38,.3);}
+.filters{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-bottom:8px;}
+.fb{padding:5px 12px;border-radius:99px;border:1px solid #e8e4dc;background:#fff;color:#8a8478;font-size:11px;font-weight:600;cursor:pointer;transition:all .15s;}
+.fb:hover{border-color:#dc2626;color:#dc2626;}
+.fb.on{background:#dc2626;color:#fff;border-color:#dc2626;}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;}
+.badge{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:3px 11px;border-radius:99px;background:#fef2f2;color:#dc2626;}
+.ctr{font-size:13px;color:#8a8478;}
+.pbar-bg{height:4px;background:#e8e4dc;border-radius:99px;margin-bottom:.4rem;}
+.pbar{height:4px;background:linear-gradient(90deg,#dc2626,#f59e0b);border-radius:99px;transition:width .4s;}
+.plabels{display:flex;justify-content:space-between;font-size:11px;color:#8a8478;margin-bottom:.7rem;}
+.pills{display:flex;gap:6px;margin-bottom:.8rem;}
+.pill{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;padding:6px 4px;border-radius:99px;border:1px solid;font-size:12px;font-weight:500;}
+.pl-p{background:#f0fdf4;border-color:#86efac;color:#15803d;}
+.pl-h{background:#fef3e2;border-color:#f5c97a;color:#a05c00;}
+.pl-b{background:#fff1f2;border-color:#fca5a5;color:#dc2626;}
+.dot{width:6px;height:6px;border-radius:50%;display:inline-block;}
+.dp{background:#15803d;}.dh{background:#a05c00;}.db{background:#dc2626;}
+.card{background:#fff;border:1px solid #e8e4dc;border-radius:20px;box-shadow:0 4px 20px rgba(220,38,38,.08);min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.6rem 1.4rem;margin-bottom:.8rem;cursor:pointer;position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s;}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#dc2626,#f59e0b);}
+.card:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(220,38,38,.15);}
+.card-badges{display:flex;gap:6px;margin-bottom:.8rem;flex-wrap:wrap;justify-content:center;}
+.card-num{font-size:10px;font-weight:600;color:#a0aec0;background:#f7f8fa;border:1px solid #e8e4dc;border-radius:99px;padding:2px 8px;}
+.cat-badge{font-size:10px;font-weight:700;border-radius:99px;padding:2px 10px;}
+.word-big{font-size:36px;font-weight:700;color:#1a1814;text-align:center;line-height:1.2;}
+.word-med{font-size:24px;font-weight:700;color:#1a1814;text-align:center;line-height:1.3;}
+.word-sm{font-size:18px;font-weight:700;color:#1a1814;text-align:center;line-height:1.4;}
+.word-xs{font-size:14px;font-weight:700;color:#1a1814;text-align:center;line-height:1.5;}
+.pos-tag{font-size:11px;color:#8a8478;text-align:center;margin-top:4px;font-style:italic;}
+.tap{font-size:12px;color:#b0a8c4;margin-top:1rem;display:flex;align-items:center;gap:5px;}
+.ans{margin-top:.8rem;width:100%;animation:fup .25s ease;}
+@keyframes fup{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+.dl{width:36px;height:1px;background:#e8e4dc;margin:0 auto .7rem;}
+.atag{font-size:9px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:#b0a8c4;margin-bottom:6px;text-align:center;}
+.ans-box{background:#fef2f2;border:1.5px solid #fca5a5;border-radius:12px;padding:12px 16px;width:100%;text-align:center;}
+.ans-type{font-size:11px;color:#dc2626;font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin-bottom:4px;}
+.ans-def{font-size:14px;color:#1a1814;font-weight:600;margin-bottom:6px;line-height:1.5;}
+.ans-example{background:#fffbeb;border:1px solid #fde68a;border-radius:8px;padding:8px 12px;margin-top:8px;font-size:12px;color:#92400e;line-height:1.6;text-align:left;font-style:italic;}
+.front-def{font-size:16px;font-weight:600;color:#1a1814;text-align:center;background:#fef2f2;border:1.5px solid #fca5a5;border-radius:12px;padding:14px 20px;width:100%;line-height:1.5;}
+.btnrow{display:flex;gap:7px;margin-bottom:.7rem;}
+.cb{flex:1;padding:10px 5px;border-radius:13px;border:1.5px solid;font-family:"DM Sans",sans-serif;font-size:11px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:all .14s;}
+.cb-ico{font-size:17px;}.cb-sub{font-size:9px;font-weight:500;opacity:.7;}
+.cb-p{background:#f0fdf4;border-color:#86efac;color:#15803d;}.cb-p:hover{background:#dcfce7;}
+.cb-h{background:#fef3e2;border-color:#f5c97a;color:#a05c00;}.cb-h:hover{background:#fde8c2;}
+.cb-b{background:#fff1f2;border-color:#fca5a5;color:#dc2626;}.cb-b:hover{background:#fee2e2;}
+.res{text-align:center;padding:.8rem 0;}
+.res-ico{font-size:52px;margin-bottom:.7rem;}
+.res-title{font-size:20px;font-weight:700;color:#1a1814;margin-bottom:.3rem;}
+.res-sub{font-size:13px;color:#8a8478;margin-bottom:1.2rem;line-height:1.6;}
+.srow{display:flex;gap:7px;margin-bottom:1.2rem;}
+.sbox{flex:1;padding:10px 5px;border-radius:13px;border:1px solid;text-align:center;}
+.sn{font-size:22px;font-weight:700;}.sl{font-size:10px;margin-top:2px;font-weight:500;}
+.sbp{background:#f0fdf4;border-color:#86efac;color:#15803d;}
+.sbh{background:#fef3e2;border-color:#f5c97a;color:#a05c00;}
+.sbb{background:#fff1f2;border-color:#fca5a5;color:#dc2626;}
+.retry-btn,.next-btn{width:100%;padding:13px;border-radius:14px;border:none;font-family:"DM Sans",sans-serif;font-size:14px;font-weight:700;cursor:pointer;margin-bottom:8px;}
+.retry-btn{background:linear-gradient(135deg,#dc2626,#f59e0b);color:#fff;}
+.next-btn{background:#f3f4f6;color:#374151;}
+</style>
+</head>
+<body>
+<div id="app">
+  <h1>🏎️ Cars 3 — Vocabulary Part 2</h1>
+  <p class="sub" id="sub-info">Every word from the script · Part 2</p>
+  <div class="mode-sw">
+    <input type="radio" name="mode" id="m1" value="word" checked><label for="m1">Word → Def</label>
+    <input type="radio" name="mode" id="m2" value="def"><label for="m2">Def → Word</label>
+  </div>
+  <div class="filters" id="filter-bar"></div>
+  <div class="topbar"><span class="badge" id="cur-cat">ALL</span><span class="ctr" id="ctr-txt">1 / 1</span></div>
+  <div class="pbar-bg"><div class="pbar" id="pbar" style="width:0%"></div></div>
+  <div class="plabels"><span id="pl-done">0 done</span><span id="pl-left">0 left</span></div>
+  <div class="pills">
+    <div class="pill pl-p"><span class="dot dp"></span><span id="cnt-p">0</span> Got it</div>
+    <div class="pill pl-h"><span class="dot dh"></span><span id="cnt-h">0</span> Review</div>
+    <div class="pill pl-b"><span class="dot db"></span><span id="cnt-b">0</span> Again</div>
+  </div>
+  <div id="card-area"></div>
+  <div class="btnrow" id="btn-row" style="display:none">
+    <button class="cb cb-p" onclick="rate('p')"><span class="cb-ico">✅</span><span>Got it</span><span class="cb-sub">Easy</span></button>
+    <button class="cb cb-h" onclick="rate('h')"><span class="cb-ico">🔄</span><span>Review</span><span class="cb-sub">Unsure</span></button>
+    <button class="cb cb-b" onclick="rate('b')"><span class="cb-ico">❌</span><span>Again</span><span class="cb-sub">Hard</span></button>
+  </div>
+</div>
+<script>
+const ALL_CARDS=[
+// ══════ DIALOGUE LINES (every sentence from the script) ══════
+{w:"Speed. I am speed.",p:"line",d:"McQueen's pre-race mantra — believing in yourself before competing",cat:"Lines",ex:"Speed. I am speed."},
+{w:"One winner, forty-two losers.",p:"line",d:"McQueen's ruthless mindset: only winning matters",cat:"Lines",ex:"One winner, forty-two losers. I eat losers for breakfast."},
+{w:"I eat losers for breakfast.",p:"line",d:"a boast that defeating opponents is easy and routine",cat:"Lines",ex:"I eat losers for breakfast."},
+{w:"Did I use to say that?",p:"line",d:"McQueen questions whether his old aggressive attitude still fits",cat:"Lines",ex:"Did I use to say that?"},
+{w:"Yes, sir. You did!",p:"line",d:"Mater confirms McQueen used to say something with enthusiasm",cat:"Lines",ex:"Yes, sir. You did!"},
+{w:"I just don't want you to be lonely.",p:"line",d:"Mater's reason for sneaking into McQueen's trailer — pure friendship",cat:"Lines",ex:"I just don't want you to be lonely."},
+{w:"I need a little quiet.",p:"line",d:"McQueen asking for peace before his race preparation",cat:"Lines",ex:"I need a little quiet."},
+{w:"Oh, right. You got it, buddy!",p:"line",d:"Mater enthusiastically agreeing to give McQueen silence",cat:"Lines",ex:"Oh, right. You got it, buddy!"},
+{w:"Hey, everybody! Listen up!",p:"line",d:"Mater alerting everyone loudly — the opposite of quiet",cat:"Lines",ex:"Hey, everybody! Listen up!"},
+{w:"My best friend needs quiet! Perfect quiet!",p:"line",d:"Mater ironically shouting to create silence for McQueen",cat:"Lines",ex:"My best friend, Lightning McQueen, needs quiet! Perfect quiet!"},
+{w:"Okay, now where was I?",p:"line",d:"returning to focus after an interruption",cat:"Lines",ex:"(McQueen chuckles) Okay, now where was I?"},
+{w:"That ain't racing.",p:"line",d:"Doc Hudson dismissing something as not true racing",cat:"Lines",ex:"That ain't racing. That wasn't even a Sunday drive."},
+{w:"That wasn't even a Sunday drive.",p:"line",d:"Doc's emphatic comparison — it was relaxed, not competitive",cat:"Lines",ex:"That wasn't even a Sunday drive. It was one lap."},
+{w:"Everybody's fighting to move up.",p:"line",d:"describing the constant competitive struggle inside a real race",cat:"Lines",ex:"Everybody's fighting to move up, lap after lap."},
+{w:"Inside, outside, never touching.",p:"line",d:"Doc describing the precision of real racing — no contact",cat:"Lines",ex:"Inside, outside, never touching. Now that's racing."},
+{w:"Now that's racing.",p:"line",d:"Doc's declaration of what true racing really means",cat:"Lines",ex:"Now that's racing."},
+{w:"I can't argue with THE Doc Hudson.",p:"line",d:"McQueen showing complete respect for his mentor's authority",cat:"Lines",ex:"Well, I can't argue with THE Doc Hudson."},
+{w:"How true.",p:"line",d:"Doc humbly agreeing with what was just said",cat:"Lines",ex:"Doc Hudson: How true? (chuckles)"},
+{w:"Hey, Lightning! Are you ready?",p:"line",d:"Mack knocking to signal it is time to race",cat:"Lines",ex:"Mack: Hey, Lightning! Are you ready?"},
+{w:"Oh yeah. Lightning's ready.",p:"line",d:"McQueen's confident, energised reply before the race",cat:"Lines",ex:"Oh yeah. (opens his eyes) Lightning's ready."},
+{w:"This one's for you, Doc.",p:"line",d:"McQueen dedicating the race to his late mentor",cat:"Lines",ex:"This one's for you, Doc."},
+{w:"Go, Stickers!",p:"line",d:"Sally cheering for Lightning using her nickname for him",cat:"Lines",ex:"Sally Carrera: Go, Stickers!"},
+{w:"Excuse me. Pardon me. Best friend comin' through.",p:"line",d:"Mater pushing through a crowd to get to the front",cat:"Lines",ex:"Mater: Excuse me. Pardon me. Best friend comin' through."},
+{w:"Go, McQueen! Whoo-hoo!",p:"line",d:"Mater enthusiastically cheering for his best friend",cat:"Lines",ex:"Mater: Go, McQueen! Whoo-hoo!"},
+{w:"Hey, Cal! Your blinker's on!",p:"line",d:"McQueen playfully distracting Cal during a race",cat:"Lines",ex:"Lightning McQueen: Hey, Cal! Your blinker's on!"},
+{w:"What? No it's not. Hey! Your... blinker's on.",p:"line",d:"Cal falling for the trick and doing the same back",cat:"Lines",ex:"Cal Weathers: What? No it's not. Hey! Your... blinkers on."},
+{w:"Good comeback, Cal!",p:"line",d:"Bobby Swift mockingly praising Cal's weak retort",cat:"Lines",ex:"Bobby Swift: Good comeback, Cal!"},
+{w:"Getting a car wash too, Cal?",p:"line",d:"McQueen teasing Cal after a pit stop spray",cat:"Lines",ex:"Getting a car wash too, Cal?"},
+{w:"No. You're getting a car wash, McQueen.",p:"line",d:"Cal flipping McQueen's joke back at him",cat:"Lines",ex:"Cal Weathers: No. You're getting a car wash, McQueen."},
+{w:"Congratulations, cupcake!",p:"line",d:"Bobby Swift sarcastically congratulating McQueen after spraying foam",cat:"Lines",ex:"Bobby Swift: Congratulations, cupcake!"},
+{w:"They are gonna pay.",p:"line",d:"McQueen threatening friendly revenge on Bobby and Cal",cat:"Lines",ex:"[spits out some foam] They are gonna pay."},
+{w:"How do you keep your focus racing against Bobby and Cal?",p:"line",d:"Shannon Spokes asking McQueen about competing with friends",cat:"Lines",ex:"Shannon Spokes: How do you keep your focus racing against Bobby and Cal?"},
+{w:"I think the key is we respect each other.",p:"line",d:"McQueen attributing success to mutual respect with rivals",cat:"Lines",ex:"I think the key is we respect each other."},
+{w:"These guys are real class acts.",p:"line",d:"McQueen praising Bobby and Cal as quality competitors",cat:"Lines",ex:"These guys are real class acts."},
+{w:"Guido! Pit stop.",p:"line",d:"Guido announcing he is performing a tyre change",cat:"Lines",ex:"Guido: Pit stop."},
+{w:"Oh, ha-ha. Laugh it up. Real funny.",p:"line",d:"Cal sarcastically responding to McQueen and Bobby laughing",cat:"Lines",ex:"Cal Weathers: Oh, ha-ha. Laugh it up. Real funny."},
+{w:"Stop winning for crying out loud.",p:"line",d:"Rusty joking that McQueen is making their product redundant",cat:"Lines",ex:"Stop winning for crying out loud. We're running out of bumper cream to sell."},
+{w:"We're running out of bumper cream to sell.",p:"line",d:"Rusty's humorous complaint that McQueen keeps winning",cat:"Lines",ex:"We're running out of bumper cream to sell."},
+{w:"Hey, big Tex, how's my favourite competitor?",p:"line",d:"McQueen warmly greeting Tex Dinoco after the race",cat:"Lines",ex:"Hey, big Tex, how's my favorite competitor?"},
+{w:"We were thinking of booting Cal off the Dinoco team.",p:"line",d:"Tex jokingly suggesting he replace Cal with McQueen",cat:"Lines",ex:"We were thinking of booting Cal off the Dinoco team."},
+{w:"I know you can hear me, right? I'm right here.",p:"line",d:"Cal protesting he can hear the conversation about replacing him",cat:"Lines",ex:"Cal Weathers: I know you can hear me, right? I'm right here."},
+{w:"Bye, Cal. See you next week. Or not.",p:"line",d:"McQueen playfully threatening to take Cal's sponsor",cat:"Lines",ex:"Bye, Cal. See you next week. Or not."},
+{w:"Come on, Cal. I'm joking.",p:"line",d:"Tex reassuring Cal that he is not really being replaced",cat:"Lines",ex:"Tex Dinoco: Come on, Cal. I'm joking."},
+{w:"How's the view back there, Bobby?",p:"line",d:"McQueen taunting Bobby who is behind him",cat:"Lines",ex:"Lightning McQueen: How's the view back there, Bobby?"},
+{w:"Well, you better not blink. I'll blow right past ya.",p:"line",d:"Bobby warning McQueen he will overtake him very quickly",cat:"Lines",ex:"Bobby Swift: Well, you better not blink. I'll blow right past ya."},
+{w:"OK, let's see what you got!",p:"line",d:"McQueen accepting Bobby's challenge",cat:"Lines",ex:"Lightning McQueen: Okay, let's see what you got!"},
+{w:"Holy cow!",p:"line",d:"Darrell Cartrip's shocked reaction to Storm's sudden appearance",cat:"Lines",ex:"Darrell Cartrip: Holy cow!"},
+{w:"It's Jackson Storm for the win. A huge upset!",p:"line",d:"Bob Cutlass announcing Storm's shocking first victory",cat:"Lines",ex:"Bob Cutlass: It's Jackson Storm for the win. A huge upset!"},
+{w:"Neither Lightning nor Bobby ever saw him coming.",p:"line",d:"Darrell noting both experienced racers were caught off guard",cat:"Lines",ex:"Darrell Cartrip: Neither Lightning nor Bobby ever saw him coming."},
+{w:"Hey, Bobby. Who is that?",p:"line",d:"McQueen asking about the unfamiliar racer who just won",cat:"Lines",ex:"Lightning McQueen: Hey, Bobby. Who is that?"},
+{w:"Oh, um... That's, uh, Jackson Storm.",p:"line",d:"Bobby identifying the new racer with slight uncertainty",cat:"Lines",ex:"Bobby Swift: Oh, um... That's, uh, Jackson Storm."},
+{w:"Yeah, he's one of the rookies.",p:"line",d:"Cal casually identifying Storm as a first-year competitor",cat:"Lines",ex:"Cal Weathers: Yeah, he's one of the rookies."},
+{w:"Great race today.",p:"line",d:"McQueen being sportsman-like and congratulating Storm",cat:"Lines",ex:"Lightning McQueen: Hey! Jackson Storm, right? Great race today."},
+{w:"Wow! Thank you, Mr. McQueen.",p:"line",d:"Storm's sarcastically respectful opening to McQueen",cat:"Lines",ex:"Jackson Storm: Wow! Thank you, Mr. McQueen."},
+{w:"You have no idea what a pleasure it is for me to finally beat you.",p:"line",d:"Storm's first insult, disguised as a compliment",cat:"Lines",ex:"You have no idea what a pleasure it is for me to finally beat you."},
+{w:"Thanks. Wait a minute. Did you say 'meet' or 'beat'?",p:"line",d:"McQueen slow to realise Storm said 'beat' not 'meet'",cat:"Lines",ex:"Thanks. Wait a minute. Did you say 'meet' or 'beat'?"},
+{w:"I think you heard me.",p:"line",d:"Storm confirming coldly that McQueen heard correctly",cat:"Lines",ex:"Jackson Storm: I think you heard me."},
+{w:"Champ here has been a role model of mine for years.",p:"line",d:"Storm publicly praising McQueen in a condescending way",cat:"Lines",ex:"Champ here has been a role model of mine... for years now."},
+{w:"I mean a lot of years. Right. I love this guy.",p:"line",d:"Storm emphasising McQueen's age while pretending admiration",cat:"Lines",ex:"And I mean a lot of years. Right. I love this guy."},
+{w:"I think I touched a nerve.",p:"line",d:"Storm quietly gloating after upsetting McQueen",cat:"Lines",ex:"Jackson Storm: I think I touched a nerve."},
+{w:"It's a pleasure to be here, Chick.",p:"line",d:"Natalie Certain's polite opening on Chick's show",cat:"Lines",ex:"Natalie Certain: It's a pleasure to be here, Chick."},
+{w:"I prefer the term 'statistical analyst'.",p:"line",d:"Natalie correcting Chick's label of 'number cruncher'",cat:"Lines",ex:"Natalie Certain: I prefer the term statistical analyst."},
+{w:"It's no mystery if you study the data.",p:"line",d:"Natalie saying Storm's success is explainable through numbers",cat:"Lines",ex:"It's no mystery if you study the data, Mr. Hicks."},
+{w:"The racing world is changing.",p:"line",d:"Natalie's summary of the new generation taking over",cat:"Lines",ex:"Natalie Certain: The racing world is changing."},
+{w:"And for the better if it means my old pal Lightning is down for the count.",p:"line",d:"Chick's mean-spirited gloating about McQueen's decline",cat:"Lines",ex:"And for the better if it means my old pal, Lightning, is down for the count."},
+{w:"If I'm certain of anything, Chick, it's that this season is about to get more interesting.",p:"line",d:"Natalie's professional summary of the upcoming competitive season",cat:"Lines",ex:"If I'm certain of anything, it's that this season is about to get more interesting."},
+{w:"Morning, champ. How's our living legend today?",p:"line",d:"Storm mockingly greeting McQueen before a race",cat:"Lines",ex:"Jackson Storm: Morning, champ. How's our living legend today?"},
+{w:"Still very much alive, thank you.",p:"line",d:"McQueen firmly rejecting Storm's implication he is finished",cat:"Lines",ex:"Still very much alive, thank you."},
+{w:"You know, I can't believe I get to race the Lightning McQueen.",p:"line",d:"Storm sarcastically expressing fake admiration",cat:"Lines",ex:"I can't believe I get to race the Lightning McQueen."},
+{w:"In the farewell season.",p:"line",d:"Storm implying this is McQueen's last competitive year",cat:"Lines",ex:"In the farewell season."},
+{w:"What are you talking about?",p:"line",d:"McQueen refusing to accept Storm's narrative about his career",cat:"Lines",ex:"What are you talking about?"},
+{w:"Oh, green flag. Good luck out there, champ.",p:"line",d:"Storm dismissing McQueen as the race is about to start",cat:"Lines",ex:"Green flag. Good luck out there, champ."},
+{w:"You're gonna need it.",p:"line",d:"Storm's parting shot implying McQueen will struggle",cat:"Lines",ex:"You're gonna need it."},
+{w:"Come on, guys. Let's not overreact.",p:"line",d:"McQueen asking reporters to stay calm about his slump",cat:"Lines",ex:"Come on, guys. Let's not overreact."},
+{w:"It's just a slump.",p:"line",d:"McQueen minimising his poor performance streak",cat:"Lines",ex:"It's just a slump. We'll get 'em next week."},
+{w:"No comment. That's enough.",p:"line",d:"McQueen refusing to answer any more press questions",cat:"Lines",ex:"Okay, that's enough. No comment."},
+{w:"Cal Weathers. He's hanging up his Light-years.",p:"line",d:"a reporter breaking the news that Cal is retiring",cat:"Lines",ex:"Cal Weathers. He's hanging up his Light-years."},
+{w:"No. No comment on that either.",p:"line",d:"McQueen refusing to discuss Cal's retirement",cat:"Lines",ex:"No. No comment on that either."},
+{w:"You can't do this! I have raced for you guys for almost ten years!",p:"line",d:"Brick Yardley protesting his sudden dismissal from the team",cat:"Lines",ex:"You can't do this! I have race for you guys in almost ten years!"},
+{w:"Sorry, Brick. My mind's made up.",p:"line",d:"the Vitoline sponsor coldly confirming Brick's firing",cat:"Lines",ex:"Vitoline Sponsor: Sorry, Brick. My mind's made up."},
+{w:"I have two wins last year!",p:"line",d:"Brick desperately trying to justify his place on the team",cat:"Lines",ex:"Brick Yardley: Hey! I have two wins last year!"},
+{w:"All sports changed.",p:"line",d:"the sponsor justifying the change by citing sports evolution",cat:"Lines",ex:"Vitoline Sponsor: All sports changed..."},
+{w:"Name's Danny, bro.",p:"line",d:"Danny Swervez introducing himself as Bobby Swift's replacement",cat:"Lines",ex:"Danny Swervez: (revs his engine) Name's Danny, bro."},
+{w:"Hey, Champ! Where did all your friends go?",p:"line",d:"Storm taunting McQueen as his generation disappears",cat:"Lines",ex:"Jackson Storm: Hey, Champ! Where did all your friends go?"},
+{w:"Come on! Come on! Faster, Guido!",p:"line",d:"McQueen desperately urging Guido to speed up the pit stop",cat:"Lines",ex:"Come on! Come on! Come on! Come on! Faster, Guido, I need to get back out there!"},
+{w:"Hey, McQueen! You all right?",p:"line",d:"Storm mockingly checking on McQueen during the race",cat:"Lines",ex:"Jackson Storm: Hey, McQueen! you all right?"},
+{w:"Don't you worry, pal.",p:"line",d:"Storm's false concern for McQueen",cat:"Lines",ex:"Don't you worry, pal. You've got a good run."},
+{w:"Enjoy your retirement!",p:"line",d:"Storm's cruel parting words as he overtakes McQueen",cat:"Lines",ex:"Enjoy your retirement!"},
+{w:"Storm takes back the lead!",p:"line",d:"Bob Cutlass announcing Storm regaining first place",cat:"Lines",ex:"Bob Cutlass: Storm takes back the lead!"},
+{w:"McQueen is fading! McQueen is fading! Fading fast!",p:"line",d:"Darrell Cartrip's dramatic commentary as McQueen slows",cat:"Lines",ex:"Darrell Cartrip: Unbelievable! McQueen is fading! McQueen is fading! Fading fast!"},
+{w:"No! No! No! No! NO!",p:"line",d:"McQueen's desperate refusal to accept he is losing",cat:"Lines",ex:"(panting and grunting) No! No! No! No! NO!"},
+{w:"I don't want what happened to Doc to happen to me.",p:"line",d:"McQueen expressing his greatest fear to Sally",cat:"Lines",ex:"I don't want what happened to Doc... to happen to me."},
+{w:"But that hasn't happened.",p:"line",d:"Sally correcting McQueen — he still has the chance Doc didn't",cat:"Lines",ex:"Sally Carrera: But that hasn't happened."},
+{w:"Then change it up, try something new.",p:"line",d:"Sally's practical advice to break out of the slump",cat:"Lines",ex:"Then chance it up, try something new."},
+{w:"Don't fear failure. Be afraid of not having the chance.",p:"line",d:"Sally's most important piece of advice to Lightning",cat:"Lines",ex:"Don't fear failure. Be afraid of not having the chance."},
+{w:"You have the chance. Doc didn't.",p:"line",d:"Sally reminding McQueen he still has an opportunity Doc never got",cat:"Lines",ex:"You have the chance. Doc didn't."},
+{w:"I miss you, Lightning. We all do.",p:"line",d:"Sally's heartfelt admission of how much everyone misses McQueen",cat:"Lines",ex:"Sally: I miss you, Lightning. We all do."},
+{w:"Yes, Mater, I am.",p:"line",d:"McQueen finally confirming he is ready to train again",cat:"Lines",ex:"Lightning McQueen: Yes, Mater, I am."},
+{w:"I decide when I'm done.",p:"line",d:"McQueen's declaration of personal control over his career",cat:"Lines",ex:"I decide when I'm done."},
+{w:"I am so excited that I get to train you.",p:"line",d:"Cruz's genuine enthusiasm about working with her idol",cat:"Lines",ex:"Cruz Ramirez: I am so excited that I get to train you."},
+{w:"I grew up watching you on TV!",p:"line",d:"Cruz revealing she was a fan of McQueen since childhood",cat:"Lines",ex:"I grew up watching you on TV!"},
+{w:"These young guys are great and all, but I like a challenge.",p:"line",d:"Cruz calling McQueen a challenge — a compliment or insult?",cat:"Lines",ex:"These young guys are great and all, but I like a challenge."},
+{w:"In fact, I call you my... Senior Project.",p:"line",d:"Cruz's nickname for McQueen — suggesting he is old",cat:"Lines",ex:"In fact, I call you my... Senior Project."},
+{w:"We need to loosen those ancient joints!",p:"line",d:"Cruz beginning McQueen's warm-up with humour",cat:"Lines",ex:"Cruz: We need to loosen those ancient joints!"},
+{w:"Is all this resting necessary?",p:"line",d:"McQueen frustrated by Cruz's slow training approach",cat:"Lines",ex:"McQueen: Is all this resting necessary?"},
+{w:"When do we go on the simulator?",p:"line",d:"McQueen repeatedly asking for the high-tech machine",cat:"Lines",ex:"McQueen: When do we go on the simulator?"},
+{w:"Is that a drip pan?!",p:"line",d:"McQueen horrified to see a tray placed under him on the lift",cat:"Lines",ex:"Lightning McQueen: Is that a... drip pan?!"},
+{w:"Just in case.",p:"line",d:"Cruz's calm reply to McQueen's horror about the drip pan",cat:"Lines",ex:"Cruz Ramirez: Just in case."},
+{w:"How old do you think I am?!",p:"line",d:"McQueen insulted by the drip pan's implication",cat:"Lines",ex:"Lightning McQueen: How old do you think I am?!"},
+{w:"You're all washed up, McQueen.",p:"line",d:"the floor waxer's words in McQueen's hallucination",cat:"Lines",ex:"Floor waxer: You're all washed up, McQueen."},
+{w:"I-I'm sorry, what?",p:"line",d:"McQueen confused between hallucination and reality",cat:"Lines",ex:"Lightning: I-I'm sorry, what?"},
+{w:"I said, floor's all washed up. We're clean.",p:"line",d:"the floor waxer's actual innocent statement",cat:"Lines",ex:"Floor waxer: I said, floor's all washed up, we're clean."},
+{w:"You are about to become the best brand in racing.",p:"line",d:"Sterling pitching his vision for McQueen's commercial future",cat:"Lines",ex:"Sterling: You are about to become the best brand in racing."},
+{w:"We'll be rich beyond belief!",p:"line",d:"Sterling's enthusiastic pitch about the financial potential",cat:"Lines",ex:"Sterling: We'll be rich beyond belief!"},
+{w:"I never really thought of myself as a brand.",p:"line",d:"McQueen uncomfortable with Sterling's commercial view of him",cat:"Lines",ex:"I never really thought of myself as a brand."},
+{w:"I think of this as your legacy.",p:"line",d:"Sterling reframing merchandise as honouring McQueen's career",cat:"Lines",ex:"Sterling: I think of this as your legacy."},
+{w:"That sounds like something that happens after you're... done racing.",p:"line",d:"McQueen slowly realising Sterling is planning his retirement",cat:"Lines",ex:"That... that sounds like something that happens after you're... done racing."},
+{w:"Mr. Sterling, what is this about?",p:"line",d:"McQueen directly asking Sterling to explain his intentions",cat:"Lines",ex:"Mr. Sterling, what is this about?"},
+{w:"Look, Lightning. I'm not gonna race you.",p:"line",d:"Sterling's direct and devastating announcement",cat:"Lines",ex:"Sterling: Look, Lightning. I'm not gonna race you."},
+{w:"What? What do you mean, not race me?",p:"line",d:"McQueen's shocked and disbelieving response",cat:"Lines",ex:"Lightning McQueen: What? What do you mean, not race me?"},
+{w:"I'm not going to Florida?",p:"line",d:"McQueen asking for clarification in disbelief",cat:"Lines",ex:"Lightning McQueen: I'm not going to Florida?"},
+{w:"Your speed and performance just aren't where they need to be.",p:"line",d:"Sterling delivering the painful truth about McQueen's decline",cat:"Lines",ex:"Your speed and performance just aren't where they need to be."},
+{w:"We're talking about speed on a simulator!",p:"line",d:"McQueen arguing that simulator results are not meaningful",cat:"Lines",ex:"We're talking about speed on a simulator! Listen to how crazy that sounds!"},
+{w:"The racing is the reward, not the stuff!",p:"line",d:"McQueen rejecting Sterling's commercial view of success",cat:"Lines",ex:"The racing is the reward, not the stuff!"},
+{w:"I wanna feel the rush of moving 200 miles an hour.",p:"line",d:"McQueen's passionate description of why he races",cat:"Lines",ex:"I wanna feel the rush of moving 200 miles an hour."},
+{w:"That's the reward, Mr. Sterling!",p:"line",d:"McQueen concluding his passionate defence of racing",cat:"Lines",ex:"That's the reward, Mr. Sterling!"},
+{w:"I'll train like I did with Doc!",p:"line",d:"McQueen promising to return to old-fashioned training methods",cat:"Lines",ex:"I'll train like I did with Doc!"},
+{w:"I'll get my tires dirty on every dirt track from here to Florida!",p:"line",d:"McQueen's vow to train the hard, authentic way",cat:"Lines",ex:"I'll get my tires dirty on every dirt track from here to Florida!"},
+{w:"Sacred dirt, right?",p:"line",d:"McQueen invoking the legendary tradition of dirt track racing",cat:"Lines",ex:"Sacred dirt, right? Mr. Sterling, if you care about my legacy..."},
+{w:"You'll let me do this!",p:"line",d:"McQueen asking Sterling to have faith in his comeback plan",cat:"Lines",ex:"If you care about my legacy, you'll let me do this!"},
+{w:"I promise you! I will win!",p:"line",d:"McQueen's confident commitment to Sterling",cat:"Lines",ex:"I promise you! I will win!"},
+{w:"One race?",p:"line",d:"Sterling offering a final chance with a single condition",cat:"Lines",ex:"Sterling: One race?"},
+{w:"If you don't win at Florida, you retire?",p:"line",d:"Sterling confirming the terms of their deal",cat:"Lines",ex:"Sterling: If you don't win at Florida, you retire?"},
+{w:"If I do win, I decide when I'm done. Deal?",p:"line",d:"McQueen's counter-condition — autonomy in exchange for the race",cat:"Lines",ex:"If I do win, I decide when I'm done. Deal?"},
+{w:"Deal.",p:"line",d:"Sterling accepting McQueen's terms",cat:"Lines",ex:"Sterling: Deal."},
+{w:"Thank you, Mr. Sterling. You won't be sorry.",p:"line",d:"McQueen expressing genuine gratitude",cat:"Lines",ex:"Thank you, Mr. Sterling. You won't be sorry."},
+{w:"You talked him into it. Way to go, Mr. McQueen!",p:"line",d:"Cruz congratulating McQueen on persuading Sterling",cat:"Lines",ex:"Cruz: You talked him into it. Way to go, Mr. McQueen!"},
+{w:"You could talk a snowmobile into an air conditioner!",p:"line",d:"Cruz praising McQueen's persuasive ability with a funny image",cat:"Lines",ex:"Cruz: You could talk a snowmobile into an air conditioner!"},
+{w:"You're going with me? With that thing?",p:"line",d:"McQueen surprised Cruz and the treadmill are coming",cat:"Lines",ex:"Lightning McQueen: You're going with me with that thing?"},
+{w:"You're brittle like a fossil.",p:"line",d:"Cruz's blunt assessment of McQueen's physical condition",cat:"Lines",ex:"Cruz: You're brittle like a fossil."},
+{w:"I don't need a trainer out here, Cruz.",p:"line",d:"McQueen resisting Cruz's presence on the beach",cat:"Lines",ex:"I don't need a trainer out here, Cruz."},
+{w:"You're old. What if you fall on this beach and can't get up?",p:"line",d:"Cruz's concern and slight mockery of McQueen's age",cat:"Lines",ex:"Cruz: You're old. What if you have fallen on this beach and can't get up?"},
+{w:"Well, life's a beach. And then you drive.",p:"line",d:"McQueen's witty pun in response to Cruz's concern",cat:"Lines",ex:"Well, life's a beach. And then you drive."},
+{w:"This is beautiful!",p:"line",d:"Cruz's first genuine reaction to Fireball Beach",cat:"Lines",ex:"Cruz: This is beautiful!"},
+{w:"The whole idea is gettin' my tires dirty!",p:"line",d:"McQueen refusing the treadmill in favour of real sand",cat:"Lines",ex:"The whole idea is gettin' my tires dirty! Real racing!"},
+{w:"I don't wanna hit a crab!",p:"line",d:"Cruz's reason for stopping — a small crab on the sand",cat:"Lines",ex:"Cruz Ramirez: I don't wanna hit a crab!"},
+{w:"You gotta be kidding me.",p:"line",d:"McQueen's exasperated reaction to Cruz stopping for a crab",cat:"Lines",ex:"Lightning McQueen: You gotta be kidding me..."},
+{w:"What? It was cute!",p:"line",d:"Cruz defending her reason for stopping — the crab was adorable",cat:"Lines",ex:"Cruz Ramirez: What? It was cute!"},
+{w:"You topped out at 198.",p:"line",d:"Cruz reporting McQueen's disappointing maximum speed",cat:"Lines",ex:"Cruz Ramirez: You topped out at 198."},
+{w:"198. That's it?",p:"line",d:"McQueen frustrated his maximum speed is not improving",cat:"Lines",ex:"Lightning McQueen: 198, That's it?"},
+{w:"Still slower than Storm.",p:"line",d:"Cruz bluntly comparing McQueen's speed to his rival",cat:"Lines",ex:"Cruz Ramirez: Still slower than Storm."},
+{w:"Wasted my whole day.",p:"line",d:"McQueen's negative reaction to the beach training results",cat:"Lines",ex:"Lightning McQueen: Wasted my whole day."},
+{w:"I wouldn't say that.",p:"line",d:"Cruz gently challenging McQueen's negative assessment",cat:"Lines",ex:"Cruz: I wouldn't say that."},
+{w:"It did feel great to be out here doing real racing.",p:"line",d:"Cruz finding joy in the experience even without great results",cat:"Lines",ex:"Cruz: It did feel great to be out here doing real racing."},
+{w:"This isn't real racing. We're on a beach!",p:"line",d:"McQueen dismissing the beach run as not genuine competition",cat:"Lines",ex:"This isn't real racing. We're on a beach!"},
+{w:"All you do is go straight.",p:"line",d:"McQueen pointing out the beach offers no real racing challenge",cat:"Lines",ex:"All you do is go straight. How am I gonna get faster?"},
+{w:"There's a dirt track there! That's what I need!",p:"line",d:"McQueen excited about racing actual competitors at Thunder Hollow",cat:"Lines",ex:"There's a dirt track there! That's what I need! To race against actual racers."},
+{w:"I am a master of disguise.",p:"line",d:"Mack confidently claiming he has disguised McQueen effectively",cat:"Lines",ex:"Mack: Ah, just leave it to me, boss. I am a master of disguise."},
+{w:"Tonight is the night I find my speed!",p:"line",d:"McQueen's confident declaration before the Thunder Hollow race",cat:"Lines",ex:"I can feel it, guys. Tonight is the night I find my speed!"},
+{w:"Uh, yes. That's me! Chester Whipplefilter.",p:"line",d:"McQueen using his incognito alias without hesitation",cat:"Lines",ex:"Yes. That's me! Chester Whipplefilter."},
+{w:"And I'm Frances Beltline.",p:"line",d:"Cruz introducing herself with her own alias",cat:"Lines",ex:"Cruz Ramirez: And I'm Frances Beltline."},
+{w:"Cruz, what are you doing?",p:"line",d:"McQueen surprised Cruz joined in with the alias game",cat:"Lines",ex:"Lightning McQueen: Cruz, what are you doing?"},
+{w:"I'm your trainer. I'm going to track your speed from the infield.",p:"line",d:"Cruz explaining her role during the Thunder Hollow race",cat:"Lines",ex:"I'm your trainer. I'm going to track your speed from the infield, Whipplefilter."},
+{w:"Did he say Crazy Eight?",p:"line",d:"McQueen suddenly realising this is a demolition derby",cat:"Lines",ex:"Did he say Crazy Eight? Whoa."},
+{w:"Come on! Follow me and we'll slip out!",p:"line",d:"McQueen trying to escape before the gate closes",cat:"Lines",ex:"Cruz, this isn't what I thought it was. Come on! Follow me and we'll slip out!"},
+{w:"Rule number 1: Gate closes, you race.",p:"line",d:"Roscoe explaining there is no way out once inside",cat:"Lines",ex:"Roscoe: Rule number 1: Gate closes, you race."},
+{w:"Wait! No, no, no! I'm not a racer!!",p:"line",d:"Cruz panicking when spray-painted and treated as a competitor",cat:"Lines",ex:"Cruz Ramirez: Wait, no, no, no! I'm not a racer!!"},
+{w:"Rule number 2: Last car standin' wins!",p:"line",d:"Roscoe explaining the winning condition of the derby",cat:"Lines",ex:"Roscoe: Rule number 2: Last car standin' wins!"},
+{w:"Rule number 3: No cursing. It's Family Night.",p:"line",d:"Roscoe's unexpectedly wholesome third rule",cat:"Lines",ex:"Roscoe: Rule number 3: No cursing. It's Family Night."},
+{w:"Lookie here, boys. We got us a couple of rookies.",p:"line",d:"Miss Fritter menacingly noticing McQueen and Cruz",cat:"Lines",ex:"Miss Fritter: Lookie here, boys. We got us a couple of rookies."},
+{w:"Your license plate's gonna look real nice in my collection.",p:"line",d:"Miss Fritter threatening to defeat McQueen",cat:"Lines",ex:"Your license plate's gonna look real nice in my collection."},
+{w:"I'm about to commit a moving violation.",p:"line",d:"Miss Fritter's dramatic warning before attacking",cat:"Lines",ex:"Miss Fritter: I'm about to commit a moving violation."},
+{w:"What do I do? I can't steer!",p:"line",d:"Cruz panicking during the demolition derby",cat:"Lines",ex:"Cruz Ramirez: What do I do? I can't steer!"},
+{w:"Turn right to go left! Turn right to go left!",p:"line",d:"McQueen shouting Doc Hudson's dirt track technique to Cruz",cat:"Lines",ex:"Turn right to go left! Turn right to go left!"},
+{w:"That doesn't make any sense!",p:"line",d:"Cruz's confused response to the counter-intuitive instruction",cat:"Lines",ex:"Cruz Ramirez: That doesn't make any sense!"},
+{w:"We love you, Miss Fritter.",p:"line",d:"fans cheering for the demolition derby champion",cat:"Lines",ex:"Mr. Drippy: We love you, Miss Fritter."},
+{w:"Nobody touches him. He is mine!",p:"line",d:"Miss Fritter claiming McQueen as her target",cat:"Lines",ex:"Miss Fritter: Nobody touches him. He is mine!"},
+{w:"You about to feel the wrath of the Lower Belleville County Unified School District!",p:"line",d:"Miss Fritter's most memorable threat",cat:"Lines",ex:"You about to feel the wrath of the Lower Belleville County Unified School District!"},
+{w:"Ladies and gentlemen, we have a winner! Frances Beltline!",p:"line",d:"the announcer declaring Cruz the unexpected winner",cat:"Lines",ex:"Announcer: Ladies and gentleman, we have a winner! Frances Beltline!"},
+{w:"Is that me? That's me! I won! I won!",p:"line",d:"Cruz's joyful, disbelieving reaction to winning",cat:"Lines",ex:"Cruz Ramirez: Is that me? That's me! I won! I won!"},
+{w:"He was always been my favourite! My garage is filled head to toe in 95 posters.",p:"line",d:"Miss Fritter revealing she is actually a huge McQueen fan",cat:"Lines",ex:"Miss Fritter: He was always been my favorite!"},
+{w:"Do you know what happens if I lose this race?!",p:"line",d:"McQueen beginning his angry outburst at Cruz",cat:"Lines",ex:"Do you know what happens if I lose this race?!"},
+{w:"Every mile of this trip was to get me faster than Jackson Storm.",p:"line",d:"McQueen explaining the purpose of all their training",cat:"Lines",ex:"Every mile of this trip was to get me faster than Jackson Storm."},
+{w:"I start off getting nowhere for a week, on a simulator!",p:"line",d:"McQueen listing all the failed training attempts",cat:"Lines",ex:"I start off getting nowhere for a week, on a simulator!"},
+{w:"I can't get any faster because I'm too busy taking care of my trainer!",p:"line",d:"McQueen's most hurtful accusation against Cruz",cat:"Lines",ex:"I can't get any faster, because I'm too busy TAKING CARE OF MY TRAINER!!!"},
+{w:"This is my last chance, Cruz! Last! Final! Finito!",p:"line",d:"McQueen expressing the extreme stakes of the Florida race",cat:"Lines",ex:"This is my last chance, Cruz! Last! Final! Finito!"},
+{w:"If you were a racer, you'd know what I'm talking about!",p:"line",d:"McQueen's most cutting insult — questioning Cruz's identity",cat:"Lines",ex:"If you were a racer, you'd know what I'm talking about, but you're not!"},
+{w:"Ask me if I dreamed of being a trainer.",p:"line",d:"Cruz beginning her counter-argument with controlled anger",cat:"Lines",ex:"Ask me if I dreamed of being a trainer, Mr. McQueen."},
+{w:"I wanted to become a racer forever! Because of you!",p:"line",d:"Cruz revealing her deepest dream and its source",cat:"Lines",ex:"I wanted to become a racer forever! Because of you!"},
+{w:"I used to watch you on TV, flying through the air.",p:"line",d:"Cruz describing how McQueen inspired her childhood dream",cat:"Lines",ex:"I used to watch you on TV, flying through the air."},
+{w:"You seemed so fearless.",p:"line",d:"Cruz expressing what she most admired about young McQueen",cat:"Lines",ex:"You seemed so fearless."},
+{w:"Dream small, Cruz. That's what my family used to say.",p:"line",d:"Cruz sharing the limiting advice that held her back",cat:"Lines",ex:"Dream small, Cruz. That's what my family used to say."},
+{w:"Dream small, or not at all.",p:"line",d:"the full version of Cruz's family's discouraging motto",cat:"Lines",ex:"Dream small, or not at all."},
+{w:"They were just trying to protect me.",p:"line",d:"Cruz defending her family despite their limiting advice",cat:"Lines",ex:"They were just trying to protect me."},
+{w:"I was the fastest kid in town.",p:"line",d:"Cruz revealing she had genuine talent from the beginning",cat:"Lines",ex:"I was the fastest kid in town, and I was gonna prove them wrong."},
+{w:"I was gonna prove them wrong.",p:"line",d:"Cruz's original determination before her first race failure",cat:"Lines",ex:"I was gonna prove them wrong."},
+{w:"When I got to my first race, I figured it out.",p:"line",d:"Cruz introducing the moment everything changed",cat:"Lines",ex:"When I got to my first race, I figured it out."},
+{w:"I didn't belong.",p:"line",d:"Cruz's painful realisation at her first race",cat:"Lines",ex:"I figured out that I didn't belong."},
+{w:"The other racers looked nothing like me.",p:"line",d:"Cruz feeling isolated by being different from other competitors",cat:"Lines",ex:"The other racers looked nothing like me."},
+{w:"They were bigger, and stronger and so confident.",p:"line",d:"Cruz describing how intimidating the other racers were",cat:"Lines",ex:"They were bigger, and stronger and so confident."},
+{w:"When they started their engines, that was it.",p:"line",d:"the moment Cruz decided to give up and leave",cat:"Lines",ex:"When they started their engines, that was it."},
+{w:"I knew I'd never be a racer.",p:"line",d:"Cruz's conclusion after seeing the other competitors",cat:"Lines",ex:"I knew I'd never be a racer."},
+{w:"I just left.",p:"line",d:"Cruz's simple, devastating summary of what happened",cat:"Lines",ex:"I just left."},
+{w:"It was my one shot, and I didn't take it.",p:"line",d:"Cruz's deepest regret",cat:"Lines",ex:"It was my one shot, and I didn't take it."},
+{w:"I'm gonna head back to the training center.",p:"line",d:"Cruz announcing she is leaving and returning to her old role",cat:"Lines",ex:"I'm gonna head back to the training center."},
+{w:"I think we both know it's for the best.",p:"line",d:"Cruz softening her departure",cat:"Lines",ex:"I think we both know it's for the best."},
+{w:"What was it like for you when you showed up to your first race?",p:"line",d:"Cruz's final, vulnerable question to McQueen",cat:"Lines",ex:"What was it like for you? When you showed up to your first race."},
+{w:"How did you know you could do it?",p:"line",d:"Cruz asking what gave McQueen his self-belief",cat:"Lines",ex:"How did you know you could do it?"},
+{w:"I don't know. I guess I just never thought that I couldn't.",p:"line",d:"McQueen's simple but powerful answer",cat:"Lines",ex:"I don't know. I guess I just never thought that I couldn't."},
+{w:"I wish I knew what that felt like.",p:"line",d:"Cruz's emotional response — wishing she had that confidence",cat:"Lines",ex:"I wish I knew what that felt like."},
+{w:"Good luck, Mr. McQueen.",p:"line",d:"Cruz's farewell — dignified despite her pain",cat:"Lines",ex:"Cruz: Good luck, Mr. McQueen."},
+{w:"Numbers never lie.",p:"line",d:"Natalie Certain's philosophy about statistical truth",cat:"Lines",ex:"Natalie Certain: Numbers never lie."},
+{w:"McQueen's probability of winning is 1.2%.",p:"line",d:"Natalie's brutal statistical prediction for McQueen",cat:"Lines",ex:"McQueen's probability of winning is 1.2%."},
+{w:"Lightning McQueen's racing career will be over within the week.",p:"line",d:"Natalie's public prediction that McQueen is finished",cat:"Lines",ex:"I'm willing to predict tonight that lightning McQueen's racing career will be over within the week."},
+{w:"It might even be over now.",p:"line",d:"Natalie's added brutal qualifier",cat:"Lines",ex:"It might even be over now."},
+{w:"Everybody was taught by somebody, right?",p:"line",d:"Mater's simple but profound observation",cat:"Lines",ex:"Everybody was taught by somebody, right?"},
+{w:"Take my cousin, Doyle.",p:"line",d:"Mater starting a typical tangent about a relative",cat:"Lines",ex:"Take my cousin, Doyle."},
+{w:"He taught me how to sing and whistle at the same time.",p:"line",d:"Mater's charming and irrelevant family anecdote",cat:"Lines",ex:"He taught me how to sing and whistle at the same time."},
+{w:"Mater, you're brilliant.",p:"line",d:"McQueen suddenly seeing the connection about Smokey",cat:"Lines",ex:"Lightning McQueen: Mater, you're brilliant."},
+{w:"Ah, well, it's all about the shape of your teeth.",p:"line",d:"Mater misunderstanding what McQueen means by brilliant",cat:"Lines",ex:"Mater: Ah, well, ha-ha, it's all about the shape of your teeth."},
+{w:"I get to go to Thomasville!",p:"line",d:"McQueen's excited realisation about finding Doc's crew chief",cat:"Lines",ex:"I get to go to Thomasville!"},
+{w:"OK. I accept your resignation.",p:"line",d:"McQueen calmly accepting Cruz's resignation then acting",cat:"Lines",ex:"Lightning McQueen: Okay. I accept you resignation."},
+{w:"I fixed it.",p:"line",d:"McQueen showing Cruz he repaired the broken trophy",cat:"Lines",ex:"(shows Cruz he fixed her trophy with tape) Lightning McQueen: I fixed it."},
+{w:"No. Thanks anyway, but I'm done.",p:"line",d:"Cruz initially refusing to come to Thomasville",cat:"Lines",ex:"Cruz Ramirez: Nah... I'm done."},
+{w:"Was starting to think I might never meet you.",p:"line",d:"Smokey's warm greeting to McQueen in Thomasville",cat:"Lines",ex:"Smokey: Was starting to think I might never meet you."},
+{w:"I know why you're here. You're thirsty.",p:"line",d:"Smokey immediately understanding McQueen's desperation",cat:"Lines",ex:"Smokey: I know why you're here. You're thirsty."},
+{w:"Hey! Act civilized. We got company.",p:"line",d:"Smokey telling the legends to behave around their guest",cat:"Lines",ex:"Smokey: Hey! Act civilized. We got company."},
+{w:"Would you look at that?",p:"line",d:"McQueen's amazed reaction to seeing the racing legends",cat:"Lines",ex:"Lightning McQueen: [laughing] Would you look at that?"},
+{w:"Louise 'Barnstormer' Nash? She had 38 wins!",p:"line",d:"Cruz recognising Louise Nash and stating her impressive record",cat:"Lines",ex:"Cruz: Louise 'Barnstormer' Nash? She had 38 wins!"},
+{w:"Well, as I live and breathe. If it ain't Lightning McQueen.",p:"line",d:"Louise Nash's surprised and warm greeting",cat:"Lines",ex:"Louise 'Barnstormer' Nash: Well, as I live and breathe."},
+{w:"You've had a tough year, haven't you?",p:"line",d:"Louise Nash bluntly but kindly acknowledging McQueen's struggles",cat:"Lines",ex:"Louise 'Barnstormer' Nash: You've had a tough year, haven't you?"},
+{w:"Shouldn't you be running practice laps in Florida by now?",p:"line",d:"River Scott bluntly asking why McQueen is not at the race",cat:"Lines",ex:"River Scott: Shouldn't you be running practice laps in Florida by now?"},
+{w:"Lesson 1: you're old. Accept it.",p:"line",d:"Smokey's first and most direct piece of advice",cat:"Lines",ex:"Smokey: Lesson 1: you're old. Accept it."},
+{w:"I told him that.",p:"line",d:"Cruz supporting Smokey's statement about McQueen's age",cat:"Lines",ex:"Cruz: I told him that."},
+{w:"He's probably losin' his hearing.",p:"line",d:"Smokey joking that McQueen cannot hear due to his age",cat:"Lines",ex:"Smokey: He's probably losin' his hearing."},
+{w:"You'll never be as fast as Storm.",p:"line",d:"Smokey being brutally honest about McQueen's physical limits",cat:"Lines",ex:"Smokey: You'll never be as fast as Storm."},
+{w:"But you can be smarter than him.",p:"line",d:"Smokey's key insight about how McQueen can still win",cat:"Lines",ex:"Smokey: But you can be smarter than him."},
+{w:"Funny what a racer can do when he's not overthinking things.",p:"line",d:"Smokey's observation about McQueen in the demolition derby",cat:"Lines",ex:"Smokey: Funny what a racer can do when he's not overthinking things."},
+{w:"I've never seen the numbers line up for Storm like they do today.",p:"line",d:"Natalie Certain warning the numbers strongly favour Storm",cat:"Lines",ex:"Natalie Certain: I've never seen the numbers lineup for Storm like they do today."},
+{w:"Storm should be ninety-six point eight percent unstoppable.",p:"line",d:"Natalie's near-certain prediction of Storm's victory",cat:"Lines",ex:"Natalie: Storm should be ninety six point eight percent unstoppable."},
+{w:"Well, don't overlook Lightning McQueen.",p:"line",d:"Bob Cutlass keeping an open mind about McQueen",cat:"Lines",ex:"Bob Cutlass: Well, don't overlook Lightning McQueen."},
+{w:"Win one for us old guys.",p:"line",d:"Jeff Gorvette's heartfelt request to McQueen before the race",cat:"Lines",ex:"Jeff Gorvette: Hey, McQueen. Win one for us old guys."},
+{w:"Will do, Jeff.",p:"line",d:"McQueen's confident, warm reply to Jeff Gorvette",cat:"Lines",ex:"Lightning McQueen: Will do, Jeff."},
+{w:"Are you okay?",p:"line",d:"Sally checking on McQueen before the Florida 500",cat:"Lines",ex:"Sally Carrera: Are you okay?"},
+{w:"Yeah yeah... Absolutely.",p:"line",d:"McQueen giving a slightly uncertain reassurance",cat:"Lines",ex:"Lightning McQueen: Yeah yeah... Absolutely."},
+{w:"No matter what happens, I'm going to move onto the next rookie.",p:"line",d:"Sally's humorous way of encouraging McQueen without pressure",cat:"Lines",ex:"No matter what happens, I'm going to move onto the next rookie and forget I ever knew you."},
+{w:"I'm glad you're here.",p:"line",d:"McQueen's genuine expression of gratitude to Sally",cat:"Lines",ex:"I'm glad you're here."},
+{w:"Nice costume! Come here, let's get a picture.",p:"line",d:"Storm mockingly treating Cruz in her Storm costume as a fan",cat:"Lines",ex:"Jackson Storm: Oh ho ho ho, wow! Nice costume! Come here, let's get a picture."},
+{w:"What a jerk.",p:"line",d:"Sally's disgusted reaction to Storm mocking Cruz",cat:"Lines",ex:"Sally Carrera: [scoffs] What a jerk."},
+{w:"She's not a fan, Storm.",p:"line",d:"McQueen defending Cruz against Storm's condescension",cat:"Lines",ex:"Lightning McQueen: She's not a fan, Storm."},
+{w:"I heard you're selling mudflaps after today.",p:"line",d:"Storm taunting McQueen about his retirement deal with Sterling",cat:"Lines",ex:"I heard you're selling mudflaps after today."},
+{w:"You put me down for the first case, okay?",p:"line",d:"Storm ordering McQueen's mudflaps sarcastically",cat:"Lines",ex:"Jackson Storm: You put me down for the first case, okay?"},
+{w:"Would you stop that? You're taking me off my line!",p:"line",d:"Storm getting irritated that Cruz is disrupting his racing",cat:"Lines",ex:"Jackson Storm: Would you stop that? You're taking me off my line!"},
+{w:"This is it! Final lap!",p:"line",d:"McQueen's energised announcement on the last lap",cat:"Lines",ex:"Lightning McQueen: This is it! Final Lap!"},
+{w:"Uh, oh! My GPS is saying I have slow traffic in my way.",p:"line",d:"Cruz taunting Storm from behind him",cat:"Lines",ex:"Cruz Ramirez: Uh, oh! My GPS is saying I have slow traffic in my way."},
+{w:"You're angry!",p:"line",d:"Cruz calling out Storm's emotional state to unsettle him",cat:"Lines",ex:"Cruz Ramirez: Uh, you're angry!"},
+{w:"I am not angry!",p:"line",d:"Storm denying his anger — proving he is angry",cat:"Lines",ex:"Jackson Storm: I am not angry!"},
+{w:"You know, you can use that anger to push through.",p:"line",d:"Cruz applying McQueen's training lesson to Storm against him",cat:"Lines",ex:"Cruz: You know, you can use that anger to push through."},
+{w:"I SAID I'M NOT ANGRY!!!",p:"line",d:"Storm's furious outburst confirming he is very angry",cat:"Lines",ex:"Jackson Storm: I SAID I'M NOT ANGRY!!!"},
+{w:"You don't belong on this track!",p:"line",d:"Storm's cruel attack on Cruz's identity as a racer",cat:"Lines",ex:"Jackson Storm: You don't belong on this track!"},
+{w:"YES... I... DO!!!",p:"line",d:"Cruz's triumphant and defiant response to Storm",cat:"Lines",ex:"Cruz Ramirez: YES... I... DO!!!"},
+{w:"Sorry, Mr. Sterling. I would never race for you. I quit.",p:"line",d:"Cruz rejecting Sterling's offer immediately after winning",cat:"Lines",ex:"Cruz: Sorry, Mr. Sterling. I would never race for you. I quit."},
+{w:"Then race for me!",p:"line",d:"Tex Dinoco stepping in to offer Cruz a better deal",cat:"Lines",ex:"Tex: Then race for me!"},
+{w:"I would be tickled pink to have you race for Team Dinoco.",p:"line",d:"Tex's warm and genuine offer to Cruz",cat:"Lines",ex:"Tex: I would be tickled pink to have you race for Team Dinoco."},
+{w:"We have a long history of great racers... except for Cal.",p:"line",d:"Tex praising Dinoco's legacy while joking about Cal",cat:"Lines",ex:"We have a long history of great racers... 'cept for Cal."},
+{w:"Guys? I'm still right here.",p:"line",d:"Cal protesting that the conversation about him is happening in front of him",cat:"Lines",ex:"Cal: [peeking out] Uh, guys? I'm still right here!"},
+{w:"Team Dinoco, Cruz!",p:"line",d:"McQueen excitedly endorsing Cruz's new team",cat:"Lines",ex:"Lightning McQueen: Team Dinoco, Cruz!"},
+{w:"Lightning wins, he decides when he's done racing. That was the deal.",p:"line",d:"Sally enforcing the terms McQueen agreed with Sterling",cat:"Lines",ex:"Uh... Lightning wins, he decides when he's done racing. That was the deal."},
+{w:"Hi, I'm his lawyer.",p:"line",d:"Sally's sharp and funny introduction to Sterling",cat:"Lines",ex:"Sally: Hi, I'm his lawyer."},
+{w:"That was the deal! You are not a nice guy!",p:"line",d:"Mater enthusiastically backing Sally's legal argument",cat:"Lines",ex:"Mater: That was the deal! You are not a nice guy!"},
+{w:"But seriously, I gotta say you do make a quality mudflap.",p:"line",d:"Mater complimenting Sterling on his product despite the conflict",cat:"Lines",ex:"Mater: But seriously, I gotta say you do make a quality mudflap on an affordable price."},
+{w:"Billionaire to billionaire.",p:"line",d:"Tex's private signal to Sterling for a deal-making conversation",cat:"Lines",ex:"Tex: Billionaire to billionaire..."},
+{w:"Why don't you and I take a drive and talk?",p:"line",d:"Tex inviting Sterling for a private negotiation",cat:"Lines",ex:"Tex: Hey, Sterling, why don't you and I take a drive and talk?"},
+{w:"Oh, I'm gonna keep racing.",p:"line",d:"McQueen's confident answer to Sally's question about his future",cat:"Lines",ex:"Lightning McQueen: Oh, I'm gonna keep racing."},
+{w:"But before that, I had something I wanna do.",p:"line",d:"McQueen hinting at his plan to become Cruz's crew chief",cat:"Lines",ex:"But before that, I had something I wanna do."},
+{w:"Welcome all, to historical Willy's Butte!",p:"line",d:"Luigi grandly announcing the final training scene",cat:"Lines",ex:"Luigi: Welcome all, to historical Willy's-a Butte!"},
+{w:"Thanks, guys!",p:"line",d:"Cruz expressing gratitude to everyone gathered at Willy's Butte",cat:"Lines",ex:"Cruz Ramirez: [giggles] Thanks, guys!"},
+{w:"Nice paint, kiddo!",p:"line",d:"Louise Nash complimenting Cruz's new Dinoco paint",cat:"Lines",ex:"Louise Nash: Nice paint, kiddo!"},
+{w:"Trying something new! I like it!",p:"line",d:"Sally reacting to McQueen's new Doc-inspired paint job",cat:"Lines",ex:"Sally Carrera: Trying something new! I like it!"},
+{w:"Wow, subtle.",p:"line",d:"Cruz sarcastically responding to McQueen's dramatic new look",cat:"Lines",ex:"Cruz: Wow, subtle..."},
+{w:"Figured if I'm gonna be your crew chief, I'd better do it in style.",p:"line",d:"McQueen explaining his new Doc-inspired paint job",cat:"Lines",ex:"Lightning: Figured if I'm gonna be your crew chief, I'd better do it in style."},
+{w:"What's Mr. Sterling gonna say?",p:"line",d:"Cruz wondering how Sterling will react to McQueen's new paint",cat:"Lines",ex:"Cruz: What's Mr. Sterling gonna say?"},
+{w:"I'm actually more worried about what Tex is gonna say.",p:"line",d:"McQueen noting Tex now owns Rust-Eze",cat:"Lines",ex:"I'm actually more worried about what Tex is gonna say."},
+{w:"Considering he bought Rust-Eze. Thanks, Tex!",p:"line",d:"McQueen thanking Tex for buying out Sterling",cat:"Lines",ex:"Considering he bought Rust-Eze. Thanks, Tex!"},
+{w:"I made that Sterling fella a Texas-sized offer!",p:"line",d:"Tex cheerfully explaining how he dealt with Sterling",cat:"Lines",ex:"Tex: I made that Sterling fella a Texas-sized offer!"},
+{w:"So, ready to start training?",p:"line",d:"McQueen asking Cruz if she is ready to begin her racing career",cat:"Lines",ex:"Lightning McQueen: So, ready to start training?"},
+{w:"I don't know... you ready to lose again?",p:"line",d:"Cruz's confident, playful challenge to McQueen",cat:"Lines",ex:"Cruz Ramirez: I don't know... you ready to lose again?"},
+{w:"I hope you got your fluffy cloud!",p:"line",d:"McQueen referencing Cruz's training technique against her",cat:"Lines",ex:"Lightning McQueen: Ohh! Hope you got your fluffy cloud!"},
+{w:"I hope you got your drip pan!",p:"line",d:"Cruz throwing the drip pan joke back at McQueen",cat:"Lines",ex:"Cruz Ramirez: I hope you got your drip pan!"},
+{w:"Bring it on, old man!",p:"line",d:"Cruz's final challenge to McQueen before they race",cat:"Lines",ex:"Cruz Ramirez: Bring it on, old man!"},
+{w:"Wahoo!!",p:"line",d:"both McQueen and Cruz's shared exclamation of joy as they race",cat:"Lines",ex:"Lightning and Cruz: Wahoo!!"},
+// ══════ GRAMMAR PATTERNS FROM THE FILM ══════
+{w:"I am + noun",p:"grammar pattern",d:"used to express identity or state: I am speed / I am a racer",cat:"Grammar",ex:"Speed. I am speed."},
+{w:"I want to + verb",p:"grammar pattern",d:"expressing desire: I want to race / I want to feel the rush",cat:"Grammar",ex:"I wanna feel the rush of moving 200 miles an hour."},
+{w:"I need + noun",p:"grammar pattern",d:"expressing necessity: I need a little quiet / I need to get back out there",cat:"Grammar",ex:"I need a little quiet."},
+{w:"I don't want + noun/to-inf",p:"grammar pattern",d:"expressing negative desire: I don't want to retire / I don't wanna cash in",cat:"Grammar",ex:"I don't want what happened to Doc to happen to me."},
+{w:"Did you say...?",p:"grammar pattern",d:"asking for clarification or confirmation of what was said",cat:"Grammar",ex:"Did you say 'meet' or 'beat'?"},
+{w:"I've been + adjective",p:"grammar pattern",d:"present perfect continuous for ongoing state: I've been pretty positive",cat:"Grammar",ex:"I've been pretty positive since I was a rookie."},
+{w:"You have no idea...",p:"grammar pattern",d:"used to emphasise that someone cannot understand something",cat:"Grammar",ex:"You have no idea what a pleasure it is for me to finally beat you."},
+{w:"The key is + noun/that",p:"grammar pattern",d:"introducing the most important factor",cat:"Grammar",ex:"I think the key is we respect each other."},
+{w:"It's just a + noun",p:"grammar pattern",d:"minimising something: It's just a slump",cat:"Grammar",ex:"It's just a slump. We'll get 'em next week."},
+{w:"What if + subject + verb?",p:"grammar pattern",d:"considering a possibility or hypothetical situation",cat:"Grammar",ex:"What if you have fallen on this beach and can't get up?"},
+{w:"How am I gonna + verb?",p:"grammar pattern",d:"asking how you will manage to do something",cat:"Grammar",ex:"How am I gonna get faster if I don't race against actual racers?"},
+{w:"If I + verb, I'll + verb",p:"grammar pattern",d:"first conditional: real possibility",cat:"Grammar",ex:"If I don't win, I'll sell all the mudflaps you got."},
+{w:"I wish I knew...",p:"grammar pattern",d:"second conditional: wishing for something not currently true",cat:"Grammar",ex:"I wish I knew what that felt like."},
+{w:"I should have + past participle",p:"grammar pattern",d:"expressing regret about a past action",cat:"Grammar",ex:"I should have taken my one shot when I had it."},
+{w:"You can use... as fuel",p:"grammar pattern",d:"Cruz's motivational formula: negative energy → positive drive",cat:"Grammar",ex:"You can use anything negative as fuel to push through to the positive!"},
+{w:"I never thought I couldn't",p:"grammar pattern",d:"double negative expressing absolute confidence",cat:"Grammar",ex:"I guess I just never thought that I couldn't."},
+{w:"The + comparative, the + comparative",p:"grammar pattern",d:"two things that increase together: the faster, the better",cat:"Grammar",ex:"The sooner we train, the sooner McQueen gets to Florida."},
+{w:"It's not X, it's Y",p:"grammar pattern",d:"correcting a misconception by giving the real answer",cat:"Grammar",ex:"The racing is the reward, not the stuff!"},
+{w:"Either... or...",p:"grammar pattern",d:"presenting two alternatives",cat:"Grammar",ex:"Either McQueen wins at Florida or he retires."},
+{w:"Neither... nor...",p:"grammar pattern",d:"negating two things together",cat:"Grammar",ex:"Neither Lightning nor Bobby ever saw him coming."},
+{w:"I'd give anything to + verb",p:"grammar pattern",d:"expressing an intense desire using a hypothetical sacrifice",cat:"Grammar",ex:"I'd give anything to talk to him right now."},
+{w:"It was my one shot and I didn't take it",p:"grammar pattern",d:"past simple to describe a missed opportunity",cat:"Grammar",ex:"It was my one shot, and I didn't take it."},
+{w:"Be afraid of not + gerund",p:"grammar pattern",d:"Sally's advice: fear missing chances, not failure",cat:"Grammar",ex:"Be afraid of not having the chance."},
+{w:"You have the chance. Doc didn't.",p:"grammar pattern",d:"contrast using simple present and simple past",cat:"Grammar",ex:"You have the chance. Doc didn't."},
+{w:"When + past simple, that was it",p:"grammar pattern",d:"describing the decisive moment that changed everything",cat:"Grammar",ex:"When they started their engines, that was it."},
+// ══════ PHRASAL VERBS (all from script) ══════
+{w:"drive out",p:"phrasal verb",d:"to leave a place by vehicle",cat:"PhrasalVerbs",ex:"(Mater drove out of Lightning's trailer)"},
+{w:"drive up",p:"phrasal verb",d:"to approach by driving",cat:"PhrasalVerbs",ex:"Lightning drives up next to Jackson Storm."},
+{w:"drive away",p:"phrasal verb",d:"to leave in a vehicle",cat:"PhrasalVerbs",ex:"(Cruz drives away from the conversation)"},
+{w:"drive back",p:"phrasal verb",d:"to return somewhere by vehicle",cat:"PhrasalVerbs",ex:"Cruz is driving back to the training center."},
+{w:"pull out",p:"phrasal verb",d:"to leave a place with a vehicle",cat:"PhrasalVerbs",ex:"(Mack pulls over and Cruz pulls out)"},
+{w:"speed up",p:"phrasal verb",d:"to go faster",cat:"PhrasalVerbs",ex:"McQueen needs to speed up to match Storm."},
+{w:"slow down",p:"phrasal verb",d:"to reduce speed",cat:"PhrasalVerbs",ex:"McQueen: I can't slow down now — final lap!"},
+{w:"move up",p:"phrasal verb",d:"to advance to a better position",cat:"PhrasalVerbs",ex:"Everybody's fighting to move up, lap after lap."},
+{w:"fall back",p:"phrasal verb",d:"to drop to a lower position",cat:"PhrasalVerbs",ex:"McQueen begins to fall back as Storm surges ahead."},
+{w:"come back",p:"phrasal verb",d:"to return; to recover after a setback",cat:"PhrasalVerbs",ex:"McQueen's comeback story of the year."},
+{w:"break down",p:"phrasal verb",d:"to stop functioning; to fail emotionally",cat:"PhrasalVerbs",ex:"If a car breaks down on the track, it is disqualified."},
+{w:"look back",p:"phrasal verb",d:"to think about the past",cat:"PhrasalVerbs",ex:"Lightning looks back at all his years racing."},
+{w:"look forward",p:"phrasal verb",d:"to anticipate something with pleasure",cat:"PhrasalVerbs",ex:"Cruz looks forward to her first real race."},
+{w:"look up to",p:"phrasal verb",d:"to admire and respect someone",cat:"PhrasalVerbs",ex:"Cruz looked up to McQueen from childhood."},
+{w:"take over",p:"phrasal verb",d:"to assume control of something",cat:"PhrasalVerbs",ex:"The next generation takes over the racing circuit."},
+{w:"take on",p:"phrasal verb",d:"to compete against; to accept a challenge",cat:"PhrasalVerbs",ex:"McQueen takes on Jackson Storm in the Florida 500."},
+{w:"take off",p:"phrasal verb",d:"to leave suddenly; to accelerate rapidly",cat:"PhrasalVerbs",ex:"Jackson Storm takes off at the green flag."},
+{w:"take back",p:"phrasal verb",d:"to reclaim something; to regain possession",cat:"PhrasalVerbs",ex:"Storm takes back the lead!"},
+{w:"stand up for",p:"phrasal verb",d:"to defend someone or something",cat:"PhrasalVerbs",ex:"McQueen stands up for his right to decide when he is done."},
+{w:"push past",p:"phrasal verb",d:"to force your way through a crowd",cat:"PhrasalVerbs",ex:"Mater: [pushing past the others] Best friend comin' through."},
+{w:"push through",p:"phrasal verb",d:"to persist through difficulty",cat:"PhrasalVerbs",ex:"She trains young racers to push through their own obstacles."},
+{w:"pass out",p:"phrasal verb",d:"to lose consciousness; in racing, to overtake many cars",cat:"PhrasalVerbs",ex:"Cruz passes out of nowhere to take the lead."},
+{w:"let down",p:"phrasal verb",d:"to disappoint someone",cat:"PhrasalVerbs",ex:"McQueen: I don't want to let everyone down."},
+{w:"make up",p:"phrasal verb",d:"to compensate for; to invent",cat:"PhrasalVerbs",ex:"McQueen needs to make up lost ground on the final laps."},
+{w:"run out",p:"phrasal verb",d:"to have no more of something",cat:"PhrasalVerbs",ex:"We're running out of bumper cream to sell."},
+{w:"bring out",p:"phrasal verb",d:"to cause something to emerge; to highlight",cat:"PhrasalVerbs",ex:"The Florida 500 brings out the best in both racers."},
+{w:"carry out",p:"phrasal verb",d:"to perform or implement something",cat:"PhrasalVerbs",ex:"Cruz carries out her training plan with precision."},
+{w:"end up",p:"phrasal verb",d:"to finally be in a situation or place",cat:"PhrasalVerbs",ex:"Cruz ends up winning the Florida 500."},
+{w:"give away",p:"phrasal verb",d:"to reveal a secret; to give something for free",cat:"PhrasalVerbs",ex:"Storm's smirk gives away his arrogance."},
+{w:"go ahead",p:"phrasal verb",d:"to proceed; to move forward",cat:"PhrasalVerbs",ex:"Sterling: Go ahead. One race."},
+{w:"grow up",p:"phrasal verb",d:"to develop from child to adult",cat:"PhrasalVerbs",ex:"Cruz: I grew up watching you on TV!"},
+{w:"hang up",p:"phrasal verb",d:"to end a phone call; to retire",cat:"PhrasalVerbs",ex:"Cal Weathers. He's hanging up his Light-years."},
+{w:"hold back",p:"phrasal verb",d:"to restrain; to prevent from progressing",cat:"PhrasalVerbs",ex:"Cruz was held back by her lack of self-belief."},
+{w:"open up",p:"phrasal verb",d:"to begin to talk openly; to widen",cat:"PhrasalVerbs",ex:"Cruz opens up about her failed first race."},
+{w:"own up",p:"phrasal verb",d:"to admit to something",cat:"PhrasalVerbs",ex:"McQueen needs to own up to his mistakes after yelling at Cruz."},
+{w:"pick up",p:"phrasal verb",d:"to collect someone; to gain speed or improve",cat:"PhrasalVerbs",ex:"McQueen picks up speed on the final straight."},
+{w:"stand out",p:"phrasal verb",d:"to be noticeably different or better",cat:"PhrasalVerbs",ex:"Jackson Storm stands out immediately in his first race."},
+{w:"stick with",p:"phrasal verb",d:"to remain loyal to; to continue with",cat:"PhrasalVerbs",ex:"McQueen sticks with his old-school training despite everyone's doubts."},
+{w:"turn around",p:"phrasal verb",d:"to reverse direction; to transform a bad situation",cat:"PhrasalVerbs",ex:"Smokey helps McQueen turn around his preparation."},
+{w:"warm up",p:"phrasal verb",d:"to prepare the body for exercise; to increase temperature",cat:"PhrasalVerbs",ex:"We need to loosen those ancient joints — first the wheels! Warm up!"},
+{w:"work out",p:"phrasal verb",d:"to exercise; to solve; to result in a particular way",cat:"PhrasalVerbs",ex:"Mater: Shoot, buddy, it'll work out!"},
+// ══════ DESCRIPTIVE LANGUAGE & LITERARY DEVICES ══════
+{w:"dramatic irony",p:"literary device",d:"when the audience knows something a character doesn't",cat:"Literary",ex:"We know Storm said 'beat' even before McQueen realises it."},
+{w:"sarcasm",p:"literary device",d:"using irony to mock or show contempt",cat:"Literary",ex:"Jackson Storm: Wow! Thank you, Mr. McQueen. What a pleasure to finally beat you."},
+{w:"metaphor",p:"literary device",d:"describing something by saying it is something else",cat:"Literary",ex:"Cruz: You could talk a snowmobile into an air conditioner! (McQueen = great persuader)"},
+{w:"simile",p:"literary device",d:"comparing two things using 'like' or 'as'",cat:"Literary",ex:"Cruz: You're brittle like a fossil."},
+{w:"pun",p:"literary device",d:"a play on words with multiple meanings",cat:"Literary",ex:"Life's a beach. And then you drive. (a play on 'life's a b****')"},
+{w:"foreshadowing",p:"literary device",d:"a hint about what will happen later in the story",cat:"Literary",ex:"Doc: There was a lot left in me. I never got a chance to show. (foreshadows Cruz)"},
+{w:"character development",p:"literary device",d:"the process by which a character changes throughout a story",cat:"Literary",ex:"Cruz goes from trainer to champion — clear character development."},
+{w:"dialogue",p:"literary device",d:"conversation between two or more characters",cat:"Literary",ex:"The whole film is built around rich, meaningful dialogue."},
+{w:"theme",p:"literary device",d:"the central message or idea explored in a story",cat:"Literary",ex:"One theme of Cars 3 is passing the torch to the next generation."},
+{w:"conflict",p:"literary device",d:"a struggle between opposing forces in a story",cat:"Literary",ex:"External conflict: McQueen vs Storm. Internal conflict: McQueen vs self-doubt."},
+{w:"resolution",p:"literary device",d:"the conclusion of the story's main conflict",cat:"Literary",ex:"The resolution sees McQueen become Cruz's crew chief voluntarily."},
+{w:"turning point",p:"literary device",d:"the moment in a story when things begin to change",cat:"Literary",ex:"The turning point is McQueen transferring to Cruz on the final lap."},
+{w:"narrator",p:"literary device",d:"the voice telling the story",cat:"Literary",ex:"McQueen is the implied narrator of his own story."},
+{w:"setting",p:"literary device",d:"the time and place where a story occurs",cat:"Literary",ex:"The settings include racetracks, Radiator Springs, Fireball Beach and Thomasville."},
+{w:"protagonist",p:"literary device",d:"the main character who drives the story",cat:"Literary",ex:"Lightning McQueen is the protagonist of Cars 3."},
+{w:"antagonist",p:"literary device",d:"the character who opposes the protagonist",cat:"Literary",ex:"Jackson Storm is the antagonist — representing the new generation."},
+{w:"mentor figure",p:"literary device",d:"a wise, experienced character who guides the protagonist",cat:"Literary",ex:"Smokey is the mentor figure who helps McQueen find his strategy."},
+{w:"comic relief",p:"literary device",d:"humorous scenes or characters that lighten a serious story",cat:"Literary",ex:"Mater provides comic relief throughout the film."},
+{w:"climax",p:"literary device",d:"the most intense and decisive moment of a story",cat:"Literary",ex:"The climax is the final lap of the Florida 500."},
+{w:"subplot",p:"literary device",d:"a secondary story that runs alongside the main plot",cat:"Literary",ex:"Cruz's backstory is a powerful subplot running through the film."},
+// ══════ NUMBERS & STATISTICS IN THE FILM ══════
+{w:"one winner",p:"phrase",d:"there is only a single person who wins",cat:"Numbers",ex:"One winner, forty-two losers."},
+{w:"forty-two losers",p:"phrase",d:"all competitors except the winner",cat:"Numbers",ex:"One winner, forty-two losers."},
+{w:"500 laps",p:"phrase",d:"the standard distance of a major race",cat:"Numbers",ex:"Racing is 500 of those."},
+{w:"38 wins",p:"phrase",d:"Louise Nash's career total victories",cat:"Numbers",ex:"Louise 'Barnstormer' Nash? She had 38 wins!"},
+{w:"95.2 percent",p:"phrase",d:"Storm's probability of winning according to Natalie Certain",cat:"Numbers",ex:"Storm's chances of winning are 95.2 percent."},
+{w:"1.2 percent",p:"phrase",d:"McQueen's probability of winning according to Natalie Certain",cat:"Numbers",ex:"McQueen's probability of winning is 1.2%."},
+{w:"96.8 percent",p:"phrase",d:"Storm's unstoppability rating at the Florida 500",cat:"Numbers",ex:"Storm should be ninety-six point eight percent unstoppable."},
+{w:"213 miles an hour",p:"phrase",d:"Storm's record-breaking top speed",cat:"Numbers",ex:"Storm set a new record — an unprecedented 213 miles an hour."},
+{w:"198 miles an hour",p:"phrase",d:"McQueen's maximum speed at Fireball Beach training",cat:"Numbers",ex:"You topped out at 198."},
+{w:"200 miles an hour",p:"phrase",d:"McQueen's target racing speed",cat:"Numbers",ex:"I wanna feel the rush of moving 200 miles an hour."},
+{w:"2 percent lower drag",p:"phrase",d:"Storm's aerodynamic advantage over other cars",cat:"Numbers",ex:"2% lower drag coefficient."},
+{w:"5 percent more downforce",p:"phrase",d:"Storm's grip advantage",cat:"Numbers",ex:"5% increase downforce."},
+{w:"1.2 percent higher top speed",p:"phrase",d:"Storm's marginal but significant speed edge",cat:"Numbers",ex:"1.2% higher top speed."},
+{w:"four in a row",p:"phrase",d:"Storm's fourth consecutive win",cat:"Numbers",ex:"Darrell Cartrip: Four in a row? Are you kidding me?"},
+{w:"nine wins",p:"phrase",d:"Storm's winning streak reaching nine victories",cat:"Numbers",ex:"Bob Cutlass: Amazing! Nine!"},
+{w:"six veterans fired",p:"phrase",d:"six experienced racers replaced by rookies",cat:"Numbers",ex:"With six veterans fired to clear the way."},
+{w:"six next-gen rookies",p:"phrase",d:"six new-generation racers entering the season",cat:"Numbers",ex:"We've got six more next-generation rookies in the field."},
+{w:"quarter million fans",p:"phrase",d:"250,000 spectators at the Florida 500",cat:"Numbers",ex:"A quarter million fans await today's intense contest."},
+{w:"almost ten years",p:"phrase",d:"Brick Yardley's time racing for his team",cat:"Numbers",ex:"I have raced for you guys for almost ten years!"},
+{w:"two wins last year",p:"phrase",d:"Brick Yardley's recent performance record",cat:"Numbers",ex:"I have two wins last year!"},
+{w:"four months",p:"phrase",d:"the time McQueen spent recovering in Radiator Springs",cat:"Numbers",ex:"(Four months, at Radiator Springs)"},
+// ══════ EXPRESSIONS OF EMOTION ══════
+{w:"I couldn't have enjoyed it more",p:"expression",d:"extreme pleasure and satisfaction",cat:"Emotions",ex:"I couldn't have enjoyed it more if I'd beaten McQueen myself."},
+{w:"Makes me feel sorry for the guy",p:"expression",d:"feeling pity for someone",cat:"Emotions",ex:"Almost makes me feel sorry for the guy. Not really."},
+{w:"I don't know",p:"expression",d:"expressing uncertainty or lack of knowledge",cat:"Emotions",ex:"I don't know, Sally, I..."},
+{w:"I get it",p:"expression",d:"understanding something; acknowledging a point",cat:"Emotions",ex:"Okay, Sal, I get it. I get it."},
+{w:"We all do",p:"expression",d:"everyone shares the same feeling",cat:"Emotions",ex:"I miss you, Lightning. We all do."},
+{w:"Are you kidding me",p:"expression",d:"expressing disbelief or shock",cat:"Emotions",ex:"Four in a row? Are you kidding me?"},
+{w:"Holy cow",p:"expression",d:"an exclamation of surprise",cat:"Emotions",ex:"Darrell Cartrip: Holy cow!"},
+{w:"Oh, shoot",p:"expression",d:"a mild exclamation of frustration",cat:"Emotions",ex:"Mater: Oh, shoot. Hey, McQueen, you still there?"},
+{w:"Dang",p:"expression",d:"a mild expression of frustration or disappointment",cat:"Emotions",ex:"(McQueen reacts to Storm's new record)"},
+{w:"No way",p:"expression",d:"expressing strong disbelief or refusal",cat:"Emotions",ex:"McQueen can barely believe Storm's statistics."},
+{w:"I'll tell ya what",p:"expression",d:"used to introduce an observation or offer",cat:"Emotions",ex:"Bob Cutlass: I'll tell ya what, Darrell, Jackson Storm has certainly made an impact."},
+{w:"You know what I mean",p:"expression",d:"asking if someone understands your point",cat:"Emotions",ex:"McQueen explaining to Cruz why racing is important."},
+{w:"Fair enough",p:"expression",d:"accepting something as reasonable",cat:"Emotions",ex:"(Smokey accepts McQueen's determination to race)"},
+{w:"Tell you what",p:"expression",d:"used to introduce a proposal",cat:"Emotions",ex:"Smokey: Tell you what, these folks are gonna get a kick out of meeting Hud's boy."},
+{w:"That's the thing",p:"expression",d:"used to emphasise the key point",cat:"Emotions",ex:"That's the thing, Mater — I don't know what the problem is."},
+{w:"You have no idea",p:"expression",d:"emphasising that someone cannot comprehend something",cat:"Emotions",ex:"You have no idea what a pleasure it is for me to finally beat you."},
+{w:"I mean",p:"expression",d:"used to clarify or emphasise a point",cat:"Emotions",ex:"I mean a lot of years. Right. I love this guy."},
+{w:"Seriously",p:"expression",d:"used to emphasise genuine feeling",cat:"Emotions",ex:"Mater: But seriously, I gotta say you do make a quality mudflap."},
+{w:"Honestly",p:"expression",d:"used to emphasise truthfulness",cat:"Emotions",ex:"Honestly, McQueen was amazed by what Cruz had done."},
+{w:"Believe me",p:"expression",d:"used to stress the truth of a statement",cat:"Emotions",ex:"Believe me — if I could race, I would."},
+{w:"Trust me",p:"expression",d:"asking someone to have confidence in you",cat:"Emotions",ex:"Trust me, Mater. I need to find Smokey."},
+{w:"Come on",p:"expression",d:"urging someone; expressing frustration or encouragement",cat:"Emotions",ex:"Come on! Come on! Faster, Guido!"},
+{w:"Oh man",p:"expression",d:"expressing surprise, admiration or disappointment",cat:"Emotions",ex:"T-Bone: Whoo-hoo! Look, Ma, I can drive... Oh, man!"},
+{w:"No no no",p:"expression",d:"emphatic refusal or desperate protest",cat:"Emotions",ex:"No! No! No! No! NO! (McQueen refusing to slow down)"},
+{w:"Yeah yeah",p:"expression",d:"casual agreement",cat:"Emotions",ex:"Lightning McQueen: Yeah yeah... Absolutely."},
+{w:"Huh",p:"expression",d:"expressing mild surprise or asking for clarification",cat:"Emotions",ex:"Lightning McQueen: Huh? (after Storm says the farewell season comment)"},
+{w:"Ugh",p:"expression",d:"expressing disgust or frustration",cat:"Emotions",ex:"Lightning: Ugh! (after Cruz stops for the crab)"},
+{w:"Whoa",p:"expression",d:"used to express surprise or to tell someone to stop",cat:"Emotions",ex:"Smokey: Whoa! Hang on, now!"},
+{w:"Yikes",p:"expression",d:"used to express alarm or surprise",cat:"Emotions",ex:"(reaction to Miss Fritter charging at McQueen)"},
+{w:"Awesome",p:"expression",d:"used to express admiration or enthusiasm",cat:"Emotions",ex:"Mater: Awesome! You're going back to racing!"},
+{w:"Ouch",p:"expression",d:"used to express pain, or when something is awkward",cat:"Emotions",ex:"(McQueen winces when Storm mocks his age publicly)"},
+// ══════ MORE VOCABULARY — ADJECTIVES (all from script) ══════
+{w:"primitive",p:"adj",d:"at an early stage of development; simple",cat:"Vocab-Adj",ex:"Old racing methods seem primitive compared to Storm's data approach."},
+{w:"unprecedented",p:"adj",d:"never done or known before",cat:"Vocab-Adj",ex:"An unprecedented 213 miles an hour."},
+{w:"inevitable",p:"adj",d:"certain to happen; unavoidable",cat:"Vocab-Adj",ex:"McQueen's retirement seemed inevitable after the crash."},
+{w:"sophisticated",p:"adj",d:"highly developed; complex",cat:"Vocab-Adj",ex:"Storm uses sophisticated simulators and data systems."},
+{w:"relentless",p:"adj",d:"never stopping or weakening",cat:"Vocab-Adj",ex:"Jackson Storm is relentless in his pursuit of victory."},
+{w:"obsolete",p:"adj",d:"no longer used; out of date",cat:"Vocab-Adj",ex:"Old racing methods risk becoming obsolete in the new era."},
+{w:"decisive",p:"adj",d:"settling a matter conclusively",cat:"Vocab-Adj",ex:"One incredible move — the hornet takes the decisive lead."},
+{w:"genuine",p:"adj",d:"truly what something is said to be; authentic",cat:"Vocab-Adj",ex:"Sally's concern for Lightning is genuine."},
+{w:"sentimental",p:"adj",d:"having tender feelings about the past",cat:"Vocab-Adj",ex:"Lightning gazes at pictures of Doc before the race."},
+{w:"defiant",p:"adj",d:"boldly resisting; refusing to submit",cat:"Vocab-Adj",ex:"Cruz: YES... I... DO!!! — a defiant response to Storm."},
+{w:"triumphant",p:"adj",d:"having won; feeling or showing great success",cat:"Vocab-Adj",ex:"Cruz is triumphant as she crosses the Florida 500 finish line."},
+{w:"inevitable",p:"adj",d:"certain to happen",cat:"Vocab-Adj",ex:"Smokey's wisdom makes McQueen's improvement seem inevitable."},
+{w:"spontaneous",p:"adj",d:"happening naturally; not planned",cat:"Vocab-Adj",ex:"Mater's visit to McQueen's trailer is completely spontaneous."},
+{w:"gradual",p:"adj",d:"taking place slowly over time",cat:"Vocab-Adj",ex:"McQueen's improvement in Thomasville is gradual but real."},
+{w:"unexpected",p:"adj",d:"not anticipated; coming as a surprise",cat:"Vocab-Adj",ex:"Fans still buzzing over the unexpected appearance of Lightning McQueen."},
+{w:"resilient",p:"adj",d:"able to recover quickly from difficulties",cat:"Vocab-Adj",ex:"McQueen proves he is resilient by returning to race after his crash."},
+{w:"humbled",p:"adj",d:"made to feel less proud after a setback",cat:"Vocab-Adj",ex:"McQueen is humbled by Storm's superiority."},
+{w:"relentless",p:"adj",d:"unceasingly intense; never giving up",cat:"Vocab-Adj",ex:"Storm is relentless — winning race after race."},
+{w:"calculated",p:"adj",d:"carefully thought out; deliberate",cat:"Vocab-Adj",ex:"Storm's every move is calculated using data."},
+{w:"arrogant",p:"adj",d:"having an exaggerated sense of self-importance",cat:"Vocab-Adj",ex:"Jackson Storm is arrogant and dismissive to everyone."},
+{w:"authentic",p:"adj",d:"genuine; not fake or copied",cat:"Vocab-Adj",ex:"The old Thomasville track represents authentic racing history."},
+{w:"vulnerable",p:"adj",d:"exposed to being hurt physically or emotionally",cat:"Vocab-Adj",ex:"Cruz is vulnerable when she shares her racing dream."},
+{w:"tenacious",p:"adj",d:"not giving up; holding on firmly",cat:"Vocab-Adj",ex:"McQueen is tenacious — refusing to retire on anyone else's terms."},
+{w:"selfless",p:"adj",d:"putting others before yourself",cat:"Vocab-Adj",ex:"McQueen is selfless when he transfers his race to Cruz."},
+{w:"volatile",p:"adj",d:"liable to change rapidly; easily angered",cat:"Vocab-Adj",ex:"Jackson Storm becomes volatile when Cruz gets in his way."},
+{w:"gracious",p:"adj",d:"courteous, kind and pleasant",cat:"Vocab-Adj",ex:"McQueen is gracious in victory and defeat."},
+{w:"persistent",p:"adj",d:"continuing firmly despite obstacles",cat:"Vocab-Adj",ex:"Cruz is persistent in asking McQueen what his first race felt like."},
+{w:"daring",p:"adj",d:"willing to take risks; bold",cat:"Vocab-Adj",ex:"Cruz's decision to race is daring given her background."},
+{w:"poignant",p:"adj",d:"evoking a strong feeling of sadness or regret",cat:"Vocab-Adj",ex:"Cruz's backstory is poignant — a dream given up at the last moment."},
+{w:"iconic",p:"adj",d:"widely recognised as a symbol of something",cat:"Vocab-Adj",ex:"Lightning McQueen's number 95 is iconic."},
+{w:"formidable",p:"adj",d:"inspiring fear or respect through impressive ability",cat:"Vocab-Adj",ex:"Jackson Storm is a formidable opponent."},
+{w:"graceful",p:"adj",d:"having or showing elegance and ease of movement",cat:"Vocab-Adj",ex:"Cruz's racing style becomes graceful as she gains confidence."},
+{w:"tactical",p:"adj",d:"relating to strategy; carefully planned",cat:"Vocab-Adj",ex:"Smokey's approach to training McQueen is tactical."},
+// ══════ MORE NOUNS FROM THE SCRIPT ══════
+{w:"turning point",p:"noun",d:"a time when a decisive change happens",cat:"Vocab-Noun",ex:"The turning point of the film is McQueen handing the race to Cruz."},
+{w:"watershed moment",p:"noun",d:"an event marking an important change",cat:"Vocab-Noun",ex:"Cruz's victory is a watershed moment for racing."},
+{w:"milestone",p:"noun",d:"a significant stage or event in a development",cat:"Vocab-Noun",ex:"Cruz winning the Florida 500 is a major milestone."},
+{w:"breakthrough",p:"noun",d:"a sudden important development",cat:"Vocab-Noun",ex:"Cruz's performance on Fireball Beach is a breakthrough."},
+{w:"setback",p:"noun",d:"a reversal or check in progress",cat:"Vocab-Noun",ex:"McQueen's crash is the biggest setback of his career."},
+{w:"comeback",p:"noun",d:"a return to success after failure",cat:"Vocab-Noun",ex:"Sterling was hoping for the comeback story of the year."},
+{w:"transition",p:"noun",d:"the process of changing from one state to another",cat:"Vocab-Noun",ex:"McQueen goes through a transition from racer to crew chief."},
+{w:"partnership",p:"noun",d:"a relationship where two people work together",cat:"Vocab-Noun",ex:"The partnership between McQueen and Cruz becomes the heart of the film."},
+{w:"rivalry",p:"noun",d:"competition between two people striving for the same goal",cat:"Vocab-Noun",ex:"The rivalry between McQueen and Storm drives the plot."},
+{w:"resilience",p:"noun",d:"the ability to recover quickly from difficulties",cat:"Vocab-Noun",ex:"McQueen's resilience after the crash inspires everyone."},
+{w:"ambiguity",p:"noun",d:"the quality of being open to more than one interpretation",cat:"Vocab-Noun",ex:"Did Storm say 'meet' or 'beat'? — a moment of deliberate ambiguity."},
+{w:"humility",p:"noun",d:"the quality of having a modest view of oneself",cat:"Vocab-Noun",ex:"McQueen learns humility through his training with Cruz."},
+{w:"arrogance",p:"noun",d:"having an exaggerated sense of importance",cat:"Vocab-Noun",ex:"Jackson Storm's arrogance is his defining characteristic."},
+{w:"sportsmanship",p:"noun",d:"fair and generous behaviour in sport",cat:"Vocab-Noun",ex:"McQueen's sportsmanship in congratulating Storm early shows his character."},
+{w:"mentorship",p:"noun",d:"the guidance given by a mentor",cat:"Vocab-Noun",ex:"Doc Hudson's mentorship continues to guide McQueen years after his death."},
+{w:"perseverance",p:"noun",d:"continued effort despite difficulty",cat:"Vocab-Noun",ex:"McQueen's perseverance in getting back to racing is the film's core."},
+{w:"vulnerability",p:"noun",d:"the quality of being exposed to possible attack or harm",cat:"Vocab-Noun",ex:"Cruz shows vulnerability when she shares her racing backstory."},
+{w:"integrity",p:"noun",d:"being honest and having strong moral principles",cat:"Vocab-Noun",ex:"McQueen shows integrity by not changing the deal with Sterling after seeing the results."},
+{w:"momentum",p:"noun",d:"the force that keeps something moving; impetus",cat:"Vocab-Noun",ex:"Jackson Storm builds unstoppable momentum in his rookie season."},
+{w:"adrenaline",p:"noun",d:"a hormone produced in excitement or fear that increases energy",cat:"Vocab-Noun",ex:"The adrenaline of real racing is what McQueen misses most."},
+{w:"authenticity",p:"noun",d:"the quality of being genuine and real",cat:"Vocab-Noun",ex:"The old Thomasville track represents the authenticity of old-school racing."},
+{w:"precision",p:"noun",d:"accuracy; exactness",cat:"Vocab-Noun",ex:"Inside, outside, never touching — racing requires precision."},
+{w:"instinct",p:"noun",d:"an innate ability; a natural reaction",cat:"Vocab-Noun",ex:"Smokey teaches McQueen to trust his instinct rather than overthink."},
+{w:"legacy",p:"noun",d:"something handed down from the past",cat:"Vocab-Noun",ex:"Doc Hudson's legacy lives on through McQueen and Cruz."},
+{w:"tenacity",p:"noun",d:"the quality of not giving up",cat:"Vocab-Noun",ex:"McQueen's tenacity in returning to racing defines his character."},
+{w:"sacrifice",p:"noun",d:"giving up something valuable for something else",cat:"Vocab-Noun",ex:"McQueen's greatest sacrifice is giving his race to Cruz."},
+{w:"inheritance",p:"noun",d:"something received from a predecessor",cat:"Vocab-Noun",ex:"Cruz inherits Doc's spirit through McQueen's training."},
+{w:"credibility",p:"noun",d:"the quality of being trusted or believed",cat:"Vocab-Noun",ex:"Natalie Certain builds her credibility through statistical analysis."},
+{w:"empathy",p:"noun",d:"the ability to understand and share the feelings of another",cat:"Vocab-Noun",ex:"McQueen shows empathy when he finally understands Cruz's story."},
+{w:"redemption",p:"noun",d:"the action of saving or being saved from a negative state",cat:"Vocab-Noun",ex:"Cruz's victory is her redemption after leaving her first race."},
+{w:"evolution",p:"noun",d:"a gradual process of change and development",cat:"Vocab-Noun",ex:"The evolution of racing from instinct to data drives the film's conflict."},
+// ══════ MORE VERBS ══════
+{w:"accelerate",p:"verb",d:"to increase speed",cat:"Vocab-Verb",ex:"Jackson Storm accelerates past McQueen on the final lap."},
+{w:"decelerate",p:"verb",d:"to reduce speed",cat:"Vocab-Verb",ex:"McQueen decelerates as he fades on the final stretch."},
+{w:"navigate",p:"verb",d:"to find the way; to steer through",cat:"Vocab-Verb",ex:"Cruz navigates through the demolition derby without a scratch."},
+{w:"persist",p:"verb",d:"to continue firmly despite opposition",cat:"Vocab-Verb",ex:"McQueen persists in his training despite setbacks."},
+{w:"confront",p:"verb",d:"to face up to and deal with a difficult situation",cat:"Vocab-Verb",ex:"McQueen confronts his fear of obsolescence."},
+{w:"transform",p:"verb",d:"to make a marked change in form or appearance",cat:"Vocab-Verb",ex:"Smokey transforms McQueen's approach to racing."},
+{w:"aspire",p:"verb",d:"to have a strong desire to achieve something",cat:"Vocab-Verb",ex:"Cruz always aspired to be a racer."},
+{w:"regret",p:"verb",d:"to feel sadness or disappointment about something",cat:"Vocab-Verb",ex:"Cruz deeply regrets not racing at her first chance."},
+{w:"inspire",p:"verb",d:"to fill someone with the urge to do something",cat:"Vocab-Verb",ex:"McQueen inspires Cruz to become a racer without realising it."},
+{w:"negotiate",p:"verb",d:"to try to reach an agreement through discussion",cat:"Vocab-Verb",ex:"Tex negotiates with Sterling on McQueen's behalf."},
+{w:"acknowledge",p:"verb",d:"to accept or admit the existence of something",cat:"Vocab-Verb",ex:"Louise Nash acknowledges McQueen's tough year."},
+{w:"anticipate",p:"verb",d:"to expect; to look forward to",cat:"Vocab-Verb",ex:"No one anticipated Storm's arrival at the Los Angeles 500."},
+{w:"perceive",p:"verb",d:"to become aware of; to interpret",cat:"Vocab-Verb",ex:"McQueen perceives Storm's comments as deliberate insults."},
+{w:"navigate",p:"verb",d:"to plan and direct a route; to manage a situation",cat:"Vocab-Verb",ex:"McQueen must navigate the challenges of his declining speed."},
+{w:"reconsider",p:"verb",d:"to think again about a previous decision",cat:"Vocab-Verb",ex:"Sterling reconsiders his decision after McQueen's passionate speech."},
+{w:"embody",p:"verb",d:"to be an expression of an idea or quality",cat:"Vocab-Verb",ex:"Cruz embodies the new generation of racers."},
+{w:"validate",p:"verb",d:"to confirm or prove the accuracy of something",cat:"Vocab-Verb",ex:"Cruz's win validates McQueen's decision to train her."},
+{w:"persist",p:"verb",d:"to continue firmly",cat:"Vocab-Verb",ex:"McQueen persists in his belief that he can still race."},
+{w:"surrender",p:"verb",d:"to give up; to stop resisting",cat:"Vocab-Verb",ex:"McQueen refuses to surrender his career to Storm's generation."},
+{w:"evolve",p:"verb",d:"to develop gradually",cat:"Vocab-Verb",ex:"Racing has evolved significantly with the new generation."},
+{w:"resist",p:"verb",d:"to refuse to accept; to fight against",cat:"Vocab-Verb",ex:"McQueen resists Sterling's plan to retire him."},
+{w:"harness",p:"verb",d:"to control and use a resource",cat:"Vocab-Verb",ex:"Cruz: Use that anger — harness it as fuel."},
+{w:"witness",p:"verb",d:"to see something happen",cat:"Vocab-Verb",ex:"Bob Cutlass: We are witnessing some great races out there."},
+{w:"exceed",p:"verb",d:"to be greater than; to go beyond a limit",cat:"Vocab-Verb",ex:"Storm exceeds everyone's expectations in his rookie season."},
+{w:"humiliate",p:"verb",d:"to make someone feel ashamed",cat:"Vocab-Verb",ex:"Chick Hicks takes pleasure in humiliating McQueen on his show."},
+{w:"revive",p:"verb",d:"to restore to life or consciousness",cat:"Vocab-Verb",ex:"Thomasville revives McQueen's spirit."},
+// ══════ CONNECTIVE LANGUAGE ══════
+{w:"as a result of",p:"phrase",d:"because of something that happened",cat:"Connective",ex:"As a result of his crash, Lightning spent four months recovering."},
+{w:"in spite of",p:"phrase",d:"despite; regardless of",cat:"Connective",ex:"In spite of his age, McQueen proves he still belongs on the track."},
+{w:"due to",p:"phrase",d:"because of; as a result of",cat:"Connective",ex:"Due to his crash, McQueen's season was cut short."},
+{w:"in addition to",p:"phrase",d:"as well as; besides",cat:"Connective",ex:"In addition to great speed, Storm uses data to gain advantage."},
+{w:"in contrast to",p:"phrase",d:"compared with; unlike",cat:"Connective",ex:"In contrast to McQueen, Storm has never raced on a dirt track."},
+{w:"on the contrary",p:"phrase",d:"used to contradict a previous statement",cat:"Connective",ex:"McQueen isn't done. On the contrary, he's just getting started."},
+{w:"for instance",p:"phrase",d:"for example",cat:"Connective",ex:"Several veterans were replaced — Cal Weathers, for instance."},
+{w:"in other words",p:"phrase",d:"used to express the same thing in a different way",cat:"Connective",ex:"In other words, win at Florida or retire."},
+{w:"to sum up",p:"phrase",d:"to give a brief summary",cat:"Connective",ex:"To sum up: Cruz wins, McQueen stays, Storm loses."},
+{w:"in conclusion",p:"phrase",d:"used to introduce the final point",cat:"Connective",ex:"In conclusion, Cars 3 is about passing the torch."},
+{w:"on the whole",p:"phrase",d:"taking everything into account",cat:"Connective",ex:"On the whole, McQueen's new training approach proved successful."},
+{w:"by contrast",p:"phrase",d:"when compared with something else",cat:"Connective",ex:"McQueen uses instinct; Storm, by contrast, uses data."},
+{w:"similarly",p:"adv",d:"in the same way",cat:"Connective",ex:"Similarly, Doc was replaced by a younger racer in his time."},
+{w:"subsequently",p:"adv",d:"afterwards; following on from",cat:"Connective",ex:"Subsequently, McQueen became Cruz's crew chief."},
+{w:"ultimately",p:"adv",d:"in the end; finally",cat:"Connective",ex:"Ultimately, the film is about knowing when to pass the torch."},
+{w:"meanwhile",p:"adv",d:"at the same time",cat:"Connective",ex:"Meanwhile, Jackson Storm is looking even faster."},
+{w:"nonetheless",p:"adv",d:"in spite of that; nevertheless",cat:"Connective",ex:"McQueen was slower; nonetheless, he outsmarted Storm."},
+{w:"furthermore",p:"adv",d:"in addition; moreover",cat:"Connective",ex:"Furthermore, Storm had the backing of modern technology."},
+{w:"moreover",p:"adv",d:"besides; in addition to what has been said",cat:"Connective",ex:"Storm wins every race; moreover, he breaks records doing it."},
+{w:"nevertheless",p:"adv",d:"in spite of that; even so",cat:"Connective",ex:"McQueen was statistically unlikely to win; nevertheless, he competed."},
+// ══════ RACING IDIOMS & METAPHORS ══════
+{w:"floor the accelerator",p:"phrase",d:"to press the gas pedal fully; to go as fast as possible",cat:"RacingIdioms",ex:"McQueen floors the accelerator on the final stretch of Florida."},
+{w:"in the driver's seat",p:"phrase",d:"in control of a situation",cat:"RacingIdioms",ex:"After the deal with Sterling, McQueen is finally in the driver's seat of his career."},
+{w:"take the inside",p:"phrase",d:"to take the shorter path on the inside of a bend",cat:"RacingIdioms",ex:"Cruz takes the inside to overtake Storm."},
+{w:"stay on track",p:"phrase",d:"to continue progressing toward a goal",cat:"RacingIdioms",ex:"Smokey helps McQueen stay on track with his preparation."},
+{w:"pick up the pace",p:"phrase",d:"to go faster; to increase speed",cat:"RacingIdioms",ex:"McQueen needs to pick up the pace to close the gap to Storm."},
+{w:"lose ground",p:"phrase",d:"to fall behind; to have a weakening position",cat:"RacingIdioms",ex:"McQueen loses ground as Storm pulls further ahead."},
+{w:"in pole position",p:"phrase",d:"in the best starting position; having an advantage",cat:"RacingIdioms",ex:"After Thomasville, McQueen feels like he is in pole position to win."},
+{w:"on the home stretch",p:"phrase",d:"in the final stage of something",cat:"RacingIdioms",ex:"We are on the home stretch — the Florida 500 is here."},
+{w:"run a good race",p:"phrase",d:"to perform well throughout a competition",cat:"RacingIdioms",ex:"Don't you worry, pal. You've got a good run."},
+{w:"cross the finish line",p:"phrase",d:"to complete something successfully",cat:"RacingIdioms",ex:"Cruz crosses the finish line to win the Florida 500."},
+{w:"hit the brakes",p:"phrase",d:"to slow down suddenly; to stop what you are doing",cat:"RacingIdioms",ex:"McQueen needs to hit the brakes on his frustration with Cruz."},
+{w:"change lanes",p:"phrase",d:"to switch direction or approach",cat:"RacingIdioms",ex:"McQueen changes lanes — from racer to crew chief."},
+{w:"shift gears",p:"phrase",d:"to change approach or strategy",cat:"RacingIdioms",ex:"McQueen needs to shift gears and try Smokey's new methods."},
+{w:"spin your wheels",p:"phrase",d:"to waste effort without making progress",cat:"RacingIdioms",ex:"McQueen feels like he is spinning his wheels on the simulator."},
+{w:"come out of nowhere",p:"phrase",d:"to appear suddenly and unexpectedly",cat:"RacingIdioms",ex:"Jackson Storm comes out of nowhere to win the Los Angeles 500."},
+{w:"at full throttle",p:"phrase",d:"at maximum speed or effort",cat:"RacingIdioms",ex:"Cruz gives it at full throttle on the final lap."},
+{w:"pip at the post",p:"phrase",d:"to narrowly beat someone at the last moment",cat:"RacingIdioms",ex:"Cruz pips Storm at the post to win Florida."},
+{w:"catch someone napping",p:"phrase",d:"to take someone by surprise when they are not prepared",cat:"RacingIdioms",ex:"Storm catches both McQueen and Bobby napping."},
+{w:"burning rubber",p:"phrase",d:"driving so fast the tires leave marks; going very fast",cat:"RacingIdioms",ex:"Cruz is burning rubber on the final lap."},
+{w:"pedal to the metal",p:"phrase",d:"pressing the accelerator fully; working as hard as possible",cat:"RacingIdioms",ex:"McQueen puts pedal to the metal on the final stretch."},
+// ══════ WORD FAMILIES ══════
+{w:"race / racing / racer / raceway",p:"word family",d:"words connected to competitive speed events",cat:"WordFamily",ex:"She wanted to become a racer. The raceway was empty."},
+{w:"win / winning / winner / won",p:"word family",d:"forms of the word relating to victory",cat:"WordFamily",ex:"One winner, forty-two losers. Storm has been winning everything."},
+{w:"speed / speedy / speedster / speeding",p:"word family",d:"forms of the word relating to fast movement",cat:"WordFamily",ex:"Speed. I am speed. Speedy cars. Storm is a speedster."},
+{w:"train / training / trainer / trainee",p:"word family",d:"words related to practising and coaching",cat:"WordFamily",ex:"I'm your trainer. We need to start training."},
+{w:"retire / retired / retirement / retiree",p:"word family",d:"words related to stopping work or competition",cat:"WordFamily",ex:"Cal is retiring. He's a retired racer now."},
+{w:"compete / competition / competitive / competitor",p:"word family",d:"words related to taking part in contests",cat:"WordFamily",ex:"These guys are real competitors. The competition is fierce."},
+{w:"fast / faster / fastest / fasten",p:"word family",d:"words related to speed and securing",cat:"WordFamily",ex:"I am speed. Storm is faster. He's the fastest on the circuit."},
+{w:"drive / driver / driving / driven",p:"word family",d:"words related to operating a vehicle",cat:"WordFamily",ex:"She is a great driver. The driving was intense."},
+{w:"motivate / motivation / motivational / motivated",p:"word family",d:"words related to encouraging action",cat:"WordFamily",ex:"It's all about motivation. Cruz is a motivational trainer."},
+{w:"inspire / inspiration / inspiring / inspired",p:"word family",d:"words related to encouraging creativity or action",cat:"WordFamily",ex:"McQueen inspired Cruz. What an inspiring story."},
+{w:"champion / championship / championing",p:"word family",d:"words related to being the best",cat:"WordFamily",ex:"Piston Cup champion Chick Hicks. He won the championship."},
+{w:"believe / belief / believer / believable",p:"word family",d:"words related to having faith",cat:"WordFamily",ex:"I never thought that I couldn't. Belief is everything."},
+{w:"determine / determination / determined",p:"word family",d:"words related to firm resolve",cat:"WordFamily",ex:"I decide when I'm done. That determination defines him."},
+{w:"courage / courageous / courageously",p:"word family",d:"words related to bravery",cat:"WordFamily",ex:"Cruz shows great courage in racing the Florida 500."},
+{w:"dream / dreamer / dreaming / dreamt",p:"word family",d:"words related to hopes and ambitions",cat:"WordFamily",ex:"I wanted to become a racer forever — my dream."},
+{w:"belong / belonging / belongings",p:"word family",d:"words related to fitting in or possessing",cat:"WordFamily",ex:"I didn't belong. That feeling of not belonging is universal."},
+{w:"prove / proof / proven / proving",p:"word family",d:"words related to showing truth",cat:"WordFamily",ex:"I was gonna prove them wrong. And she did."},
+{w:"respect / respectful / respected / respecting",p:"word family",d:"words related to admiration and regard",cat:"WordFamily",ex:"The key is we respect each other. He is a respected champion."},
+{w:"success / successful / successfully / succeed",p:"word family",d:"words related to achieving goals",cat:"WordFamily",ex:"Storm succeeds immediately. His success is unprecedented."},
+{w:"fail / failure / failed / failing",p:"word family",d:"words related to not achieving a goal",cat:"WordFamily",ex:"Don't fear failure. That failed race attempt defined Cruz."},
+{w:"change / changing / changed / changeable",p:"word family",d:"words related to becoming different",cat:"WordFamily",ex:"The racing world is changing. Everything has changed."},
+{w:"prepare / preparation / prepared / unprepared",p:"word family",d:"words related to getting ready",cat:"WordFamily",ex:"I was just preparing for a race. Good preparation is key."},
+{w:"focus / focused / unfocused / focusing",p:"word family",d:"words related to concentration",cat:"WordFamily",ex:"Focus. I need to focus. How do you stay so focused?"},
+{w:"accept / acceptance / accepted / unaccepted",p:"word family",d:"words related to welcoming or admitting",cat:"WordFamily",ex:"Lesson 1: you're old. Accept it. Acceptance is the first step."},
+// ══════ REGISTER & TONE ══════
+{w:"formal register",p:"concept",d:"language used in professional or official situations",cat:"Register",ex:"Sterling speaks in a formal register when discussing McQueen's future."},
+{w:"informal register",p:"concept",d:"relaxed, casual language used with friends",cat:"Register",ex:"Mater speaks in an informal register with his Southern accent."},
+{w:"sarcasm",p:"concept",d:"saying the opposite of what you mean to mock someone",cat:"Register",ex:"Storm: What a pleasure it is to finally BEAT you. — sarcasm."},
+{w:"understatement",p:"concept",d:"presenting something as smaller or less important than it is",cat:"Register",ex:"It's just a slump — an understatement given McQueen's crisis."},
+{w:"hyperbole",p:"concept",d:"deliberate exaggeration for effect",cat:"Register",ex:"I eat losers for breakfast — hyperbole to show confidence."},
+{w:"rhetorical question",p:"concept",d:"a question asked for effect, not expecting an answer",cat:"Register",ex:"Did I use to say that? — a rhetorical question."},
+{w:"euphemism",p:"concept",d:"a mild expression used instead of a harsh one",cat:"Register",ex:"Hanging up his Light-years — a euphemism for retirement."},
+{w:"colloquialism",p:"concept",d:"informal language typical of ordinary conversation",cat:"Register",ex:"Gonna, wanna, ain't — colloquialisms throughout the film."},
+{w:"idiom",p:"concept",d:"a phrase whose meaning differs from its literal words",cat:"Register",ex:"Burning midnight oil — idiom meaning working late."},
+{w:"contraction",p:"concept",d:"shortened form of words: you're, they're, can't",cat:"Register",ex:"I'll, we'll, don't, can't — contractions are common in dialogue."},
+{w:"slang",p:"concept",d:"very informal words used by particular groups",cat:"Register",ex:"Bro, dude — informal slang used by Danny Swervez."},
+{w:"exclamation",p:"concept",d:"a sudden cry expressing a strong emotion",cat:"Register",ex:"Holy cow! Whoo-hoo! Ka-chow! — exclamations in the film."},
+{w:"direct speech",p:"concept",d:"quoting the exact words someone said",cat:"Register",ex:"Smokey: Lesson 1 — you're old. Accept it. — direct speech."},
+{w:"indirect speech",p:"concept",d:"reporting what someone said without quoting exactly",cat:"Register",ex:"Smokey told McQueen he needed to accept his age."},
+{w:"imperative",p:"concept",d:"a command or instruction",cat:"Register",ex:"Focus. Speed. Accept it. — imperatives throughout the film."},
+{w:"modal verb",p:"concept",d:"verbs like can, could, would, should, might, must",cat:"Register",ex:"You can be smarter than him. You should accept it."},
+{w:"conditional sentence",p:"concept",d:"a sentence using if to express a possible situation",cat:"Register",ex:"If I don't win, I retire. — conditional sentence."},
+{w:"present continuous",p:"concept",d:"used for actions happening right now",cat:"Register",ex:"I am speed. McQueen is fading. Cruz is winning."},
+{w:"past simple",p:"concept",d:"used for completed actions in the past",cat:"Register",ex:"I grew up watching you on TV. I just left."},
+{w:"past perfect",p:"concept",d:"used for actions completed before another past action",cat:"Register",ex:"I had never felt that good until I saw Cruz win."},
+{w:"future simple",p:"concept",d:"used to predict or promise a future action",cat:"Register",ex:"I will win. You won't be sorry."},
+// ══════ FILM ANALYSIS VOCABULARY ══════
+{w:"character motivation",p:"concept",d:"the reason why a character does what they do",cat:"Analysis",ex:"McQueen's motivation: prove he decides when he is done."},
+{w:"narrative arc",p:"concept",d:"the structure of events in a story from start to end",cat:"Analysis",ex:"The narrative arc moves from McQueen's crash to Cruz's victory."},
+{w:"exposition",p:"concept",d:"the part of the story that introduces the background",cat:"Analysis",ex:"The opening races establish McQueen's status and Storm's threat."},
+{w:"rising action",p:"concept",d:"events building tension toward the climax",cat:"Analysis",ex:"The rising action includes McQueen's crash, recovery and training."},
+{w:"falling action",p:"concept",d:"events that follow the climax and lead to resolution",cat:"Analysis",ex:"After Cruz wins, the falling action covers Sterling's defeat and McQueen's new role."},
+{w:"dramatic tension",p:"concept",d:"suspense created by uncertainty about what will happen",cat:"Analysis",ex:"The dramatic tension builds as McQueen fades on the final lap."},
+{w:"point of view",p:"concept",d:"the perspective from which a story is told",cat:"Analysis",ex:"Cars 3 is told from McQueen's point of view."},
+{w:"symbolism",p:"concept",d:"using objects or events to represent ideas",cat:"Analysis",ex:"McQueen's new paint job symbolises honouring Doc's legacy."},
+{w:"motif",p:"concept",d:"a recurring element that has symbolic significance",cat:"Analysis",ex:"The number 95 is a motif representing McQueen's identity."},
+{w:"irony",p:"concept",d:"a situation where the result is the opposite of expected",cat:"Analysis",ex:"It is ironic that Cruz, the trainer, wins the race McQueen trained for."},
+{w:"juxtaposition",p:"concept",d:"placing two contrasting things side by side",cat:"Analysis",ex:"McQueen's experience vs Storm's technology — a key juxtaposition."},
+{w:"intertextuality",p:"concept",d:"reference to or connection with other texts or films",cat:"Analysis",ex:"Cars 3 references Cars 1 through the Doc Hudson flashbacks."},
+{w:"pathos",p:"concept",d:"a quality that evokes pity or sadness",cat:"Analysis",ex:"Cruz's backstory creates pathos in the audience."},
+{w:"catharsis",p:"concept",d:"emotional release and relief at the end of a story",cat:"Analysis",ex:"Cruz's victory creates a cathartic moment for the audience."},
+{w:"genre",p:"concept",d:"a category of artistic work with shared characteristics",cat:"Analysis",ex:"Cars 3 is an animated sports drama."},
+{w:"audience",p:"concept",d:"the people who watch, read or listen to a work",cat:"Analysis",ex:"Cars 3 targets both children and adults as its audience."},
+{w:"message",p:"concept",d:"the main idea the creator wants to communicate",cat:"Analysis",ex:"The film's message: age and experience can still beat raw talent and technology."},
+{w:"values",p:"concept",d:"beliefs about what is important in life",cat:"Analysis",ex:"The film promotes values of loyalty, perseverance and self-belief."},
+{w:"perspective",p:"concept",d:"a particular way of thinking about something",cat:"Analysis",ex:"Sally's perspective: don't fear failure, fear missing the chance."},
+{w:"voice",p:"concept",d:"the distinctive tone and style of a character or author",cat:"Analysis",ex:"Smokey's voice is wise, blunt and experienced."},
+// ══════ COMPLETE SENTENCES FROM FILM (more) ══════
+{w:"I think you heard me.",p:"sentence",d:"a cold, confident confirmation that the insult was clear",cat:"Sentences",ex:"Jackson Storm: I think you heard me."},
+{w:"Did I use to say that?",p:"sentence",d:"McQueen questioning whether his old aggressive attitude fits",cat:"Sentences",ex:"Did I use to say that?"},
+{w:"Yeah, he's one of the rookies.",p:"sentence",d:"Cal identifying Jackson Storm casually",cat:"Sentences",ex:"Cal Weathers: Yeah, he's one of the rookies."},
+{w:"You're taking someone with you.",p:"sentence",d:"Sterling's condition for letting McQueen race",cat:"Sentences",ex:"Sterling: Just one thing — you're taking someone with you."},
+{w:"Way easier without the school bus of death trying to kill us!",p:"sentence",d:"Cruz's happy reaction to racing the Thomasville track",cat:"Sentences",ex:"Cruz: Way easier without the school bus of death trying to kill us!"},
+{w:"Yeah, no kidding!",p:"sentence",d:"McQueen agreeing enthusiastically with Cruz",cat:"Sentences",ex:"Lightning McQueen: Yeah, no kidding!"},
+{w:"Who's Hud?",p:"sentence",d:"Cruz's confused question before realising it means Doc Hudson",cat:"Sentences",ex:"Cruz: Who's Hud? Oh, Doc Hudson! Right."},
+{w:"There was a lot left in me.",p:"sentence",d:"Doc's regret about never getting a second chance to race",cat:"Sentences",ex:"Doc: There was a lot left in me. I never got a chance to show."},
+{w:"You know what they said? You're history.",p:"sentence",d:"Doc describing how he was discarded after his crash",cat:"Sentences",ex:"Doc: You know what they said? You're history."},
+{w:"Moved right on to the next rookie standing in line.",p:"sentence",d:"Doc describing how he was immediately replaced",cat:"Sentences",ex:"Doc: Moved right on to the next rookie standing in line."},
+{w:"When I finally got put together and went back...",p:"sentence",d:"Doc starting to describe his return after recovery",cat:"Sentences",ex:"Doc: When I finally got put together and went back expecting a big welcome..."},
+{w:"I never got a chance to show.",p:"sentence",d:"Doc's most painful regret — his talent never fully shown",cat:"Sentences",ex:"Doc: There was a lot left in me. I never got a chance to show."},
+{w:"I figured out that I didn't belong.",p:"sentence",d:"Cruz's moment of painful self-realisation at her first race",cat:"Sentences",ex:"Cruz: When I got to my first race, I figured it out. I didn't belong."},
+{w:"The other racers looked nothing like me.",p:"sentence",d:"Cruz feeling isolated from other competitors",cat:"Sentences",ex:"Cruz: The other racers looked nothing like me."},
+{w:"They were bigger, and stronger and so confident.",p:"sentence",d:"Cruz describing how intimidating her rivals were",cat:"Sentences",ex:"Cruz: They were bigger, and stronger and so confident."},
+{w:"And when they started their engines, that was it.",p:"sentence",d:"the exact moment Cruz gave up her dream",cat:"Sentences",ex:"Cruz: And when they started their engines, that was it."},
+{w:"I knew I'd never be a racer. I just left.",p:"sentence",d:"Cruz's decision in two devastating short sentences",cat:"Sentences",ex:"Cruz: I knew I'd never be a racer. I just left."},
+{w:"It was my one shot, and I didn't take it.",p:"sentence",d:"Cruz summarising the regret she has carried for years",cat:"Sentences",ex:"Cruz: It was my one shot, and I didn't take it."},
+{w:"I guess I just never thought that I couldn't.",p:"sentence",d:"McQueen's honest and simple answer about his self-belief",cat:"Sentences",ex:"McQueen: I guess I just never thought that I couldn't."},
+{w:"I wish I knew what that felt like.",p:"sentence",d:"Cruz's response — wishing she had McQueen's natural confidence",cat:"Sentences",ex:"Cruz: I wish I knew what that felt like."},
+{w:"Lesson 1: you're old. Accept it.",p:"sentence",d:"Smokey's first and most direct piece of advice to McQueen",cat:"Sentences",ex:"Smokey: Lesson 1: you're old. Accept it."},
+{w:"You'll never be as fast as Storm. But you can be smarter than him.",p:"sentence",d:"Smokey's key strategic insight for McQueen",cat:"Sentences",ex:"Smokey: You'll never be as fast as Storm. But you can be smarter than him."},
+{w:"Funny what a racer can do when he's not overthinking things.",p:"sentence",d:"Smokey observing McQueen's demolition derby performance",cat:"Sentences",ex:"Smokey: Funny what a racer can do when he's not overthinking things."},
+{w:"Was starting to think I might never meet you.",p:"sentence",d:"Smokey greeting McQueen warmly in Thomasville",cat:"Sentences",ex:"Smokey: Was starting to think I might never meet you."},
+{w:"I know why you're here. You're thirsty.",p:"sentence",d:"Smokey immediately understanding McQueen's urgent need",cat:"Sentences",ex:"Smokey: I know why you're here. You're thirsty."},
+{w:"Well, as I live and breathe. If it ain't Lightning McQueen.",p:"sentence",d:"Louise Nash's warm and surprised greeting to McQueen",cat:"Sentences",ex:"Louise Nash: Well, as I live and breathe."},
+{w:"Don't fear failure. Be afraid of not having the chance.",p:"sentence",d:"Sally's most memorable and meaningful advice",cat:"Sentences",ex:"Sally: Don't fear failure. Be afraid of not having the chance."},
+{w:"You have the chance. Doc didn't.",p:"sentence",d:"Sally powerfully connecting McQueen's situation to Doc's",cat:"Sentences",ex:"Sally: You have the chance. Doc didn't."},
+{w:"I miss you, Lightning. We all do.",p:"sentence",d:"Sally expressing how much everyone in Radiator Springs misses McQueen",cat:"Sentences",ex:"Sally: I miss you, Lightning. We all do."},
+{w:"OK. Here we go. Focus.",p:"sentence",d:"McQueen's pre-race self-preparation ritual",cat:"Sentences",ex:"(inhales) OK. Here we go. Focus."},
+{w:"The racing is the reward, not the stuff!",p:"sentence",d:"McQueen's passionate rejection of Sterling's commercial view",cat:"Sentences",ex:"The racing is the reward, not the stuff!"},
+{w:"I wanna feel the rush of moving 200 miles an hour.",p:"sentence",d:"McQueen's most heartfelt expression of why he races",cat:"Sentences",ex:"I wanna feel the rush of moving 200 miles an hour."},
+{w:"I'll get my tires dirty on every dirt track from here to Florida!",p:"sentence",d:"McQueen's vow to train the authentic, old-school way",cat:"Sentences",ex:"I'll get my tires dirty on every dirt track from here to Florida!"},
+{w:"I promise you! I will win!",p:"sentence",d:"McQueen's confident commitment to Sterling",cat:"Sentences",ex:"I promise you! I will win!"},
+{w:"If I do win, I decide when I'm done.",p:"sentence",d:"McQueen's condition for the race deal",cat:"Sentences",ex:"If I do win, I decide when I'm done. Deal?"},
+{w:"I think the key is we respect each other.",p:"sentence",d:"McQueen's insight about competing with Bobby and Cal",cat:"Sentences",ex:"I think the key is we respect each other."},
+{w:"These guys are real class acts.",p:"sentence",d:"McQueen praising his rivals with genuine affection",cat:"Sentences",ex:"These guys are real class acts."},
+{w:"You talked him into it. Way to go, Mr. McQueen!",p:"sentence",d:"Cruz congratulating McQueen for persuading Sterling",cat:"Sentences",ex:"Cruz: You talked him into it. Way to go, Mr. McQueen!"},
+{w:"You could talk a snowmobile into an air conditioner!",p:"sentence",d:"Cruz's funny metaphor for McQueen's persuasive ability",cat:"Sentences",ex:"Cruz: You could talk a snowmobile into an air conditioner!"},
+{w:"Life's a beach. And then you drive.",p:"sentence",d:"McQueen's witty pun in response to Cruz's concern",cat:"Sentences",ex:"Well, life's a beach. And then you drive."},
+{w:"I am a master of disguise.",p:"sentence",d:"Mack confidently claiming his terrible disguise is effective",cat:"Sentences",ex:"Mack: Ah, just leave it to me, boss. I am a master of disguise."},
+{w:"Tonight is the night I find my speed!",p:"sentence",d:"McQueen's excited declaration before entering Thunder Hollow",cat:"Sentences",ex:"I can feel it, guys. Tonight is the night I find my speed!"},
+{w:"Did he say Crazy Eight?",p:"sentence",d:"McQueen's horrified realisation it is a demolition derby",cat:"Sentences",ex:"Lightning McQueen: Did he say Crazy Eight? Whoa."},
+{w:"Come on! Follow me and we'll slip out!",p:"sentence",d:"McQueen trying to escape before the gate closes",cat:"Sentences",ex:"Cruz, this isn't what I thought it was. Come on! Follow me!"},
+{w:"Rule number 1: Gate closes, you race.",p:"sentence",d:"Roscoe's first uncompromising rule of the derby",cat:"Sentences",ex:"Roscoe: Rule number 1: Gate closes, you race."},
+{w:"Your license plate's gonna look real nice in my collection.",p:"sentence",d:"Miss Fritter's colourful threat to defeat McQueen",cat:"Sentences",ex:"Miss Fritter: Your license plate's gonna look real nice in my collection."},
+{w:"I'm about to commit a moving violation.",p:"sentence",d:"Miss Fritter's dramatic warning before she attacks",cat:"Sentences",ex:"Miss Fritter: I'm about to commit a moving violation."},
+{w:"Ladies and gentlemen, we have a winner! Frances Beltline!",p:"sentence",d:"the announcer declaring Cruz the unexpected derby winner",cat:"Sentences",ex:"Announcer: Ladies and gentleman, we have a winner! Frances Beltline!"},
+{w:"Is that me? That's me! I won! I won!",p:"sentence",d:"Cruz's disbelieving joy at winning the demolition derby",cat:"Sentences",ex:"Cruz Ramirez: Is that me? That's me! I won! I won!"},
+{w:"Do you know what happens if I lose this race?!",p:"sentence",d:"McQueen beginning his devastating outburst at Cruz",cat:"Sentences",ex:"Do you know what happens if I lose this race?!"},
+{w:"This is my last chance, Cruz! Last! Final! Finito!",p:"sentence",d:"McQueen's most desperate statement about the Florida race",cat:"Sentences",ex:"This is my last chance, Cruz! Last! Final! Finito!"},
+{w:"If you were a racer, you'd know what I'm talking about!",p:"sentence",d:"McQueen's most hurtful insult to Cruz",cat:"Sentences",ex:"If you were a racer, you'd know what I'm talking about, but you're not!"},
+{w:"Ask me if I dreamed of being a trainer.",p:"sentence",d:"Cruz starting her counterattack with fierce control",cat:"Sentences",ex:"Ask me if I dreamed of being a trainer, Mr. McQueen, go ahead!"},
+{w:"I wanted to become a racer forever! Because of you!",p:"sentence",d:"Cruz's most emotional revelation",cat:"Sentences",ex:"I wanted to become a racer forever! Because of you!"},
+{w:"Dream small, Cruz. That's what my family used to say.",p:"sentence",d:"Cruz sharing the limiting advice that held her back",cat:"Sentences",ex:"Dream small, Cruz. That's what my family used to say."},
+{w:"Dream small, or not at all.",p:"sentence",d:"the full discouraging motto Cruz grew up with",cat:"Sentences",ex:"Dream small, or not at all."},
+{w:"I was the fastest kid in town.",p:"sentence",d:"Cruz revealing her genuine natural talent",cat:"Sentences",ex:"I was the fastest kid in town, and I was gonna prove them wrong."},
+{w:"I was gonna prove them wrong.",p:"sentence",d:"Cruz's original determination before it was crushed",cat:"Sentences",ex:"I was gonna prove them wrong."},
+{w:"I didn't belong.",p:"sentence",d:"Cruz's painful core belief formed at her first race",cat:"Sentences",ex:"I figured out that I didn't belong."},
+{w:"I just left. It was my one shot, and I didn't take it.",p:"sentence",d:"Cruz's devastating summary of her first and only race attempt",cat:"Sentences",ex:"I just left. It was my one shot, and I didn't take it."},
+{w:"What was it like for you when you showed up to your first race?",p:"sentence",d:"Cruz's final vulnerable question to McQueen",cat:"Sentences",ex:"What was it like for you? When you showed up to your first race."},
+{w:"How did you know you could do it?",p:"sentence",d:"Cruz asking what gave McQueen his self-belief",cat:"Sentences",ex:"How did you know you could do it?"},
+{w:"Numbers never lie.",p:"sentence",d:"Natalie Certain's philosophy about statistical truth",cat:"Sentences",ex:"Numbers never lie."},
+{w:"Everybody was taught by somebody, right?",p:"sentence",d:"Mater's simple but profound observation about mentorship",cat:"Sentences",ex:"Everybody was taught by somebody, right?"},
+{w:"Mater, you're brilliant.",p:"sentence",d:"McQueen's sudden realisation triggered by Mater's comment",cat:"Sentences",ex:"Lightning McQueen: Mater, you're brilliant."},
+{w:"I get to go to Thomasville!",p:"sentence",d:"McQueen's excited realisation about finding Doc's crew chief",cat:"Sentences",ex:"I get to go to Thomasville!"},
+{w:"I accept your resignation.",p:"sentence",d:"McQueen calmly agreeing Cruz can quit, then acting",cat:"Sentences",ex:"Lightning McQueen: OK. I accept your resignation."},
+{w:"I fixed it.",p:"sentence",d:"McQueen showing Cruz he repaired the broken trophy with tape",cat:"Sentences",ex:"(shows Cruz he fixed her trophy with tape) I fixed it."},
+{w:"Sorry, Mr. Sterling. I would never race for you. I quit.",p:"sentence",d:"Cruz rejecting Sterling's offer immediately after winning",cat:"Sentences",ex:"Cruz: Sorry, Mr. Sterling. I would never race for you. I quit."},
+{w:"Then race for me!",p:"sentence",d:"Tex Dinoco's immediate offer after Cruz quits Sterling",cat:"Sentences",ex:"Tex: Then race for me!"},
+{w:"I would be tickled pink to have you race for Team Dinoco.",p:"sentence",d:"Tex's warm and genuine offer to Cruz",cat:"Sentences",ex:"Tex: I would be tickled pink to have you race for Team Dinoco."},
+{w:"Lightning wins, he decides when he's done racing. That was the deal.",p:"sentence",d:"Sally legally enforcing the terms McQueen agreed with Sterling",cat:"Sentences",ex:"Uh... Lightning wins, he decides when he's done racing. That was the deal."},
+{w:"Hi, I'm his lawyer.",p:"sentence",d:"Sally's sharp and funny professional introduction to Sterling",cat:"Sentences",ex:"Hi, I'm his lawyer."},
+{w:"That was the deal! You are not a nice guy!",p:"sentence",d:"Mater enthusiastically backing Sally's argument",cat:"Sentences",ex:"Mater: That was the deal! You are not a nice guy!"},
+{w:"Billionaire to billionaire.",p:"sentence",d:"Tex's signal to Sterling for a private deal-making conversation",cat:"Sentences",ex:"Tex: Billionaire to billionaire..."},
+{w:"Oh, I'm gonna keep racing.",p:"sentence",d:"McQueen's confident answer to Sally's question",cat:"Sentences",ex:"Lightning McQueen: Oh, I'm gonna keep racing."},
+{w:"Figured if I'm gonna be your crew chief, I'd better do it in style.",p:"sentence",d:"McQueen explaining his new Doc-inspired paint job",cat:"Sentences",ex:"Figured if I'm gonna be your crew chief, I'd better do it in style."},
+{w:"I made that Sterling fella a Texas-sized offer!",p:"sentence",d:"Tex cheerfully explaining how he dealt with Sterling",cat:"Sentences",ex:"Tex: I made that Sterling fella a Texas-sized offer!"},
+{w:"So, ready to start training?",p:"sentence",d:"McQueen asking Cruz if she is ready to begin her racing career",cat:"Sentences",ex:"Lightning McQueen: So, ready to start training?"},
+{w:"I don't know... you ready to lose again?",p:"sentence",d:"Cruz's confident, playful challenge to McQueen",cat:"Sentences",ex:"Cruz: I don't know... you ready to lose again?"},
+{w:"Bring it on, old man!",p:"sentence",d:"Cruz's final challenge before they race at Willy's Butte",cat:"Sentences",ex:"Cruz Ramirez: Bring it on, old man!"},
+// ══════ PREPOSITIONS IN CONTEXT ══════
+{w:"ahead of",p:"prep phrase",d:"further forward than; in front of",cat:"Prepositions",ex:"Storm is ahead of McQueen in every race this season."},
+{w:"behind",p:"preposition",d:"at the back of; following",cat:"Prepositions",ex:"How's the view back there, Bobby? (McQueen is behind Cal)"},
+{w:"beside",p:"preposition",d:"next to; at the side of",cat:"Prepositions",ex:"Cruz is beside McQueen as they race Willy's Butte."},
+{w:"between",p:"preposition",d:"in the space that separates two things",cat:"Prepositions",ex:"The difference between victory and defeat."},
+{w:"beyond",p:"preposition",d:"at a greater distance; more than",cat:"Prepositions",ex:"Rich beyond belief!"},
+{w:"despite",p:"preposition",d:"without being prevented by; in spite of",cat:"Prepositions",ex:"Despite his injury, McQueen returns to race."},
+{w:"during",p:"preposition",d:"throughout the duration of",cat:"Prepositions",ex:"During the race, McQueen fades on the final stretch."},
+{w:"except",p:"preposition",d:"not including; apart from",cat:"Prepositions",ex:"We have a long history of great racers... except for Cal."},
+{w:"following",p:"preposition",d:"coming after or as a result of",cat:"Prepositions",ex:"Following his crash, McQueen spent four months in Radiator Springs."},
+{w:"from",p:"preposition",d:"indicating starting point",cat:"Prepositions",ex:"From here to Florida — every dirt track along the way."},
+{w:"including",p:"preposition",d:"containing as part of a whole",cat:"Prepositions",ex:"Several racers — including Cal Weathers — have retired."},
+{w:"instead of",p:"prep phrase",d:"as a substitute for; in place of",cat:"Prepositions",ex:"Instead of racing, Sterling wants McQueen to do merchandise."},
+{w:"into",p:"preposition",d:"expressing movement to the inside of",cat:"Prepositions",ex:"Into the pits go McQueen, Bobby Swift and Cal Weathers."},
+{w:"opposite",p:"preposition",d:"facing; on the other side from",cat:"Prepositions",ex:"Cruz races directly opposite Jackson Storm on the final lap."},
+{w:"outside",p:"preposition",d:"beyond the limits of",cat:"Prepositions",ex:"Cruz had never trained outside — always in simulators."},
+{w:"over",p:"preposition",d:"extending above; more than",cat:"Prepositions",ex:"Cruz flips over Jackson Storm exactly how Doc did."},
+{w:"past",p:"preposition",d:"to a point beyond; having gone by",cat:"Prepositions",ex:"Jackson Storm whizzes past McQueen on the final straight."},
+{w:"regarding",p:"preposition",d:"concerning; with reference to",cat:"Prepositions",ex:"Regarding McQueen's performance — the numbers aren't there."},
+{w:"throughout",p:"preposition",d:"in every part of; from beginning to end",cat:"Prepositions",ex:"Throughout the film, McQueen struggles with his declining speed."},
+{w:"toward",p:"preposition",d:"in the direction of",cat:"Prepositions",ex:"Cruz races toward the finish line."},
+{w:"underneath",p:"preposition",d:"directly below; beneath",cat:"Prepositions",ex:"The drip pan is placed underneath McQueen on the lift."},
+{w:"unlike",p:"preposition",d:"different from; in contrast to",cat:"Prepositions",ex:"Unlike the veterans of yesterday, Storm exploits racin' data."},
+{w:"up",p:"preposition",d:"toward a higher position",cat:"Prepositions",ex:"Everybody's fighting to move up, lap after lap."},
+{w:"via",p:"preposition",d:"by way of; using",cat:"Prepositions",ex:"Peringatan dikirim via kanal suara atau teks."},
+{w:"with",p:"preposition",d:"accompanied by; in the company of",cat:"Prepositions",ex:"I'll train like I did with Doc!"},
+{w:"within",p:"preposition",d:"inside; not beyond the limits of",cat:"Prepositions",ex:"McQueen's racing career will be over within the week."},
+{w:"without",p:"preposition",d:"not having; in the absence of",cat:"Prepositions",ex:"Cruz had never raced — a racer without a race."},
+// ══════ QUESTION WORDS & STRUCTURES ══════
+{w:"Who",p:"question word",d:"asking about a person",cat:"Questions",ex:"Who is that? — McQueen asking about Jackson Storm."},
+{w:"What",p:"question word",d:"asking about a thing or action",cat:"Questions",ex:"What are you doing in here? — McQueen to Mater."},
+{w:"Where",p:"question word",d:"asking about a place",cat:"Questions",ex:"Where do your parents work? — a typical Cars world question."},
+{w:"When",p:"question word",d:"asking about time",cat:"Questions",ex:"When do we go on the simulator? — McQueen to Cruz."},
+{w:"Why",p:"question word",d:"asking about a reason",cat:"Questions",ex:"Why do you need a little quiet? — before a race."},
+{w:"How",p:"question word",d:"asking about manner or method",cat:"Questions",ex:"How do you keep your focus? — Shannon Spokes to McQueen."},
+{w:"How much",p:"question phrase",d:"asking about quantity or degree",cat:"Questions",ex:"How much faster is Storm than McQueen?"},
+{w:"How many",p:"question phrase",d:"asking about number",cat:"Questions",ex:"How many races has Storm won in a row?"},
+{w:"How long",p:"question phrase",d:"asking about duration",cat:"Questions",ex:"How long has McQueen been recovering?"},
+{w:"How fast",p:"question phrase",d:"asking about speed",cat:"Questions",ex:"How fast can Jackson Storm go?"},
+{w:"How old",p:"question phrase",d:"asking about age",cat:"Questions",ex:"How old do you think I am?! — McQueen to Cruz."},
+{w:"How often",p:"question phrase",d:"asking about frequency",cat:"Questions",ex:"How often does McQueen win a race?"},
+{w:"Did you say",p:"question structure",d:"asking for confirmation of what was heard",cat:"Questions",ex:"Did you say 'meet' or 'beat'?"},
+{w:"Are you sure",p:"question structure",d:"checking for certainty",cat:"Questions",ex:"Are you sure you have time for this?"},
+{w:"Do you know",p:"question structure",d:"checking if someone has information",cat:"Questions",ex:"Do you know what happens if I lose this race?!"},
+{w:"Can you",p:"question structure",d:"asking about ability or making a polite request",cat:"Questions",ex:"Can you believe how fast Storm is?"},
+{w:"Could you",p:"question structure",d:"a more polite version of can you",cat:"Questions",ex:"Could you give us a quote, Storm?"},
+{w:"Would you",p:"question structure",d:"a very polite request",cat:"Questions",ex:"Would you look at that? Three of the biggest racing legends ever!"},
+{w:"Don't you",p:"question tag structure",d:"used to seek confirmation",cat:"Questions",ex:"Shouldn't you be running practice laps in Florida by now?"},
+{w:"Isn't it",p:"question tag",d:"used to invite agreement",cat:"Questions",ex:"It's a huge upset, isn't it?"},
+{w:"Wasn't it",p:"question tag",d:"seeking confirmation about a past event",cat:"Questions",ex:"That was quite a race, wasn't it?"},
+{w:"Haven't you",p:"question tag",d:"seeking confirmation about experience",cat:"Questions",ex:"You've had a tough year, haven't you?"},
+// ══════ CARS 3 KEY QUOTES (for study) ══════
+{w:"Speed. I am speed.",p:"quote",d:"McQueen's most famous self-affirmation mantra",cat:"Quotes",ex:"Speed. I am speed. (opening line of Cars 3)"},
+{w:"One winner, forty-two losers. I eat losers for breakfast.",p:"quote",d:"McQueen's ruthless pre-race mentality",cat:"Quotes",ex:"One winner, forty-two losers. I eat losers for breakfast."},
+{w:"That ain't racing. That wasn't even a Sunday drive.",p:"quote",d:"Doc Hudson defining what real racing means",cat:"Quotes",ex:"That ain't racing. That wasn't even a Sunday drive. It was one lap."},
+{w:"Inside, outside, never touching. Now that's racing.",p:"quote",d:"Doc Hudson's description of true racing precision",cat:"Quotes",ex:"Inside, outside, never touching. Now that's racing."},
+{w:"This one's for you, Doc.",p:"quote",d:"McQueen's pre-race dedication to his late mentor",cat:"Quotes",ex:"This one's for you, Doc."},
+{w:"I think you heard me.",p:"quote",d:"Jackson Storm's coldly confident line after saying 'beat'",cat:"Quotes",ex:"Jackson Storm: I think you heard me."},
+{w:"The racing world is changing.",p:"quote",d:"Natalie Certain's summary of the generational shift",cat:"Quotes",ex:"Natalie Certain: The racing world is changing."},
+{w:"Don't fear failure. Be afraid of not having the chance.",p:"quote",d:"Sally's most important and memorable piece of advice",cat:"Quotes",ex:"Sally: Don't fear failure. Be afraid of not having the chance."},
+{w:"Lesson 1: you're old. Accept it.",p:"quote",d:"Smokey's blunt opening statement to McQueen",cat:"Quotes",ex:"Smokey: Lesson 1: you're old. Accept it."},
+{w:"You'll never be as fast as Storm. But you can be smarter than him.",p:"quote",d:"Smokey's strategic insight that changes everything",cat:"Quotes",ex:"Smokey: You'll never be as fast as Storm. But you can be smarter than him."},
+{w:"I wanted to become a racer forever! Because of you!",p:"quote",d:"Cruz's most emotional and central revelation",cat:"Quotes",ex:"Cruz: I wanted to become a racer forever! Because of you!"},
+{w:"It was my one shot, and I didn't take it.",p:"quote",d:"Cruz's most painful regret, explained simply",cat:"Quotes",ex:"Cruz: It was my one shot, and I didn't take it."},
+{w:"I guess I just never thought that I couldn't.",p:"quote",d:"McQueen's honest and powerful answer about self-belief",cat:"Quotes",ex:"McQueen: I guess I just never thought that I couldn't."},
+{w:"I wish I knew what that felt like.",p:"quote",d:"Cruz's response — one of the film's most emotional lines",cat:"Quotes",ex:"Cruz: I wish I knew what that felt like."},
+{w:"YES... I... DO!!!",p:"quote",d:"Cruz's triumphant and defiant answer to Storm",cat:"Quotes",ex:"Cruz Ramirez: YES... I... DO!!!"},
+{w:"The racing is the reward, not the stuff!",p:"quote",d:"McQueen's core belief about why he races",cat:"Quotes",ex:"The racing is the reward, not the stuff!"},
+{w:"I decide when I'm done.",p:"quote",d:"McQueen's declaration of personal control — the film's thesis",cat:"Quotes",ex:"I decide when I'm done."},
+{w:"Funny what a racer can do when he's not overthinking things.",p:"quote",d:"Smokey's observation — a key lesson about instinct",cat:"Quotes",ex:"Smokey: Funny what a racer can do when he's not overthinking things."},
+{w:"Dream small, Cruz. That's what my family used to say.",p:"quote",d:"Cruz sharing the limiting advice she grew up with",cat:"Quotes",ex:"Dream small, Cruz. That's what my family used to say."},
+{w:"You have the chance. Doc didn't.",p:"quote",d:"Sally connecting McQueen's situation to Doc's tragedy",cat:"Quotes",ex:"Sally: You have the chance. Doc didn't."},
+// ══════ BODY LANGUAGE & STAGE DIRECTIONS ══════
+{w:"inhales deeply",p:"stage direction",d:"breathes in a large amount of air to calm down",cat:"StageDir",ex:"(inhales and exhales deeply) OK. Here we go. Focus."},
+{w:"closes his eyes",p:"stage direction",d:"shuts both eyes, often to concentrate",cat:"StageDir",ex:"(inhales and close his eyes) Racing. Real racing."},
+{w:"opens his eyes",p:"stage direction",d:"lifts both eyelids; becomes alert",cat:"StageDir",ex:"(opens his eyes) Lightning's ready."},
+{w:"chuckles",p:"stage direction",d:"laughs quietly",cat:"StageDir",ex:"(McQueen chuckles) Okay, now where was I?"},
+{w:"revs his engine",p:"stage direction",d:"increases engine speed; shows readiness",cat:"StageDir",ex:"[revs his engine and opens his trailer's door]"},
+{w:"pushing past the others",p:"stage direction",d:"forces a way through a crowd",cat:"StageDir",ex:"Mater: [pushing past the others] Excuse me. Pardon me."},
+{w:"snorts",p:"stage direction",d:"makes a sharp sound through the nose from surprise",cat:"StageDir",ex:"Cruz Ramirez: [snorts] I don't see him anywhere."},
+{w:"hits his tire on the wall",p:"stage direction",d:"strikes a surface in frustration",cat:"StageDir",ex:"(Lightning angrily hits his tire on the wall)"},
+{w:"panting and grunting",p:"stage direction",d:"breathing heavily and making effort sounds",cat:"StageDir",ex:"(panting and grunting) No! No! No!"},
+{w:"skidded out of control",p:"stage direction",d:"lost steering and slid sideways",cat:"StageDir",ex:"Lightning was skidded out of control."},
+{w:"flies into the air",p:"stage direction",d:"is launched upward off the ground",cat:"StageDir",ex:"hits the wall and flies into the air"},
+{w:"smashed to the field",p:"stage direction",d:"crashed violently onto the racing surface",cat:"StageDir",ex:"flips but smashed to the field"},
+{w:"smoke coming out",p:"stage direction",d:"visible gas from the damaged engine",cat:"StageDir",ex:"smoke coming out of Lightning's engine"},
+{w:"scene faded to black",p:"stage direction",d:"the screen gradually darkens to complete darkness",cat:"StageDir",ex:"and scene faded to black"},
+{w:"stops the radio",p:"stage direction",d:"turns off the radio",cat:"StageDir",ex:"Lightning, who was in primer, stops the radio and sadly sighs."},
+{w:"sadly sighs",p:"stage direction",d:"exhales slowly in sadness",cat:"StageDir",ex:"Lightning stops the radio and sadly sighs."},
+{w:"gasps",p:"stage direction",d:"inhales sharply from shock",cat:"StageDir",ex:"Sally Carrera: (gasps)"},
+{w:"spray-painted",p:"stage direction",d:"painted with aerosol paint",cat:"StageDir",ex:"[a number 20 is spray-painted on Cruz's side]"},
+{w:"angrily presses the button",p:"stage direction",d:"pushes a button forcefully in anger",cat:"StageDir",ex:"Cruz: (angrily presses the button to open the door with sparks flowing)"},
+{w:"laughing",p:"stage direction",d:"making sounds of amusement",cat:"StageDir",ex:"[Lightning laughing] Would you look at that?"},
+{w:"giggles",p:"stage direction",d:"laughs in a light, high-pitched way",cat:"StageDir",ex:"Cruz Ramirez: [giggles] Thanks, guys!"},
+{w:"peeking out",p:"stage direction",d:"looking out from a hidden position",cat:"StageDir",ex:"Cal: [peeking out] Uh, guys? I'm still right here!"},
+{w:"honks",p:"stage direction",d:"sounds the vehicle horn",cat:"StageDir",ex:"Tex Dinoco: [honks] I made that Sterling fella a Texas-sized offer!"},
+{w:"looks on happily",p:"stage direction",d:"watches something with a pleased expression",cat:"StageDir",ex:"[Lightning looks on happily as Cruz is surrounded by the press]"},
+// ══════ FIGURATIVE LANGUAGE IN CARS 3 ══════
+{w:"I eat losers for breakfast",p:"figurative",d:"hyperbole: I easily defeat all opponents",cat:"Figurative",ex:"One winner, forty-two losers. I eat losers for breakfast."},
+{w:"brittle like a fossil",p:"figurative",d:"simile: comparing McQueen to something old and fragile",cat:"Figurative",ex:"Cruz: You're brittle like a fossil."},
+{w:"stuck in the mud",p:"figurative",d:"idiom: unable to progress",cat:"Figurative",ex:"I knew his career was stuck in the mud!"},
+{w:"life's a beach",p:"figurative",d:"pun: a play on 'life's a b****' meaning everything is fine",cat:"Figurative",ex:"Well, life's a beach. And then you drive."},
+{w:"talk a snowmobile into an air conditioner",p:"figurative",d:"hyperbole: someone is so persuasive they can achieve the impossible",cat:"Figurative",ex:"You could talk a snowmobile into an air conditioner!"},
+{w:"burning midnight oil",p:"figurative",d:"idiom: working very late at night",cat:"Figurative",ex:"I'm always burning that midnight oil."},
+{w:"washed up",p:"figurative",d:"idiom: past your best days; no longer useful",cat:"Figurative",ex:"Floor waxer: You're all washed up, McQueen."},
+{w:"hanging up his Light-years",p:"figurative",d:"euphemism/pun: retiring from racing",cat:"Figurative",ex:"Cal Weathers. He's hanging up his Light-years."},
+{w:"sacred dirt",p:"figurative",d:"metaphor: dirt track racing as something holy and meaningful",cat:"Figurative",ex:"Sacred dirt, right?"},
+{w:"the racing is the reward",p:"figurative",d:"metaphor: competing itself is the prize, not money or fame",cat:"Figurative",ex:"The racing is the reward, not the stuff!"},
+{w:"down for the count",p:"figurative",d:"idiom from boxing: defeated; unable to continue",cat:"Figurative",ex:"If it means my old pal Lightning is down for the count."},
+{w:"thirsty",p:"figurative",d:"metaphor: desperately needing something",cat:"Figurative",ex:"Smokey: I know why you're here. You're thirsty."},
+{w:"comes out of nowhere",p:"figurative",d:"idiom: appears completely unexpectedly",cat:"Figurative",ex:"Out of nowhere, a black and blue racecar whizzes between the racers."},
+{w:"nowhere fast",p:"figurative",d:"idiom: making no real progress despite effort",cat:"Figurative",ex:"I start off getting nowhere for a week, on a simulator!"},
+{w:"never saw him coming",p:"figurative",d:"idiom: being completely surprised",cat:"Figurative",ex:"Neither Lightning nor Bobby ever saw him coming."},
+{w:"passing the torch",p:"figurative",d:"idiom: handing over responsibility to someone new",cat:"Figurative",ex:"McQueen passes the torch by becoming Cruz's crew chief."},
+{w:"rise from the ashes",p:"figurative",d:"idiom: to recover from a disaster",cat:"Figurative",ex:"McQueen rises from the ashes after his devastating crash."},
+{w:"in hot pursuit",p:"figurative",d:"idiom: chasing something very closely",cat:"Figurative",ex:"McQueen is in hot pursuit of Storm on the final lap."},
+{w:"touched a nerve",p:"figurative",d:"idiom: said something that caused a strong emotional reaction",cat:"Figurative",ex:"Jackson Storm: I think I touched a nerve."},
+{w:"in his shoes",p:"figurative",d:"idiom: in his situation; experiencing what he experiences",cat:"Figurative",ex:"Imagine being in McQueen's shoes after the crash."},
+// ══════ CARS 3 — SETTING DESCRIPTIONS ══════
+{w:"dark background",p:"description",d:"a black screen at the start before the race visuals appear",cat:"Setting",ex:"The screen shows a dark background as Lightning McQueen's voice is heard."},
+{w:"racetrack",p:"noun",d:"an oval or circuit where vehicle races take place",cat:"Setting",ex:"The screen shows some race cars whizzing past on a racetrack."},
+{w:"trailer",p:"noun",d:"a large vehicle towed behind another; McQueen's preparation space",cat:"Setting",ex:"Back inside Lightning's trailer."},
+{w:"pit stop area",p:"noun",d:"the lane and bays where cars receive maintenance during a race",cat:"Setting",ex:"Into the pits go Lightning McQueen, Bobby Swift and Cal Weathers."},
+{w:"viewing screen above",p:"noun",d:"a large screen showing race results at the track",cat:"Setting",ex:"The title Cars 3 appears on the viewing screen above."},
+{w:"crew chief's podium",p:"noun",d:"the platform where the team's manager and crew watch the race",cat:"Setting",ex:"Friends on the crew-chief's podium in McQueen's pit stop."},
+{w:"infield",p:"noun",d:"the area inside a race track",cat:"Setting",ex:"I'll track your speed from the infield."},
+{w:"compacted sand",p:"noun",d:"dense, hard-packed sand suitable for running on",cat:"Setting",ex:"Pick a line on the compacted sand."},
+{w:"abandoned pier",p:"noun",d:"an old, unused dock extending into the sea",cat:"Setting",ex:"Our finish line will be the abandoned pier in the distance."},
+{w:"arena",p:"noun",d:"an enclosed area for public entertainment or sports",cat:"Setting",ex:"The Thunder Hollow demolition derby takes place in a small arena."},
+{w:"starting gate",p:"noun",d:"the barrier that holds competitors before a race begins",cat:"Setting",ex:"Roscoe: Rule number 1 — gate closes, you race."},
+{w:"barn",p:"noun",d:"a large farm building; Smokey's garage is in a barn-like setting",cat:"Setting",ex:"Smokey's garage has a warm, old-school atmosphere."},
+{w:"open road",p:"noun",d:"a road with no obstructions; freedom to travel",cat:"Setting",ex:"Mack drives along the open road toward Thomasville."},
+{w:"grandstand",p:"noun",d:"the main seating area for spectators at a sports event",cat:"Setting",ex:"250,000 fans fill the grandstands at the Florida 500."},
+{w:"pit lane",p:"noun",d:"the lane leading into the pits for maintenance",cat:"Setting",ex:"A good stop here on the pit lane could mean everything."},
+{w:"garage",p:"noun",d:"a building for housing or repairing vehicles",cat:"Setting",ex:"The photo hangs on the wall of Doc's garage."},
+{w:"podium",p:"noun",d:"a raised platform for a winner or speaker",cat:"Setting",ex:"The winner stands on the podium at Florida."},
+{w:"tarmac",p:"noun",d:"asphalt road surface; the material covering a racetrack",cat:"Setting",ex:"Jackson Storm's tires grip the tarmac."},
+{w:"straight",p:"noun",d:"a straight section of a racetrack",cat:"Setting",ex:"On the final straight, Cruz puts everything she has into it."},
+{w:"corner",p:"noun",d:"a curved section of a racetrack",cat:"Setting",ex:"On sand, you gotta ease into your start to get round the corner."},
+// ══════ CARS UNIVERSE SPECIFICS ══════
+{w:"piston",p:"noun",d:"a moving component inside an engine; also in the name 'Piston Cup'",cat:"CarsUniverse",ex:"Welcome back to Piston Cup around-the-clock."},
+{w:"horsepower",p:"noun",d:"a unit measuring an engine's power output",cat:"CarsUniverse",ex:"Storm's engine has significantly more horsepower than McQueen's."},
+{w:"exhaust pipe",p:"noun",d:"the pipe that releases waste gases from an engine",cat:"CarsUniverse",ex:"Smoke pours from McQueen's exhaust pipe after the crash."},
+{w:"fuel tank",p:"noun",d:"the container holding a vehicle's fuel",cat:"CarsUniverse",ex:"McQueen's fuel tank is fully loaded for the Florida 500."},
+{w:"suspension",p:"noun",d:"the system of springs and shock absorbers in a vehicle",cat:"CarsUniverse",ex:"Cruz's suspension handles the sand well at Fireball Beach."},
+{w:"chassis",p:"noun",d:"the base frame of a vehicle",cat:"CarsUniverse",ex:"McQueen's chassis was damaged in the crash."},
+{w:"bodywork",p:"noun",d:"the outer shell of a vehicle",cat:"CarsUniverse",ex:"McQueen's bodywork is repaired over four months in Radiator Springs."},
+{w:"spoiler",p:"noun",d:"an aerodynamic device on a car to improve stability",cat:"CarsUniverse",ex:"Storm's aerodynamic spoiler helps him achieve record speeds."},
+{w:"roll cage",p:"noun",d:"a reinforced frame inside a vehicle protecting occupants",cat:"CarsUniverse",ex:"(McQueen survives the crash thanks to his roll cage)"},
+{w:"windshield",p:"noun",d:"the glass screen at the front of a vehicle",cat:"CarsUniverse",ex:"Cruz's windshield gets splattered with bugs during training."},
+{w:"side mirror",p:"noun",d:"a mirror on the side of a vehicle showing what is behind",cat:"CarsUniverse",ex:"McQueen checks his side mirror before overtaking."},
+{w:"brake disc",p:"noun",d:"a disc that the brake pads press against to slow the vehicle",cat:"CarsUniverse",ex:"McQueen's brake discs glow red on the final corner."},
+{w:"rim",p:"noun",d:"the outer edge of a wheel",cat:"CarsUniverse",ex:"Cruz's shiny new rims reflect the Florida sunshine."},
+{w:"lug nut",p:"noun",d:"a nut used to attach a wheel to a vehicle",cat:"CarsUniverse",ex:"Guido removes the lug nuts at superhuman speed during the pit stop."},
+{w:"jack",p:"noun",d:"a device used to lift a vehicle off the ground",cat:"CarsUniverse",ex:"(Guido uses a jack to lift McQueen for the tire change)"},
+{w:"race suit",p:"noun",d:"a fireproof suit worn by racing drivers",cat:"CarsUniverse",ex:"Cruz's new Dinoco race suit features her number 51."},
+{w:"visor",p:"noun",d:"a transparent part of a helmet protecting the eyes",cat:"CarsUniverse",ex:"(Cruz adjusts her visor before the Florida 500)"},
+{w:"fuel cap",p:"noun",d:"the cover over a vehicle's fuel filler",cat:"CarsUniverse",ex:"(Guido refuels McQueen through the fuel cap during the pit stop)"},
+{w:"carbon fibre",p:"noun",d:"a strong, lightweight material used in racing cars",cat:"CarsUniverse",ex:"Storm's carbon fibre body is lighter and more aerodynamic than McQueen's."},
+{w:"lap counter",p:"noun",d:"a device that counts each completed circuit",cat:"CarsUniverse",ex:"40 laps to go — the lap counter shows the final stretch."},
+// ══════ EXPRESSIONS FROM MATER ══════
+{w:"Get it? On the horn!",p:"joke",d:"Mater's pun: on the horn means on the phone, but horn also honks",cat:"Humour",ex:"Mater: I'll get them on the horn. Get it? On the horn? [honks]"},
+{w:"Hold on, got a sneeze.",p:"Mater quote",d:"Mater interrupting himself with a typical funny tangent",cat:"Humour",ex:"Mater: *Chuckles* get It? on the horn? Hold on, got a sneeze."},
+{w:"Dad-gum, I lost it.",p:"Mater expression",d:"mild Southern expression of frustration",cat:"Humour",ex:"Mater: *Gasp* dad-gum, I lost it."},
+{w:"I found it.",p:"Mater quote",d:"Mater finding the sneeze again after a pause",cat:"Humour",ex:"Mater: *Sneezes Loudly* I found it."},
+{w:"First you find a clamp from a rusty vamp.",p:"Mater song",d:"opening line of Mater's junk sculpture song",cat:"Humour",ex:"Mater: [singing] First you find a clamp from a rusty vamp. Bump bump."},
+{w:"Lifting my funk making sculptures out of junk.",p:"Mater song",d:"Mater's song about turning junk into art",cat:"Humour",ex:"Mater: [singing] Lifting my funk making sculptures out of junk."},
+{w:"My cup holder's happy, my tank is full.",p:"Mater song",d:"opening of Mater's post-credits song about being content",cat:"Humour",ex:"Mater: [singing] My cup holder's happy, my tank is full."},
+{w:"My engine's running like a Brahma bull.",p:"Mater song",d:"Mater comparing his engine to a powerful bull",cat:"Humour",ex:"Mater: My engine's running like a Brahma bull."},
+{w:"I just got a date with an ice cream truck.",p:"Mater song",d:"Mater's funny romantic lyric in his song",cat:"Humour",ex:"Mater: [singing] I just got a date with an ice cream truck."},
+{w:"Hey, McQueen, you still there?",p:"Mater quote",d:"Mater realising his phone call was dropped",cat:"Humour",ex:"Mater: Shoot. Hey, McQueen, you still there?"},
+{w:"Ugh. Technology!",p:"Mater quote",d:"Mater's frustrated conclusion after dropping the phone",cat:"Humour",ex:"Mater: Ugh. Technology!"},
+{w:"It's all about the shape of your teeth.",p:"Mater quote",d:"Mater's bizarre and irrelevant reply to being called brilliant",cat:"Humour",ex:"Mater: Ah, well, it's all about the shape of your teeth."},
+{w:"Don't shoot the messenger.",p:"idiom",d:"used to deflect blame when delivering bad news",cat:"Humour",ex:"Mike Joyride: Don't shoot the messenger here folks."},
+{w:"Boogity, boogity, boogity. Let's end this season's with a great race.",p:"catchphrase",d:"Darrell Cartrip's famous racing catchphrase adapted for the film",cat:"Humour",ex:"Darrell Cartrip: Boogity, boogity, boogity."},
+{w:"I am a fluffy cloud.",p:"training phrase",d:"Cruz's visualisation exercise for anxious student Ronald",cat:"Humour",ex:"Student Ronald: I am a fluffy cloud, I am a fluffy cloud...!!! I am a fluffy..."},
+{w:"Protect and swerve!",p:"joke",d:"APB's funny version of the police motto 'protect and serve'",cat:"Humour",ex:"APB: Protect and swerve!"},
+{w:"Have a nice trip.",p:"pun",d:"Arvy's pun — 'trip' means both a journey and falling over",cat:"Humour",ex:"Arvy: Have a nice trip."},
+// ══════ ACADEMIC ENGLISH FOR ANALYSIS ══════
+{w:"In the opening scene",p:"academic phrase",d:"used to describe what happens at the start of a film",cat:"Academic",ex:"In the opening scene, McQueen prepares for a race."},
+{w:"The film opens with",p:"academic phrase",d:"used to describe the beginning of a film",cat:"Academic",ex:"The film opens with McQueen's pre-race mantra."},
+{w:"Throughout the film",p:"academic phrase",d:"used to describe something that continues across the whole film",cat:"Academic",ex:"Throughout the film, McQueen struggles with his declining speed."},
+{w:"By the end of the film",p:"academic phrase",d:"used to describe a final outcome",cat:"Academic",ex:"By the end of the film, Cruz has become a Dinoco racer."},
+{w:"The director suggests",p:"academic phrase",d:"used to interpret creative decisions",cat:"Academic",ex:"The director suggests that wisdom matters more than speed."},
+{w:"The audience is led to believe",p:"academic phrase",d:"describing how viewers are manipulated by storytelling",cat:"Academic",ex:"The audience is led to believe McQueen will race the final lap."},
+{w:"This is significant because",p:"academic phrase",d:"used to explain why something matters",cat:"Academic",ex:"Cruz's victory is significant because it validates everything McQueen sacrificed."},
+{w:"The theme of",p:"academic phrase",d:"used to introduce a central idea in a text",cat:"Academic",ex:"The theme of generational change runs throughout the film."},
+{w:"This suggests that",p:"academic phrase",d:"used to interpret or infer meaning",cat:"Academic",ex:"This suggests that instinct can overcome data."},
+{w:"The writer uses",p:"academic phrase",d:"used in analysis of technique",cat:"Academic",ex:"The writer uses dialogue to reveal character."},
+{w:"In contrast",p:"academic phrase",d:"used to show a difference between two things",cat:"Academic",ex:"In contrast to McQueen, Storm relies entirely on data."},
+{w:"Furthermore",p:"academic phrase",d:"used to add another point",cat:"Academic",ex:"Furthermore, Storm has the full backing of modern technology."},
+{w:"As a result",p:"academic phrase",d:"used to show consequence",cat:"Academic",ex:"As a result of his training in Thomasville, McQueen races smarter."},
+{w:"It can be argued that",p:"academic phrase",d:"introducing a debatable interpretation",cat:"Academic",ex:"It can be argued that Cruz's victory is more meaningful than McQueen winning."},
+{w:"The character of",p:"academic phrase",d:"used to introduce analysis of a character",cat:"Academic",ex:"The character of Jackson Storm represents the dehumanising effect of technology."},
+{w:"This is reinforced by",p:"academic phrase",d:"showing how one idea supports another",cat:"Academic",ex:"This is reinforced by the film's final image of McQueen and Cruz racing together."},
+{w:"The climax of the film",p:"academic phrase",d:"referring to the most intense moment",cat:"Academic",ex:"The climax of the film is Cruz crossing the finish line."},
+{w:"From the outset",p:"academic phrase",d:"from the very beginning",cat:"Academic",ex:"From the outset, Jackson Storm is established as a threat."},
+{w:"Notably",p:"adv",d:"particularly; especially; worth noting",cat:"Academic",ex:"Notably, Cruz never doubts herself on the final lap."},
+{w:"Crucially",p:"adv",d:"in a way that is decisive or critical",cat:"Academic",ex:"Crucially, Smokey tells McQueen to race smarter, not faster."},
+{w:"Significantly",p:"adv",d:"in a way that is important or meaningful",cat:"Academic",ex:"Significantly, the film ends with Cruz on the same track where McQueen trained."},
+{w:"Evidently",p:"adv",d:"clearly; obviously",cat:"Academic",ex:"Evidently, McQueen's crash was a turning point for his entire generation."},
+{w:"Arguably",p:"adv",d:"used when something is open to debate",cat:"Academic",ex:"Arguably, Cruz is the true protagonist of Cars 3."},
+// ══════ CARS 3 — ADDITIONAL STORY ELEMENTS ══════
+{w:"40 laps to go",p:"phrase",d:"announcing there are 40 circuits remaining in the race",cat:"Story",ex:"Shannon Spokes: Forty laps to go, 40 laps to go."},
+{w:"last car standing",p:"phrase",d:"the only vehicle that has not been disabled in a derby",cat:"Story",ex:"Roscoe: Rule number 2: Last car standin' wins!"},
+{w:"race leader",p:"noun",d:"the car in first place during a race",cat:"Story",ex:"Shannon Spokes: race leader Jackson Storm is making his way on the pit road."},
+{w:"on his tail",p:"phrase",d:"very close behind, following tightly",cat:"Story",ex:"with McQueen on his tail, a good stop here could mean the difference."},
+{w:"race car number",p:"phrase",d:"the identifying number painted on a racing vehicle",cat:"Story",ex:"Lightning McQueen: number 95. Cruz Ramirez: number 51."},
+{w:"pit crew",p:"noun",d:"the team that services a car during race pit stops",cat:"Story",ex:"Guido and Luigi are McQueen's loyal pit crew."},
+{w:"Fabulous Hudson Hornet",p:"title",d:"Doc Hudson's legendary racing title",cat:"Story",ex:"The number six and the number 12 cars — here comes the Fabulous Hudson Hornet."},
+{w:"six",p:"number",d:"Doc Hudson's racing number",cat:"Story",ex:"The number six and the number 12 cars are still fighting for the lead."},
+{w:"number twelve",p:"number",d:"one of the race cars fighting Doc for the lead",cat:"Story",ex:"The number six and the number 12 cars are still fighting it out."},
+{w:"decisive lead",p:"phrase",d:"a lead large enough to effectively settle the race",cat:"Story",ex:"The hornet takes the decisive lead."},
+{w:"unbelievable move",p:"phrase",d:"an extraordinary maneuver that surprises everyone",cat:"Story",ex:"With one incredible move, he has passed them."},
+{w:"lost control",p:"phrase",d:"unable to steer or manage the vehicle",cat:"Story",ex:"Oh no, he's in trouble! The Hudson Hornet has lost control!"},
+{w:"devastating crash",p:"phrase",d:"a very serious and damaging collision",cat:"Story",ex:"After such a devastating crash, we can only hope."},
+{w:"await news",p:"phrase",d:"to wait for information about something",cat:"Story",ex:"We await news on the Hudson Hornet condition."},
+{w:"scene of jubilation",p:"phrase",d:"a moment of great public celebration",cat:"Story",ex:"What should have been a scene of jubilation has turned tragic."},
+{w:"Piston Cup around the clock",p:"radio show",d:"a 24-hour racing talk radio show",cat:"Story",ex:"Mike Joyride: Welcome to Piston Cup around-the-clock."},
+{w:"racing days are over",p:"phrase",d:"one's career as a racer has ended permanently",cat:"Story",ex:"It's safe to assume that Lightning McQueen's racing days are over."},
+{w:"worst year on record",p:"phrase",d:"the least successful period ever experienced",cat:"Story",ex:"number 95 coming off his worst year on record."},
+{w:"Dinoco team",p:"phrase",d:"the Team Dinoco racing organisation",cat:"Story",ex:"We were thinking of booting Cal off the Dinoco team."},
+{w:"Rust-Eze brand",p:"phrase",d:"the fictional racing sponsor brand associated with McQueen",cat:"Story",ex:"Sterling shows McQueen a room of Rust-Eze branded merchandise."},
+{w:"race weekend",p:"phrase",d:"the period around a racing event including qualifying and race day",cat:"Story",ex:"The Florida 500 is the most important race weekend of the season."},
+{w:"starting grid",p:"phrase",d:"the arrangement of cars at the start of a race",cat:"Story",ex:"43 cars line up on the starting grid for the Florida 500."},
+{w:"flag drop",p:"phrase",d:"the moment the starting flag is lowered to begin a race",cat:"Story",ex:"At the flag drop, Jackson Storm immediately takes the lead."},
+// ══════ FINAL 20 — MIXED IMPORTANT WORDS ══════
+{w:"zeal",p:"noun",d:"great energy or enthusiasm for a cause",cat:"Vocab-Extra",ex:"Cruz pursues her training with great zeal."},
+{w:"candid",p:"adj",d:"truthful and straightforward",cat:"Vocab-Extra",ex:"Smokey is candid with McQueen about his age and limitations."},
+{w:"acute",p:"adj",d:"present to a severe degree; very perceptive",cat:"Vocab-Extra",ex:"McQueen feels acute anxiety about losing his racing career."},
+{w:"composure",p:"noun",d:"the state of being calm",cat:"Vocab-Extra",ex:"Cruz maintains her composure despite being in a demolition derby."},
+{w:"steadfast",p:"adj",d:"resolutely firm and unwavering",cat:"Vocab-Extra",ex:"Mater's loyalty to McQueen is steadfast throughout."},
+{w:"conviction",p:"noun",d:"a firmly held belief; certainty",cat:"Vocab-Extra",ex:"McQueen states with conviction that he decides when he is done."},
+{w:"vitality",p:"noun",d:"the state of being strong and active",cat:"Vocab-Extra",ex:"McQueen rediscovers his vitality after Thomasville."},
+{w:"gratitude",p:"noun",d:"the quality of being thankful",cat:"Vocab-Extra",ex:"McQueen expresses gratitude to Smokey for his guidance."},
+{w:"solidarity",p:"noun",d:"unity among individuals with a common interest",cat:"Vocab-Extra",ex:"The Radiator Springs team shows solidarity when they come to Florida."},
+{w:"spontaneity",p:"noun",d:"the condition of being natural and unplanned",cat:"Vocab-Extra",ex:"Mater's visit to McQueen's trailer is pure spontaneity."},
+{w:"intuition",p:"noun",d:"the ability to understand something immediately without reasoning",cat:"Vocab-Extra",ex:"Smokey teaches McQueen to trust his intuition on the track."},
+{w:"composure",p:"noun",d:"calmness under pressure",cat:"Vocab-Extra",ex:"Cruz shows great composure when racing the Florida 500."},
+{w:"fortitude",p:"noun",d:"courage in facing pain or difficulty",cat:"Vocab-Extra",ex:"McQueen demonstrates fortitude in returning after his crash."},
+{w:"candour",p:"noun",d:"the quality of being open and honest",cat:"Vocab-Extra",ex:"Smokey speaks with candour about McQueen's limitations."},
+{w:"momentum",p:"noun",d:"the force that keeps something moving",cat:"Vocab-Extra",ex:"Cruz builds momentum on the final lap of the Florida 500."},
+{w:"elation",p:"noun",d:"extreme happiness and excitement",cat:"Vocab-Extra",ex:"Cruz's elation at winning is contagious."},
+{w:"vindication",p:"noun",d:"being shown to be right after being doubted",cat:"Vocab-Extra",ex:"Cruz's win is her vindication — she always belonged on the track."},
+{w:"epiphany",p:"noun",d:"a moment of sudden realisation or understanding",cat:"Vocab-Extra",ex:"McQueen has an epiphany when Cruz crosses the finish line."},
+{w:"catharsis",p:"noun",d:"emotional release and relief",cat:"Vocab-Extra",ex:"Cruz's victory creates a cathartic moment for the audience."},
+{w:"legacy",p:"noun",d:"something received from predecessors; impact left behind",cat:"Vocab-Extra",ex:"Doc Hudson's legacy lives on through McQueen and Cruz."},
+// ══════ FINAL 59 — Completing to 1000 ══════
+{w:"I never got a chance to show.",p:"quote",d:"Doc Hudson's most painful regret about his unfinished career",cat:"Quotes",ex:"Doc: There was a lot left in me. I never got a chance to show."},
+{w:"When I finally got put together and went back...",p:"quote",d:"Doc beginning to describe his return after his crash",cat:"Quotes",ex:"Doc: When I finally got put together and went back expecting a big welcome."},
+{w:"You're history. Moved right on to the next rookie.",p:"quote",d:"what Doc's team said to him when he returned after recovery",cat:"Quotes",ex:"Doc: You know what they said? You're history."},
+{w:"There was a lot left in me.",p:"quote",d:"Doc's regret about never being allowed to finish his career",cat:"Quotes",ex:"Doc: There was a lot left in me. I never got a chance to show."},
+{w:"Come on, Cal. I'm joking.",p:"quote",d:"Tex reassuring Cal he will not really be replaced by McQueen",cat:"Quotes",ex:"Tex Dinoco: Come on, Cal. I'm joking."},
+{w:"I know you can hear me, right? I'm right here.",p:"quote",d:"Cal protesting the conversation about replacing him happens in front of him",cat:"Quotes",ex:"Cal Weathers: I know you can hear me, right? I'm right here."},
+{w:"Holy cow!",p:"quote",d:"Darrell Cartrip's expression of shock at Storm's sudden win",cat:"Quotes",ex:"Darrell Cartrip: Holy cow!"},
+{w:"Neither Lightning nor Bobby ever saw him coming.",p:"quote",d:"Darrell noting both experienced racers were caught completely off guard",cat:"Quotes",ex:"Darrell Cartrip: Neither Lightning nor Bobby ever saw him coming."},
+{w:"Four in a row? Are you kidding me?",p:"quote",d:"Darrell expressing disbelief at Storm's winning streak",cat:"Quotes",ex:"Darrell Cartrip: Four in a row? Are you kidding me?"},
+{w:"McQueen is fading! McQueen is fading! Fading fast!",p:"quote",d:"Darrell's dramatic commentary as McQueen slows on the final stretch",cat:"Quotes",ex:"Darrell Cartrip: Unbelievable! McQueen is fading! Fading fast!"},
+{w:"McQueen's probability of winning is 1.2%.",p:"quote",d:"Natalie Certain's brutal statistical prediction for McQueen",cat:"Quotes",ex:"Natalie Certain: McQueen's probability of winning is 1.2%."},
+{w:"It's no mystery if you study the data.",p:"quote",d:"Natalie saying Storm's success is completely explainable through numbers",cat:"Quotes",ex:"Natalie Certain: It's no mystery if you study the data, Mr. Hicks."},
+{w:"Win one for us old guys.",p:"quote",d:"Jeff Gorvette's heartfelt request to McQueen before the race",cat:"Quotes",ex:"Jeff Gorvette: Win one for us old guys."},
+{w:"She's not a fan, Storm.",p:"quote",d:"McQueen defending Cruz against Storm's condescension",cat:"Quotes",ex:"Lightning McQueen: She's not a fan, Storm."},
+{w:"I heard you're selling mudflaps after today.",p:"quote",d:"Storm taunting McQueen about the retirement deal",cat:"Quotes",ex:"Jackson Storm: I heard you're selling mudflaps after today."},
+{w:"You don't belong on this track!",p:"quote",d:"Storm's cruel attack on Cruz's identity as a racer",cat:"Quotes",ex:"Jackson Storm: You don't belong on this track!"},
+{w:"YES... I... DO!!!",p:"quote",d:"Cruz's triumphant and defiant answer to Storm — the film's climax",cat:"Quotes",ex:"Cruz Ramirez: YES... I... DO!!!"},
+{w:"Enjoy your retirement!",p:"quote",d:"Storm's cruel parting words as he overtakes McQueen",cat:"Quotes",ex:"Jackson Storm: Enjoy your retirement!"},
+{w:"I am not angry!",p:"quote",d:"Storm denying his anger — proving he is angry",cat:"Quotes",ex:"Jackson Storm: I am not angry!"},
+{w:"I SAID I'M NOT ANGRY!!!",p:"quote",d:"Storm's furious outburst confirming he is very angry",cat:"Quotes",ex:"Jackson Storm: I SAID I'M NOT ANGRY!!!"},
+{w:"I think you heard me.",p:"quote",d:"Storm confirming coldly that McQueen heard 'beat' correctly",cat:"Quotes",ex:"Jackson Storm: I think you heard me."},
+{w:"It was gonna be the comeback story of the year.",p:"quote",d:"Sterling admitting he wanted McQueen to win but cannot support it",cat:"Quotes",ex:"Sterling: It was gonna be the comeback story of the year."},
+{w:"Your speed and performance just aren't where they need to be.",p:"quote",d:"Sterling delivering the painful truth to McQueen",cat:"Quotes",ex:"Sterling: Your speed and performance just aren't where they need to be."},
+{w:"I'm not gonna race you.",p:"quote",d:"Sterling's most devastating announcement to McQueen",cat:"Quotes",ex:"Sterling: Look, Lightning. I'm not gonna race you."},
+{w:"We're running out of bumper cream to sell.",p:"quote",d:"Rusty's humorous complaint that McQueen keeps winning too much",cat:"Quotes",ex:"Rusty: We're running out of bumper cream to sell."},
+{w:"My best friend, Lightning McQueen, needs quiet! Perfect quiet!",p:"quote",d:"Mater ironically shouting to create silence for McQueen",cat:"Quotes",ex:"Mater: My best friend, Lightning McQueen, needs quiet! Perfect quiet!"},
+{w:"I just don't want you to be lonely.",p:"quote",d:"Mater's simple, heartfelt reason for sneaking into the trailer",cat:"Quotes",ex:"Mater: I just don't want you to be lonely."},
+{w:"You have no idea what a pleasure it is for me to finally beat you.",p:"quote",d:"Storm's first insult to McQueen, disguised as a compliment",cat:"Quotes",ex:"Jackson Storm: You have no idea what a pleasure it is for me to finally beat you."},
+{w:"Champ here has been a role model of mine for years.",p:"quote",d:"Storm publicly praising McQueen in a condescending way",cat:"Quotes",ex:"Jackson Storm: Champ here has been a role model of mine for years."},
+{w:"And I mean a lot of years.",p:"quote",d:"Storm emphasising McQueen's age while pretending admiration",cat:"Quotes",ex:"Jackson Storm: And I mean a lot of years. Right. I love this guy."},
+{w:"Would you stop that? You're taking me off my line!",p:"quote",d:"Storm getting irritated that Cruz is disrupting his racing",cat:"Quotes",ex:"Jackson Storm: Would you stop that? You're taking me off my line!"},
+// ══════ CARS 3 — CONTRASTING PAIRS ══════
+{w:"speed vs wisdom",p:"concept",d:"the film's central contrast: Storm has speed; Smokey teaches wisdom",cat:"Concepts",ex:"You'll never be as fast as Storm. But you can be smarter than him."},
+{w:"data vs instinct",p:"concept",d:"Storm uses data; McQueen and Smokey use racing instinct",cat:"Concepts",ex:"Storm exploits racin' data. McQueen stops overthinking things."},
+{w:"old vs new",p:"concept",d:"the generational conflict at the heart of Cars 3",cat:"Concepts",ex:"The next generation of high-tech racers vs the veterans of yesterday."},
+{w:"retire vs decide",p:"concept",d:"being forced out vs choosing your own time to stop",cat:"Concepts",ex:"I decide when I'm done. That's the difference from Doc."},
+{w:"trainer vs racer",p:"concept",d:"Cruz's two roles — the one she has and the one she dreams of",cat:"Concepts",ex:"I'm not a racer! — but she always was one, deep down."},
+{w:"fear vs courage",p:"concept",d:"Cruz's fear of not belonging vs courage to race",cat:"Concepts",ex:"Don't fear failure. Be afraid of not having the chance."},
+{w:"past vs future",p:"concept",d:"McQueen's past glories vs the new generation taking over",cat:"Concepts",ex:"Doc's legacy vs Storm's technology."},
+{w:"team vs individual",p:"concept",d:"racing as a solo achievement vs a team effort",cat:"Concepts",ex:"McQueen's whole Radiator Springs team comes to Florida."},
+{w:"authentic vs artificial",p:"concept",d:"real dirt track training vs simulator training",cat:"Concepts",ex:"The whole idea is gettin' my tires dirty! Real racing!"},
+{w:"sacrifice vs reward",p:"concept",d:"giving up something to give someone else a chance",cat:"Concepts",ex:"McQueen gives Cruz his race — the film's most important sacrifice."},
+{w:"belong vs outsider",p:"concept",d:"Cruz's feeling of not fitting in vs McQueen's natural belonging",cat:"Concepts",ex:"I figured out that I didn't belong. The other racers looked nothing like me."},
+{w:"mentor vs student",p:"concept",d:"the relationship between Smokey and McQueen; McQueen and Cruz",cat:"Concepts",ex:"Doc trained McQueen. Smokey trained Doc. McQueen trains Cruz."},
+{w:"control vs surrender",p:"concept",d:"McQueen refusing to surrender his career to others",cat:"Concepts",ex:"I decide when I'm done."},
+{w:"number vs feeling",p:"concept",d:"Natalie's statistics vs McQueen's emotional drive to race",cat:"Concepts",ex:"Numbers never lie. But the racing is the reward, not the stuff."},
+{w:"dream vs reality",p:"concept",d:"Cruz's childhood dream vs the reality she faced at her first race",cat:"Concepts",ex:"I wanted to become a racer forever. But when I got there, I just left."},
+{w:"race for yourself vs race for others",p:"concept",d:"racing for personal fulfilment vs for a sponsor or legacy",cat:"Concepts",ex:"This one's for you, Doc. — racing for someone else."},
+{w:"inside track vs outside track",p:"concept",d:"racing strategy of taking inner vs outer lines on a bend",cat:"Concepts",ex:"Inside, outside, never touching. Now that's racing."},
+// ══════ CARS UNIVERSE CHARACTER PAIRS ══════
+{w:"McQueen and Mater",p:"relationship",d:"best friends — McQueen the star, Mater the loyal heart",cat:"Relationships",ex:"I just don't want you to be lonely."},
+{w:"McQueen and Sally",p:"relationship",d:"romantic partners — Sally is his grounding and conscience",cat:"Relationships",ex:"Don't fear failure. Be afraid of not having the chance."},
+{w:"McQueen and Doc",p:"relationship",d:"mentor and student — Doc's wisdom guides McQueen beyond death",cat:"Relationships",ex:"This one's for you, Doc."},
+{w:"McQueen and Cruz",p:"relationship",d:"trainer and student who swap roles by the end",cat:"Relationships",ex:"I wanted to become a racer forever! Because of you!"},
+{w:"McQueen and Storm",p:"relationship",d:"rivals — the old champion vs the data-driven newcomer",cat:"Relationships",ex:"You have no idea what a pleasure it is for me to finally beat you."},
+{w:"McQueen and Sterling",p:"relationship",d:"racer and sponsor in conflict — different values",cat:"Relationships",ex:"The racing is the reward, not the stuff!"},
+{w:"McQueen and Smokey",p:"relationship",d:"two-time removed mentorship — Smokey trained Doc who trained McQueen",cat:"Relationships",ex:"Was starting to think I might never meet you."},
+{w:"Cruz and Storm",p:"relationship",d:"rivals on the final lap — the new racer vs the arrogant champion",cat:"Relationships",ex:"You don't belong on this track! — YES... I... DO!!!"},
+{w:"Cruz and the legends",p:"relationship",d:"Cruz meeting Louise Nash — the future meeting the past",cat:"Relationships",ex:"Louise 'Barnstormer' Nash? She had 38 wins!"},
+{w:"McQueen and the Rust-Eze brothers",p:"relationship",d:"loyal long-term sponsors with a sense of humour",cat:"Relationships",ex:"Stop winning for crying out loud. We're running out of bumper cream to sell."},
+{w:"pass the torch",p:"phrase",d:"to hand over your role or legacy to the next person",cat:"Phrases",ex:"McQueen passes the torch to Cruz — the film's most important moment."},
+];
+// ── State ──────────────────────────────────────────────────────────────────────
+let deck=[],filtered=[],idx=0,shown=false;
+let counts={p:0,h:0,b:0};
+let activeFilter='ALL';
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function getMode(){return document.querySelector('input[name="mode"]:checked').value;}
+function buildFilters(){
+  const cats=[...new Set(ALL_CARDS.map(c=>c.cat))];
+  const bar=document.getElementById('filter-bar');
+  bar.innerHTML='';
+  ['ALL',...cats].forEach(c=>{
+    const b=document.createElement('button');
+    b.className='fb'+(c==='ALL'?' on':'');
+    b.textContent=c==='ALL'?'All':c;
+    b.onclick=()=>setFilter(c,b);
+    bar.appendChild(b);
+  });
+}
+function setFilter(cat,btn){
+  activeFilter=cat;
+  document.querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  filtered=cat==='ALL'?[...ALL_CARDS]:ALL_CARDS.filter(c=>c.cat===cat);
+  deck=shuffle([...filtered]);
+  idx=0;shown=false;counts={p:0,h:0,b:0};
+  updateCounts();renderCard();
+}
+function updateCounts(){
+  document.getElementById('cnt-p').textContent=counts.p;
+  document.getElementById('cnt-h').textContent=counts.h;
+  document.getElementById('cnt-b').textContent=counts.b;
+  const done=counts.p+counts.h+counts.b;
+  const total=deck.length;
+  document.getElementById('ctr-txt').textContent=(idx<total?(idx+1):total)+' / '+total;
+  document.getElementById('pl-done').textContent=done+' done';
+  document.getElementById('pl-left').textContent=(total-done)+' left';
+  document.getElementById('pbar').style.width=(total?Math.round(done/total*100):0)+'%';
+  document.getElementById('cur-cat').textContent=activeFilter==='ALL'?'ALL':activeFilter;
+  document.getElementById('sub-info').textContent='Cars 3 Part 2 · '+total+' words · '+activeFilter;
+}
+function renderCard(){
+  const area=document.getElementById('card-area');
+  const btnRow=document.getElementById('btn-row');
+  if(idx>=deck.length){btnRow.style.display='none';area.innerHTML=renderResult();return;}
+  const c=deck[idx];
+  const mode=getMode();
+  shown=false;btnRow.style.display='none';
+  const len=c.w.length;
+  const cls=len>50?'word-xs':len>28?'word-sm':len>14?'word-med':'word-big';
+  let front='';
+  if(mode==='word'){
+    front=`<div class="${cls}">${c.w}</div><div class="pos-tag">${c.p}</div>`;
+  }else{
+    front=`<div class="front-def">${c.d}</div>`;
+  }
+  area.innerHTML=`
+  <div class="card" id="main-card" onclick="showAnswer()">
+    <div class="card-badges">
+      <span class="card-num">#${idx+1} / ${deck.length}</span>
+      <span class="cat-badge" style="background:#fef2f2;color:#dc2626">${c.cat}</span>
+    </div>
+    ${front}
+    <div class="tap">👆 Tap to reveal answer</div>
+  </div>`;
+  updateCounts();
+}
+function showAnswer(){
+  if(shown)return;
+  shown=true;
+  const c=deck[idx];
+  const mode=getMode();
+  const card=document.getElementById('main-card');
+  if(card){const tap=card.querySelector('.tap');if(tap)tap.remove();}
+  let ansHtml='';
+  if(mode==='word'){
+    ansHtml=`<div class="ans-type">${c.p}</div><div class="ans-def">${c.d}</div>`;
+  }else{
+    const len=c.w.length;
+    const cls=len>50?'word-xs':len>28?'word-sm':len>14?'word-med':'word-big';
+    ansHtml=`<div class="${cls}" style="font-size:22px">${c.w}</div><div class="ans-type" style="margin-top:4px">${c.p}</div>`;
+  }
+  const exHtml=c.ex?`<div class="ans-example">🎬 "${c.ex}"</div>`:'';
+  if(card){
+    card.insertAdjacentHTML('beforeend',`
+      <div class="ans">
+        <div class="dl"></div>
+        <div class="atag">Answer</div>
+        <div class="ans-box">${ansHtml}</div>
+        ${exHtml}
+      </div>`);
+  }
+  document.getElementById('btn-row').style.display='flex';
+}
+function rate(r){
+  counts[r]++;idx++;shown=false;
+  document.getElementById('btn-row').style.display='none';
+  renderCard();
+}
+function renderResult(){
+  const total=deck.length;
+  const pct=Math.round(counts.p/total*100);
+  return`<div class="res">
+    <div class="res-ico">${pct>=80?'🏆':pct>=60?'💪':'📚'}</div>
+    <div class="res-title">${pct>=80?'Ka-chow!':pct>=60?'Speed, I am speed!':'Keep training!'}</div>
+    <div class="res-sub">Got <strong>${counts.p}</strong> out of <strong>${total}</strong> (${pct}%).</div>
+    <div class="srow">
+      <div class="sbox sbp"><div class="sn">${counts.p}</div><div class="sl">✅ Got it</div></div>
+      <div class="sbox sbh"><div class="sn">${counts.h}</div><div class="sl">🔄 Review</div></div>
+      <div class="sbox sbb"><div class="sn">${counts.b}</div><div class="sl">❌ Again</div></div>
+    </div>
+    <button class="retry-btn" onclick="retryAll()">🔄 Race Again</button>
+    <button class="next-btn" onclick="retryHard()">❌ Hard Words Only</button>
+  </div>`;
+}
+function retryAll(){deck=shuffle([...filtered]);idx=0;shown=false;counts={p:0,h:0,b:0};updateCounts();renderCard();}
+function retryHard(){deck=shuffle(deck.length?deck:[...filtered]);idx=0;shown=false;counts={p:0,h:0,b:0};updateCounts();renderCard();}
+document.querySelectorAll('input[name="mode"]').forEach(r=>{
+  r.addEventListener('change',()=>{deck=shuffle([...filtered]);idx=0;shown=false;counts={p:0,h:0,b:0};updateCounts();renderCard();});
+});
+buildFilters();
+filtered=[...ALL_CARDS];
+deck=shuffle([...filtered]);
+updateCounts();
+renderCard();
+</script>
+</body>
+</html>
