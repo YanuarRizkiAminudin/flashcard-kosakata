@@ -71,8 +71,8 @@ const flashcards = [
     categoryColor: '#f0fdf4', categoryTextColor: '#15803d',
     icon: '📝',
     title: 'Satish — English Vocabulary 2',
-    kartu: 115,
-    level: 'Apology · Occasions · Requests · Character · Actions · Time',
+    kartu: 90,
+    level: 'Function Words · Food · Home · School · Clothing · Fun',
     route: '/game/satish-english2',
   },
   // ══════════════════════════════════════════
