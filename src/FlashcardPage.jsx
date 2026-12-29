@@ -124,7 +124,7 @@ const flashcards = [
     categoryColor: '#0f172a', categoryTextColor: '#f9a8d4',
     icon: '📘',
     title: 'Glosarium Skripsi — Bag. 3',
-    kartu: 327,
+    kartu: 326,
     level: 'Riset · Sistem · K3 · CV · Warning · Literatur · Data · Training · Notif · Match · Metrik · Etika',
     route: '/game/yanuar-glosarium3',
   },
