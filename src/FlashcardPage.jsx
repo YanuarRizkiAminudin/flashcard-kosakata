@@ -121,7 +121,7 @@ const flashcards = [
   {
     id: 'SEMPRO5',
     category: 'Skripsi',
-    categoryColor: '#0f172a', categoryTextColor: '#f9a8d4',
+    categoryColor: '#0f172a', categoryTextColor: '#fdba74',
     icon: '📘',
     title: 'Glosarium Skripsi — Bag. 3',
     kartu: 326,
