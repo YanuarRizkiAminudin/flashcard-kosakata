@@ -55,6 +55,7 @@ function App() {
       <Route path="/game/yanuar-istilah" element={<GamePage file="flashcard_lengkap_intact/yanuar_istilah.html" title="Yanuar — Istilah Skripsi APD" />} />
       <Route path="/game/yanuar-glosarium" element={<GamePage file="flashcard_lengkap_intact/yanuar_glosarium.html" title="Yanuar — Glosarium Skripsi Lengkap" />} />
       <Route path="/game/yanuar-glosarium2" element={<GamePage file="flashcard_lengkap_intact/yanuar_glosarium2.html" title="Yanuar — Glosarium Skripsi Bag. 2" />} />
+      <Route path="/game/yanuar-glosarium3" element={<GamePage file="flashcard_lengkap_intact/yanuar_glosarium3.html" title="Yanuar — Glosarium Skripsi Bag. 3" />} />
       <Route path="/game/cars3-vocab" element={<GamePage file="flashcard_lengkap_intact/cars3_vocab.html" title="Cars 3 — Vocabulary Part 1" />} />
       <Route path="/game/cars3-vocab2" element={<GamePage file="flashcard_lengkap_intact/cars3_vocab2.html" title="Cars 3 — Vocabulary Part 2" />} />
       <Route path="/game/convenience-store" element={<GamePage file="flashcard_lengkap_intact/convenience_store.html" title="便利商店 — Percakapan Kasir Taiwan" />} />

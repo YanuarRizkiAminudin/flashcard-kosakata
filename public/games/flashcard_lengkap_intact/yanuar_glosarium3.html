@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yanuar — Glosarium Skripsi Bagian 3</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#0f172a;font-family:"DM Sans",sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px 12px 40px;}
+#app{width:100%;max-width:580px;}
+h1{font-size:14px;font-weight:700;color:#e2e8f0;text-align:center;margin-bottom:3px;}
+.sub{font-size:11px;color:#475569;text-align:center;margin-bottom:10px;}
+.mode-sw{display:flex;background:#1e293b;border:1px solid #334155;border-radius:99px;padding:3px;gap:2px;margin-bottom:10px;}
+.mode-sw label{flex:1;text-align:center;font-size:11px;font-weight:600;cursor:pointer;padding:6px 4px;border-radius:99px;color:#64748b;transition:all .2s;user-select:none;}
+.mode-sw input[type=radio]{display:none;}
+.mode-sw input[type=radio]:checked+label{background:linear-gradient(135deg,#4f46e5,#06b6d4);color:#fff;}
+.filters{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-bottom:8px;}
+.fb{padding:5px 11px;border-radius:99px;border:1px solid #334155;background:#1e293b;color:#64748b;font-size:11px;font-weight:600;cursor:pointer;transition:all .15s;}
+.fb:hover{border-color:#818cf8;color:#a5b4fc;}
+.fb.on{background:#4f46e5;color:#fff;border-color:#4f46e5;}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;}
+.badge{font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:3px 11px;border-radius:99px;background:#1e293b;color:#818cf8;border:1px solid #334155;}
+.ctr{font-size:12px;color:#475569;}
+.pbar-bg{height:3px;background:#1e293b;border-radius:99px;margin-bottom:.4rem;}
+.pbar{height:3px;background:linear-gradient(90deg,#4f46e5,#06b6d4);border-radius:99px;transition:width .4s;}
+.plabels{display:flex;justify-content:space-between;font-size:11px;color:#475569;margin-bottom:.6rem;}
+.pills{display:flex;gap:6px;margin-bottom:.7rem;}
+.pill{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;padding:5px 4px;border-radius:99px;border:1px solid;font-size:11px;font-weight:500;}
+.pl-p{background:#052e16;border-color:#166534;color:#4ade80;}
+.pl-h{background:#1c1917;border-color:#78350f;color:#fbbf24;}
+.pl-b{background:#1a0505;border-color:#7f1d1d;color:#f87171;}
+.dot{width:5px;height:5px;border-radius:50%;display:inline-block;}
+.dp{background:#4ade80;}.dh{background:#fbbf24;}.db{background:#f87171;}
+.card{background:#1e293b;border:1px solid #334155;border-radius:16px;box-shadow:0 4px 20px rgba(0,0,0,.5);min-height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem 1.4rem;margin-bottom:.8rem;cursor:pointer;position:relative;overflow:hidden;transition:transform .15s;}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#4f46e5,#06b6d4);}
+.card:hover{transform:translateY(-2px);}
+.card-badges{display:flex;gap:6px;margin-bottom:.7rem;flex-wrap:wrap;justify-content:center;}
+.card-num{font-size:10px;font-weight:600;color:#475569;background:#0f172a;border:1px solid #334155;border-radius:99px;padding:2px 8px;}
+.cat-b{font-size:10px;font-weight:700;border-radius:99px;padding:2px 10px;border:1px solid #334155;color:#a5b4fc;}
+.term{font-size:30px;font-weight:700;color:#e2e8f0;text-align:center;line-height:1.25;}
+.term-sm{font-size:21px;font-weight:700;color:#e2e8f0;text-align:center;line-height:1.35;}
+.def-front{font-size:16px;font-weight:600;color:#cbd5e1;text-align:center;background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px 16px;width:100%;line-height:1.55;}
+.tap{font-size:11px;color:#475569;margin-top:.8rem;text-align:center;}
+.ans{margin-top:.7rem;width:100%;animation:fup .2s ease;}
+@keyframes fup{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:translateY(0);}}
+.dl{width:30px;height:1px;background:#334155;margin:0 auto .5rem;}
+.ans-box{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:12px 14px;width:100%;text-align:center;}
+.def{font-size:14px;color:#cbd5e1;line-height:1.65;}
+.btnrow{display:flex;gap:7px;margin-bottom:.7rem;}
+.cb{flex:1;padding:9px 4px;border-radius:12px;border:1.5px solid;font-family:"DM Sans",sans-serif;font-size:11px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:all .14s;}
+.cb-ico{font-size:15px;}.cb-sub{font-size:9px;opacity:.7;}
+.cb-p{background:#052e16;border-color:#166534;color:#4ade80;}
+.cb-h{background:#1c1917;border-color:#78350f;color:#fbbf24;}
+.cb-b{background:#1a0505;border-color:#7f1d1d;color:#f87171;}
+.res{text-align:center;padding:.8rem 0;}
+.res-ico{font-size:48px;margin-bottom:.6rem;}
+.res-title{font-size:18px;font-weight:700;color:#e2e8f0;margin-bottom:.3rem;}
+.res-sub{font-size:12px;color:#64748b;margin-bottom:1rem;line-height:1.6;}
+.srow{display:flex;gap:7px;margin-bottom:1rem;}
+.sbox{flex:1;padding:9px 4px;border-radius:12px;border:1px solid;text-align:center;}
+.sn{font-size:20px;font-weight:700;}.sl{font-size:10px;margin-top:2px;}
+.sbp{background:#052e16;border-color:#166534;color:#4ade80;}
+.sbh{background:#1c1917;border-color:#78350f;color:#fbbf24;}
+.sbb{background:#1a0505;border-color:#7f1d1d;color:#f87171;}
+.retry-btn,.next-btn{width:100%;padding:12px;border-radius:12px;border:none;font-family:"DM Sans",sans-serif;font-size:14px;font-weight:700;cursor:pointer;margin-bottom:7px;}
+.retry-btn{background:linear-gradient(135deg,#4f46e5,#06b6d4);color:#fff;}
+.next-btn{background:#1e293b;color:#94a3b8;border:1px solid #334155;}
+</style>
+</head>
+<body>
+<div id="app">
+  <h1>📗 Glosarium Skripsi — Bagian 3</h1>
+  <p class="sub" id="sub-info">Yanuar · Istilah &amp; definisi lengkap per bab</p>
+  <div class="mode-sw">
+    <input type="radio" name="mode" id="m1" value="term" checked><label for="m1">Istilah → Definisi</label>
+    <input type="radio" name="mode" id="m2" value="def"><label for="m2">Definisi → Istilah</label>
+  </div>
+  <div class="filters" id="filter-bar"></div>
+  <div class="topbar">
+    <span class="badge" id="cur-cat">ALL</span>
+    <span class="ctr" id="ctr-txt">1 / 1</span>
+  </div>
+  <div class="pbar-bg"><div class="pbar" id="pbar" style="width:0%"></div></div>
+  <div class="plabels"><span id="pl-done">0 done</span><span id="pl-left">0 left</span></div>
+  <div class="pills">
+    <div class="pill pl-p"><span class="dot dp"></span><span id="cnt-p">0</span> Ngerti</div>
+    <div class="pill pl-h"><span class="dot dh"></span><span id="cnt-h">0</span> Review</div>
+    <div class="pill pl-b"><span class="dot db"></span><span id="cnt-b">0</span> Belum</div>
+  </div>
+  <div id="card-area"></div>
+  <div class="btnrow" id="btn-row" style="display:none">
+    <button class="cb cb-p" onclick="rate('p')"><span class="cb-ico">✅</span><span>Ngerti</span><span class="cb-sub">Paham</span></button>
+    <button class="cb cb-h" onclick="rate('h')"><span class="cb-ico">🔄</span><span>Review</span><span class="cb-sub">Kurang yakin</span></button>
+    <button class="cb cb-b" onclick="rate('b')"><span class="cb-ico">❌</span><span>Belum</span><span class="cb-sub">Bingung</span></button>
+  </div>
+</div>
+<script>
+const CAT_LABEL = {R1:"Riset",R2:"Sistem",R3:"K3",R4:"CV",R5:"Warning",R6:"Literatur",R7:"Data",R8:"Training",R9:"Notif",R10:"Match",R11:"Metrik",R12:"Etika"};
+const ALL = [
+// ══════ 1. ISTILAH PENELITIAN ══════
+{t:"Sampel purposif",c:"R1",d:"Sampel yang sengaja dipilih."},
+{t:"Mewakili prevalensi nasional",c:"R1",d:"Menggambarkan tingkat kejadian nasional."},
+{t:"Analisis temporal",c:"R1",d:"Analisis berdasarkan waktu."},
+{t:"Oklusi",c:"R1",d:"Objek tertutup objek lain."},
+{t:"Latensi notifikasi",c:"R1",d:"Waktu tunda notifikasi."},
+{t:"Kanal alternatif",c:"R1",d:"Saluran komunikasi lain."},
+{t:"Bukan diasumsikan",c:"R1",d:"Harus dibuktikan dahulu."},
+{t:"Melalui asosiasi",c:"R1",d:"Dengan menghubungkan objek."},
+{t:"Kanal suara",c:"R1",d:"Saluran komunikasi melalui suara."},
+{t:"Precision",c:"R1",d:"Ketepatan prediksi positif."},
+{t:"Recall",c:"R1",d:"Kemampuan menemukan seluruh target."},
+{t:"Precision status",c:"R1",d:"Ketepatan prediksi status positif."},
+{t:"Recall status",c:"R1",d:"Kemampuan menemukan status positif."},
+{t:"Coverage status",c:"R1",d:"Proporsi status yang dapat dinilai."},
+{t:"Ground truth",c:"R1",d:"Data kebenaran acuan."},
+{t:"Temporal",c:"R1",d:"Berkaitan dengan waktu."},
+{t:"Terhadap ground truth",c:"R1",d:"Dibandingkan dengan data acuan."},
+{t:"Latensi deteksi",c:"R1",d:"Waktu tunda deteksi."},
+{t:"Indikator ketercapaian",c:"R1",d:"Tolok ukur keberhasilan."},
+{t:"Recall peristiwa",c:"R1",d:"Proporsi kejadian nyata yang ditemukan."},
+{t:"Persentase",c:"R1",d:"Perbandingan per seratus."},
+{t:"Median latensi",c:"R1",d:"Nilai tengah waktu tunda."},
+{t:"Absolut",c:"R1",d:"Nilai tanpa perbandingan relatif."},
+{t:"Proporsi konfirmasi",c:"R1",d:"Bagian notifikasi yang dikonfirmasi."},
+{t:"Skenario berpasangan",c:"R1",d:"Skenario sama, dua perlakuan."},
+{t:"Kriteria keberhasilan prototipe",c:"R1",d:"Syarat keberhasilan sistem percobaan."},
+{t:"Evaluasi komparatif",c:"R1",d:"Penilaian melalui perbandingan."},
+{t:"Lintasan dan durasi diulang",c:"R1",d:"Jalur dan waktu diulang."},
+{t:"Perbandingan respons",c:"R1",d:"Membandingkan tanggapan penerima."},
+// ══════ 2. KONSEP SISTEM DAN PENELITIAN ══════
+{t:"Rompi visibilitas tinggi",c:"R2",d:"Rompi yang mudah terlihat."},
+{t:"Keputusan bersifat visual",c:"R2",d:"Penilaian berdasarkan tampilan gambar."},
+{t:"ROI",c:"R2",d:"Area yang dipantau."},
+{t:"Detektor kandidat",c:"R2",d:"Model deteksi yang diusulkan."},
+{t:"Dibatasi",c:"R2",d:"Ditentukan ruang lingkupnya."},
+{t:"Transfer learning",c:"R2",d:"Pelatihan menggunakan model sebelumnya."},
+{t:"ByteTrack",c:"R2",d:"Algoritma pelacakan objek."},
+{t:"Pengaruh temporal",c:"R2",d:"Pengaruh pemeriksaan berdasarkan waktu."},
+{t:"Data validasi",c:"R2",d:"Data untuk menyesuaikan model."},
+{t:"Arsitektur detektor",c:"R2",d:"Struktur model deteksi."},
+{t:"Kanal dibatasi",c:"R2",d:"Saluran komunikasi yang dibatasi."},
+{t:"Status pengiriman",c:"R2",d:"Kondisi proses pengiriman."},
+{t:"Detektor",c:"R2",d:"Model pendeteksi objek."},
+{t:"CHVG",c:"R2",d:"Dataset APD konstruksi."},
+{t:"SH17",c:"R2",d:"Dataset APD keselamatan industri."},
+{t:"Audit kelas",c:"R2",d:"Pemeriksaan kategori objek."},
+{t:"Lisensi",c:"R2",d:"Izin penggunaan."},
+{t:"Duplikasi",c:"R2",d:"Penggandaan data atau kejadian."},
+{t:"Pedoman anotasi",c:"R2",d:"Panduan pemberian label."},
+{t:"Pemeriksaan antarpengamat",c:"R2",d:"Perbandingan penilaian antarpenilai."},
+{t:"Prediksi model",c:"R2",d:"Hasil perkiraan model."},
+{t:"Observasi proyek",c:"R2",d:"Pengamatan langsung terhadap proyek."},
+{t:"Metrik kuantitatif",c:"R2",d:"Ukuran berbentuk angka."},
+{t:"End-to-end",c:"R2",d:"Proses dari awal hingga akhir."},
+{t:"Keputusan temporal",c:"R2",d:"Keputusan berdasarkan beberapa waktu."},
+{t:"Usulan penelitian",c:"R2",d:"Rencana penelitian."},
+// ══════ 3. KESELAMATAN KONSTRUKSI ══════
+{t:"Hierarki pengendalian",c:"R3",d:"Urutan pengendalian risiko."},
+{t:"Eliminasi",c:"R3",d:"Menghilangkan sumber bahaya."},
+{t:"Substitusi",c:"R3",d:"Mengganti dengan yang lebih aman."},
+{t:"Administratif",c:"R3",d:"Berkaitan dengan aturan pengelolaan."},
+{t:"Bantuan administratif",c:"R3",d:"Bantuan pengelolaan dan pengawasan."},
+{t:"Monitoring",c:"R3",d:"Pemantauan."},
+{t:"Permenakertrans",c:"R3",d:"Peraturan Menteri Tenaga Kerja dan Transmigrasi."},
+{t:"Didefinisikan",c:"R3",d:"Ditetapkan pengertiannya."},
+{t:"Risiko aktual",c:"R3",d:"Risiko yang benar-benar ada."},
+{t:"Pembesian",c:"R3",d:"Pemasangan tulangan besi."},
+{t:"Bekisting",c:"R3",d:"Cetakan sementara beton."},
+{t:"Indikasi penggunaan",c:"R3",d:"Tanda perlengkapan sedang digunakan."},
+{t:"Keterlihatan terbatas",c:"R3",d:"Sulit terlihat jelas."},
+{t:"Pemisahan jalur",c:"R3",d:"Memisahkan lintasan pergerakan."},
+{t:"Sesuai asesmen",c:"R3",d:"Berdasarkan hasil penilaian."},
+{t:"Keselamatan industri",c:"R3",d:"Keselamatan lingkungan kerja industri."},
+// ══════ 4. COMPUTER VISION DAN DETEKSI ══════
+{t:"Memproses citra",c:"R4",d:"Mengolah gambar."},
+{t:"Koordinat kotak",c:"R4",d:"Posisi kotak deteksi."},
+{t:"Klasifikasi satu gambar",c:"R4",d:"Menentukan kategori sebuah gambar."},
+{t:"Detektor satu tahap",c:"R4",d:"Deteksi dalam satu tahap utama."},
+{t:"Rangkaian inferensi",c:"R4",d:"Tahapan menghasilkan prediksi."},
+{t:"Inferensi",c:"R4",d:"Proses model menghasilkan prediksi."},
+{t:"Efisiensi komputasi",c:"R4",d:"Penghematan sumber daya komputasi."},
+{t:"Perangkat edge",c:"R4",d:"Perangkat pemrosesan dekat sumber data."},
+{t:"Latensi",c:"R4",d:"Waktu tunda."},
+{t:"Citra",c:"R4",d:"Gambar."},
+{t:"Anotasi",c:"R4",d:"Pemberian label pada data."},
+{t:"Bersifat kandidat",c:"R4",d:"Masih berupa pilihan sementara."},
+{t:"Label antardataset",c:"R4",d:"Kategori dari dataset berbeda."},
+{t:"Audit semantik",c:"R4",d:"Pemeriksaan kesesuaian makna label."},
+{t:"Tidak berasosiasi",c:"R4",d:"Tidak memiliki hubungan."},
+{t:"Tumpang tindih",c:"R4",d:"Saling menutupi."},
+{t:"Pelacakan multiobjek",c:"R4",d:"Melacak beberapa objek sekaligus."},
+{t:"Mengasosiasikan",c:"R4",d:"Menghubungkan objek yang sesuai."},
+{t:"Trek",c:"R4",d:"Riwayat pelacakan objek."},
+{t:"Fragmentasi",c:"R4",d:"Pelacakan terpecah atau terputus."},
+{t:"Identitas trek",c:"R4",d:"ID sementara objek."},
+{t:"Terjadi oklusi",c:"R4",d:"Objek mengalami ketertutupan."},
+{t:"Validasi temporal",c:"R4",d:"Pemeriksaan konsistensi berdasarkan waktu."},
+{t:"Pembanding empiris",c:"R4",d:"Pembanding berdasarkan hasil eksperimen."},
+{t:"Aturan asosiasi",c:"R4",d:"Aturan menghubungkan objek."},
+{t:"mAP",c:"R4",d:"Rata-rata kualitas deteksi lintas kelas."},
+{t:"Hasil analitik",c:"R4",d:"Hasil proses analisis."},
+{t:"Mengintegrasikan",c:"R4",d:"Menggabungkan menjadi satu sistem."},
+// ══════ 5. PERINGATAN DAN KOMUNIKASI ══════
+{t:"Pengukuran interupsi",c:"R5",d:"Mengukur gangguan akibat peringatan."},
+{t:"Habituasi",c:"R5",d:"Terbiasa terhadap rangsangan berulang."},
+{t:"Augmented reality",c:"R5",d:"Objek digital pada dunia nyata."},
+{t:"Proaktif",c:"R5",d:"Bertindak sebelum masalah memburuk."},
+{t:"Konvensional",c:"R5",d:"Menggunakan cara umum atau tradisional."},
+{t:"Indikasi helm",c:"R5",d:"Tanda kondisi penggunaan helm."},
+{t:"Multimodal",c:"R5",d:"Menggunakan beberapa jenis media."},
+{t:"Haptic",c:"R5",d:"Rangsangan sentuhan atau getaran."},
+{t:"Kombinasi haptic",c:"R5",d:"Gabungan peringatan berbasis sentuhan."},
+{t:"Pengujian modalitas",c:"R5",d:"Pengujian jenis saluran komunikasi."},
+{t:"Gateway",c:"R5",d:"Penghubung antarsistem."},
+{t:"Dokumentasi Twilio",c:"R5",d:"Panduan penggunaan layanan Twilio."},
+{t:"Callback",c:"R5",d:"Pemberitahuan otomatis dari layanan."},
+{t:"Konfirmasi eksplisit",c:"R5",d:"Konfirmasi yang diberikan langsung."},
+{t:"Indikator terpisah",c:"R5",d:"Ukuran yang dinilai tersendiri."},
+{t:"Masukan keypad",c:"R5",d:"Input melalui tombol telepon."},
+{t:"Reliabilitas",c:"R5",d:"Tingkat keandalan."},
+// ══════ 6. LITERATUR DAN PENELITIAN TERDAHULU ══════
+{t:"Matriks memuat",c:"R6",d:"Tabel berisi informasi."},
+{t:"Melalui laman",c:"R6",d:"Melalui halaman situs."},
+{t:"PPE compliance construction",c:"R6",d:"Kepatuhan APD dalam konstruksi."},
+{t:"Relevansi",c:"R6",d:"Kesesuaian dengan topik."},
+{t:"Keterlacakan publikasi",c:"R6",d:"Kemudahan menemukan sumber publikasi."},
+{t:"Tinjauan sistematis",c:"R6",d:"Telaah literatur dengan prosedur terstruktur."},
+{t:"Pedoman",c:"R6",d:"Panduan pelaksanaan."},
+{t:"Regulasi",c:"R6",d:"Peraturan resmi."},
+{t:"Rujukan nonjurnal",c:"R6",d:"Referensi selain jurnal ilmiah."},
+{t:"Prevalensi nasional",c:"R6",d:"Tingkat kejadian secara nasional."},
+{t:"Pengawasan relevan",c:"R6",d:"Pengawasan berkaitan dengan masalah."},
+{t:"Metrik deteksi",c:"R6",d:"Ukuran kinerja deteksi."},
+{t:"Pendekatan detektor",c:"R6",d:"Cara melakukan deteksi."},
+{t:"Pengujian lintas kelas",c:"R6",d:"Pengujian beberapa kategori objek."},
+{t:"DilateFormer",c:"R6",d:"Arsitektur perhatian untuk fitur visual."},
+{t:"Domain kamera",c:"R6",d:"Lingkungan visual yang direkam."},
+{t:"Asosiasi APD",c:"R6",d:"Menghubungkan APD dengan orang."},
+{t:"Laporan inspeksi",c:"R6",d:"Laporan hasil pemeriksaan."},
+{t:"Label benda",c:"R6",d:"Kategori suatu objek."},
+{t:"Estimasi wilayah",c:"R6",d:"Perkiraan lokasi area."},
+{t:"StrongSORT",c:"R6",d:"Algoritma pelacakan multiobjek."},
+{t:"Pelacakan status",c:"R6",d:"Memantau perubahan kondisi."},
+{t:"Audit label",c:"R6",d:"Pemeriksaan ketepatan label."},
+{t:"Domain",c:"R6",d:"Lingkungan atau konteks penerapan."},
+{t:"LLM",c:"R6",d:"Model bahasa berskala besar."},
+{t:"Test independent",c:"R6",d:"Pengujian menggunakan data terpisah."},
+{t:"Pembanding kanal teks",c:"R6",d:"Pesan teks sebagai pembanding."},
+{t:"Peringatan proaktif",c:"R6",d:"Peringatan untuk mengantisipasi masalah."},
+{t:"Rambu konvensional",c:"R6",d:"Tanda peringatan biasa."},
+{t:"Komparatif",c:"R6",d:"Bersifat membandingkan."},
+{t:"Kanal teks",c:"R6",d:"Saluran komunikasi tulisan."},
+{t:"Multimodal AR",c:"R6",d:"AR dengan beberapa modalitas."},
+{t:"Haptic-visual",c:"R6",d:"Gabungan getaran dan visual."},
+{t:"Indikasi APD",c:"R6",d:"Tanda kondisi penggunaan APD."},
+{t:"Literatur",c:"R6",d:"Sumber tulisan ilmiah."},
+{t:"Log kejadian",c:"R6",d:"Catatan peristiwa sistem."},
+{t:"Evaluasi modalitas",c:"R6",d:"Penilaian jenis media komunikasi."},
+{t:"Evaluasi kuantitatif",c:"R6",d:"Penilaian menggunakan angka."},
+{t:"Laman penerbit",c:"R6",d:"Situs penerbit publikasi."},
+{t:"Construction safety",c:"R6",d:"Keselamatan konstruksi."},
+{t:"Warning auditory visual modality",c:"R6",d:"Peringatan melalui suara dan visual."},
+{t:"Reaction time",c:"R6",d:"Waktu memberikan respons."},
+{t:"PPE detection notification acknowledgement",c:"R6",d:"Konfirmasi penerimaan notifikasi deteksi APD."},
+{t:"Studi yang ditelaah",c:"R6",d:"Penelitian yang telah dikaji."},
+{t:"Perbandingan terkontrol",c:"R6",d:"Perbandingan dengan kondisi terkendali."},
+{t:"Identik",c:"R6",d:"Sama persis."},
+{t:"Empiris",c:"R6",d:"Berdasarkan pengamatan atau eksperimen."},
+{t:"Kontekstual",c:"R6",d:"Sesuai konteks tertentu."},
+{t:"Telaah terbatas",c:"R6",d:"Kajian dengan cakupan terbatas."},
+{t:"Uji identik",c:"R6",d:"Pengujian dengan kondisi sama."},
+{t:"Kuantitatif komparatif",c:"R6",d:"Perbandingan berdasarkan angka."},
+{t:"Berbasis literatur",c:"R6",d:"Berdasarkan sumber ilmiah."},
+{t:"Evaluasi detektor",c:"R6",d:"Penilaian kinerja model deteksi."},
+// ══════ 7. PENGUMPULAN DATA DAN SIMULASI ══════
+{t:"Trek pemeran",c:"R7",d:"Riwayat pelacakan peserta simulasi."},
+{t:"Profesi partisipan",c:"R7",d:"Pekerjaan peserta penelitian."},
+{t:"Zona akses konseptual",c:"R7",d:"Area akses yang disimulasikan."},
+{t:"Permukaan datar",c:"R7",d:"Area tanpa kemiringan berarti."},
+{t:"Observasi",c:"R7",d:"Pengamatan."},
+{t:"Protokol",c:"R7",d:"Aturan pelaksanaan penelitian."},
+{t:"Parameter",c:"R7",d:"Nilai pengaturan sistem."},
+{t:"Audit data publik",c:"R7",d:"Pemeriksaan dataset publik."},
+{t:"Interpretasi",c:"R7",d:"Penafsiran hasil."},
+{t:"Artefak",c:"R7",d:"Hasil atau bukti pengembangan."},
+{t:"Telaah literatur",c:"R7",d:"Pengkajian sumber ilmiah."},
+{t:"Bekukan model",c:"R7",d:"Mengunci konfigurasi dan bobot model."},
+{t:"Generalisasi",c:"R7",d:"Kemampuan berlaku pada kondisi lain."},
+{t:"Domain konstruksi",c:"R7",d:"Lingkungan pekerjaan konstruksi."},
+{t:"Laman penyimpanan",c:"R7",d:"Situs penyimpanan data."},
+{t:"Figshare",c:"R7",d:"Platform penyimpanan data penelitian."},
+{t:"Anotasi person",c:"R7",d:"Pemberian label manusia."},
+{t:"Eksplisit",c:"R7",d:"Dinyatakan secara langsung."},
+{t:"Citra aktual",c:"R7",d:"Gambar yang sebenarnya."},
+{t:"Torso",c:"R7",d:"Bagian batang tubuh."},
+{t:"Dataset dibekukan",c:"R7",d:"Dataset final tidak diubah."},
+{t:"Anotasi helm",c:"R7",d:"Pemberian label objek helm."},
+{t:"Sebaran kelas",c:"R7",d:"Distribusi jumlah setiap kelas."},
+{t:"Duplikasi lintas sumber",c:"R7",d:"Data sama dari sumber berbeda."},
+{t:"Anotasi ulang",c:"R7",d:"Pemberian label kembali."},
+{t:"Ignore",c:"R7",d:"Diabaikan dalam penilaian."},
+{t:"Unknown",c:"R7",d:"Kondisi tidak diketahui."},
+{t:"Metadata evaluasi",c:"R7",d:"Informasi pendukung data pengujian."},
+{t:"Annotator",c:"R7",d:"Orang yang memberi label."},
+{t:"Kelompok latih",c:"R7",d:"Data untuk melatih model."},
+{t:"Augmentasi",c:"R7",d:"Membuat variasi data latih."},
+{t:"Strata",c:"R7",d:"Kelompok berdasarkan karakteristik tertentu."},
+{t:"Subset",c:"R7",d:"Bagian dari keseluruhan data."},
+{t:"Independent",c:"R7",d:"Berdiri sendiri atau terpisah."},
+{t:"Subset sampel",c:"R7",d:"Sebagian dari sampel."},
+{t:"Hash",c:"R7",d:"Sidik digital suatu data."},
+{t:"Manifest",c:"R7",d:"Daftar terstruktur informasi data."},
+{t:"Manifest pembagian dibekukan",c:"R7",d:"Daftar pembagian dikunci."},
+{t:"Duplikasi lintas subset",c:"R7",d:"Data sama pada kelompok berbeda."},
+{t:"Eksklusi",c:"R7",d:"Pengeluaran data dari penelitian."},
+{t:"Lux",c:"R7",d:"Satuan tingkat pencahayaan."},
+{t:"Rentang pengujian",c:"R7",d:"Batas variasi kondisi uji."},
+{t:"Pilot",c:"R7",d:"Uji coba pendahuluan."},
+{t:"Polygon ROI",c:"R7",d:"Area pemantauan berbentuk poligon."},
+{t:"Reproduksibilitas",c:"R7",d:"Kemampuan menghasilkan kembali hasil penelitian."},
+// ══════ 8. PELATIHAN MODEL DAN ATURAN DETEKSI ══════
+{t:"Pretrained",c:"R8",d:"Sudah dilatih sebelumnya."},
+{t:"Kelas dipetakan",c:"R8",d:"Kategori objek disesuaikan."},
+{t:"Epoch",c:"R8",d:"Satu putaran seluruh data latih."},
+{t:"Early stopping",c:"R8",d:"Menghentikan pelatihan lebih awal."},
+{t:"Batch",c:"R8",d:"Sekumpulan data sekali proses."},
+{t:"Threshold",c:"R8",d:"Nilai ambang batas."},
+{t:"Relatif",c:"R8",d:"Berdasarkan perbandingan atau acuan."},
+{t:"Overlap",c:"R8",d:"Bagian yang saling bertumpuk."},
+{t:"Containment",c:"R8",d:"Objek berada dalam area lain."},
+{t:"Region tubuh",c:"R8",d:"Wilayah bagian tubuh."},
+{t:"Hipotesis geometris",c:"R8",d:"Dugaan berdasarkan posisi dan bentuk."},
+{t:"Grid waktu",c:"R8",d:"Pembagian waktu menjadi interval."},
+{t:"Exact match",c:"R8",d:"Kecocokan sepenuhnya."},
+{t:"Buffer",c:"R8",d:"Penyimpanan sementara."},
+{t:"Cooldown",c:"R8",d:"Jeda sebelum pengiriman berikutnya."},
+{t:"Antrean",c:"R8",d:"Daftar proses yang menunggu."},
+{t:"Referensi bukti",c:"R8",d:"Rujukan menuju bukti kejadian."},
+{t:"Status antrean",c:"R8",d:"Kondisi proses dalam antrean."},
+{t:"Adapter",c:"R8",d:"Penghubung antarkomponen sistem."},
+// ══════ 9. TEKNOLOGI NOTIFIKASI ══════
+{t:"Kanal",c:"R9",d:"Saluran komunikasi."},
+{t:"Twilio Programmable Voice",c:"R9",d:"Layanan panggilan melalui program."},
+{t:"DTMF",c:"R9",d:"Sinyal dari tombol telepon."},
+{t:"Keypad DTMF",c:"R9",d:"Input tombol melalui sinyal DTMF."},
+{t:"ACK",c:"R9",d:"Tanda konfirmasi penerimaan."},
+{t:"Queued",c:"R9",d:"Masuk dalam antrean."},
+{t:"Sent",c:"R9",d:"Sudah dikirim."},
+{t:"Initiated",c:"R9",d:"Proses panggilan dimulai."},
+{t:"Delivered",c:"R9",d:"Pesan sampai ke tujuan."},
+{t:"Ringing",c:"R9",d:"Telepon sedang berdering."},
+{t:"Answered",c:"R9",d:"Panggilan sudah dijawab."},
+{t:"Acknowledged",c:"R9",d:"Penerimaan telah dikonfirmasi."},
+{t:"Retry",c:"R9",d:"Mencoba kembali."},
+{t:"Fallback",c:"R9",d:"Menggunakan alternatif cadangan."},
+{t:"Kanal murni",c:"R9",d:"Satu kanal tanpa bantuan alternatif."},
+{t:"Kredensial",c:"R9",d:"Informasi untuk autentikasi akses."},
+{t:"Dianotasi",c:"R9",d:"Telah diberikan label."},
+// ══════ 10. PENCOCOKAN HASIL PENGUJIAN ══════
+{t:"Padanan orang",c:"R10",d:"Kecocokan identitas orang."},
+{t:"Semantik",c:"R10",d:"Makna atau arti."},
+{t:"Interval valid",c:"R10",d:"Rentang waktu yang dapat dinilai."},
+{t:"Dipadankan",c:"R10",d:"Dicocokkan satu sama lain."},
+{t:"Hungarian",c:"R10",d:"Algoritma pencocokan optimal."},
+{t:"Pemetaan track",c:"R10",d:"Menghubungkan ID pelacakan."},
+{t:"FN (False Negative)",c:"R10",d:"Target nyata tidak terdeteksi."},
+{t:"TP (True Positive)",c:"R10",d:"Target nyata terdeteksi benar."},
+{t:"FP (False Positive)",c:"R10",d:"Prediksi positif yang salah."},
+{t:"Rujukan tersebut",c:"R10",d:"Acuan yang disebutkan."},
+{t:"Cakupan",c:"R10",d:"Lingkup yang tercakup."},
+{t:"Proporsi",c:"R10",d:"Bagian dari keseluruhan."},
+{t:"Strata durasi",c:"R10",d:"Kelompok berdasarkan lama kejadian."},
+{t:"Uji sintetis identik",c:"R10",d:"Pengujian buatan dengan kondisi sama."},
+{t:"Ekuivalen",c:"R10",d:"Setara."},
+{t:"Representatif",c:"R10",d:"Mewakili kelompok yang diteliti."},
+{t:"Statistik",c:"R10",d:"Pengolahan dan analisis data."},
+{t:"Superioritas inferensial",c:"R10",d:"Keunggulan berdasarkan pengujian statistik."},
+{t:"Korektif",c:"R10",d:"Bertujuan memperbaiki kesalahan."},
+{t:"Idempotent",c:"R10",d:"Pengulangan tanpa efek tambahan."},
+{t:"Ground truth independent",c:"R10",d:"Data acuan independen dari prediksi."},
+{t:"Uji sintetis",c:"R10",d:"Pengujian dengan data buatan."},
+// ══════ 11. METRIK DAN ANALISIS HASIL ══════
+{t:"Intersection over Union (IoU)",c:"R11",d:"Rasio irisan terhadap gabungan area."},
+{t:"Rerata AP",c:"R11",d:"Rata-rata Average Precision."},
+{t:"Coverage",c:"R11",d:"Tingkat cakupan."},
+{t:"Observasi positif",c:"R11",d:"Pengamatan dengan kondisi positif."},
+{t:"Observasi valid",c:"R11",d:"Pengamatan yang layak dinilai."},
+{t:"Nilai baku jurnal",c:"R11",d:"Nilai acuan dari jurnal."},
+{t:"Aktual",c:"R11",d:"Kondisi yang sebenarnya."},
+{t:"Eksploratif",c:"R11",d:"Bertujuan menjajaki atau mengeksplorasi."},
+{t:"Median",c:"R11",d:"Nilai tengah data terurut."},
+{t:"Persentil",c:"R11",d:"Batas posisi persentase data."},
+{t:"Observasi independen",c:"R11",d:"Pengamatan yang tidak saling bergantung."},
+{t:"Asumsi terpenuhi",c:"R11",d:"Persyaratan analisis telah sesuai."},
+{t:"Interval ketidakpastian",c:"R11",d:"Rentang ketidakpastian hasil."},
+{t:"Partisipan",c:"R11",d:"Peserta penelitian."},
+{t:"Analisis eksploratif",c:"R11",d:"Analisis untuk menemukan pola."},
+{t:"Superioritas",c:"R11",d:"Keunggulan dibandingkan yang lain."},
+{t:"Jendela pengamatan",c:"R11",d:"Batas waktu pengamatan."},
+// ══════ 12. ETIKA, KEAMANAN, DAN DOKUMENTASI ══════
+{t:"Interupsi",c:"R12",d:"Gangguan terhadap aktivitas."},
+{t:"Konsekuensi",c:"R12",d:"Akibat dari suatu tindakan."},
+{t:"Nonpartisipan",c:"R12",d:"Orang yang bukan peserta."},
+{t:"Log analitik",c:"R12",d:"Catatan proses analisis."},
+{t:"Rekaman mentah",c:"R12",d:"Rekaman sebelum diolah."},
+{t:"Cuplikan",c:"R12",d:"Potongan rekaman."},
+{t:"Disamarkan",c:"R12",d:"Dibuat tidak mudah dikenali."},
+{t:"Masa retensi",c:"R12",d:"Durasi penyimpanan data."},
+{t:"Hentikan sesi",c:"R12",d:"Mengakhiri kegiatan pengujian."},
+{t:"Deduplikasi",c:"R12",d:"Menghilangkan data atau kejadian ganda."},
+{t:"Retensi",c:"R12",d:"Penyimpanan selama periode tertentu."},
+{t:"Audit",c:"R12",d:"Pemeriksaan secara terstruktur."},
+{t:"Finalisasi protokol",c:"R12",d:"Menetapkan aturan penelitian akhir."},
+{t:"Audit data",c:"R12",d:"Pemeriksaan kualitas data."},
+{t:"Model terlatih",c:"R12",d:"Model yang selesai dilatih."},
+{t:"Prototipe lokal",c:"R12",d:"Sistem percobaan pada perangkat lokal."},
+{t:"Konfigurasi eksperimen",c:"R12",d:"Pengaturan pelaksanaan pengujian."},
+{t:"Direproduksi",c:"R12",d:"Dihasilkan kembali."},
+{t:"Bekukan prototipe",c:"R12",d:"Mengunci versi prototipe."},
+{t:"Set uji",c:"R12",d:"Kumpulan data pengujian."},
+{t:"Frasa",c:"R12",d:"Gabungan beberapa kata."},
+{t:"Telaah terarah",c:"R12",d:"Kajian dengan fokus tertentu."},
+{t:"Definisi status",c:"R12",d:"Penjelasan kategori kondisi."},
+{t:"Protokol simulasi",c:"R12",d:"Aturan pelaksanaan simulasi."},
+{t:"Referensi persetujuan",c:"R12",d:"Rujukan bukti persetujuan."},
+{t:"Anonim",c:"R12",d:"Tanpa mengungkap identitas."},
+{t:"Hash arsip",c:"R12",d:"Sidik digital berkas arsip."},
+{t:"Jumlah citra",c:"R12",d:"Jumlah gambar."},
+{t:"Klip",c:"R12",d:"Potongan video."},
+{t:"Rekonsiliasi",c:"R12",d:"Penyelesaian perbedaan hasil penilaian."},
+{t:"Instrumen konfigurasi",c:"R12",d:"Alat pencatatan pengaturan."},
+{t:"Otorisasi",c:"R12",d:"Pemberian hak akses."},
+{t:"Timestamp",c:"R12",d:"Penanda tanggal dan waktu."},
+{t:"ACK aktif",c:"R12",d:"Konfirmasi langsung dari penerima."},
+{t:"Penyematan informasi",c:"R12",d:"Memasukkan informasi ke dalam data."},
+{t:"Penyamaran informasi",c:"R12",d:"Menyembunyikan informasi pengenal."},
+{t:"Praimplementasi",c:"R12",d:"Tahap sebelum penerapan sistem."},
+];
+// ── Engine ─────────────────────────────────────────────────────────────────────
+let deck=[], filtered=[], idx=0, shown=false;
+let counts={p:0,h:0,b:0};
+let activeFilter='ALL';
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function getMode(){return document.querySelector('input[name="mode"]:checked').value;}
+function buildFilters(){
+  const cats=[...new Set(ALL.map(c=>c.c))];
+  const bar=document.getElementById('filter-bar');
+  bar.innerHTML='';
+  ['ALL',...cats].forEach(c=>{
+    const b=document.createElement('button');
+    b.className='fb'+(c==='ALL'?' on':'');
+    b.textContent=c==='ALL'?'Semua':(CAT_LABEL[c]||c);
+    b.title=c+' — '+ALL.filter(x=>x.c===c).length+' kartu';
+    b.onclick=()=>setFilter(c,b);
+    bar.appendChild(b);
+  });
+}
+function setFilter(cat,btn){
+  activeFilter=cat;
+  document.querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  filtered=cat==='ALL'?[...ALL]:ALL.filter(c=>c.c===cat);
+  deck=shuffle([...filtered]);
+  idx=0;shown=false;counts={p:0,h:0,b:0};
+  updateCounts();renderCard();
+}
+function updateCounts(){
+  document.getElementById('cnt-p').textContent=counts.p;
+  document.getElementById('cnt-h').textContent=counts.h;
+  document.getElementById('cnt-b').textContent=counts.b;
+  const done=counts.p+counts.h+counts.b;
+  const total=deck.length;
+  document.getElementById('ctr-txt').textContent=(idx<total?(idx+1):total)+' / '+total;
+  document.getElementById('pl-done').textContent=done+' selesai';
+  document.getElementById('pl-left').textContent=(total-done)+' sisa';
+  document.getElementById('pbar').style.width=(total?Math.round(done/total*100):0)+'%';
+  document.getElementById('cur-cat').textContent=activeFilter==='ALL'?'ALL':(CAT_LABEL[activeFilter]||activeFilter);
+  document.getElementById('sub-info').textContent='Yanuar · '+total+' kartu · Glosarium Bagian 3';
+}
+function renderCard(){
+  const area=document.getElementById('card-area');
+  const btnRow=document.getElementById('btn-row');
+  if(idx>=deck.length){btnRow.style.display='none';area.innerHTML=renderResult();return;}
+  const c=deck[idx];
+  const mode=getMode();
+  shown=false;btnRow.style.display='none';
+  let front='';
+  const isLong=c.t.length>18;
+  if(mode==='term') front=`<div class="${isLong?'term-sm':'term'}">${c.t}</div>`;
+  else front=`<div class="def-front">${c.d}</div>`;
+  area.innerHTML=`
+  <div class="card" id="main-card" onclick="showAnswer()">
+    <div class="card-badges">
+      <span class="card-num">#${idx+1} / ${deck.length}</span>
+      <span class="cat-b">${CAT_LABEL[c.c]||c.c}</span>
+    </div>
+    ${front}
+    <div class="tap">👆 Tap untuk lihat jawaban</div>
+  </div>`;
+  updateCounts();
+}
+function showAnswer(){
+  if(shown)return;
+  shown=true;
+  const c=deck[idx];
+  const mode=getMode();
+  const card=document.getElementById('main-card');
+  if(card){const tap=card.querySelector('.tap');if(tap)tap.remove();}
+  let ansHtml='';
+  if(mode==='term'){
+    ansHtml=`<div class="def">${c.d}</div>`;
+  } else {
+    ansHtml=`<div class="${c.t.length>18?'term-sm':'term'}" style="font-size:26px">${c.t}</div>`;
+  }
+  if(card){
+    card.insertAdjacentHTML('beforeend',`
+      <div class="ans">
+        <div class="dl"></div>
+        <div class="ans-box">${ansHtml}</div>
+      </div>`);
+  }
+  document.getElementById('btn-row').style.display='flex';
+}
+function rate(r){
+  counts[r]++;idx++;shown=false;
+  document.getElementById('btn-row').style.display='none';
+  renderCard();
+}
+function renderResult(){
+  const total=deck.length;
+  const pct=Math.round(counts.p/total*100);
+  return`<div class="res">
+    <div class="res-ico">${pct>=80?'🏆':pct>=50?'💪':'📚'}</div>
+    <div class="res-title">${pct>=80?'Mantap!':pct>=50?'Lumayan!'} </div>
+    <div class="res-sub">Kamu menguasai <strong>${counts.p}</strong> dari <strong>${total}</strong> istilah (${pct}%).</div>
+    <div class="srow">
+      <div class="sbox sbp"><div class="sn">${counts.p}</div><div class="sl">✅ Ngerti</div></div>
+      <div class="sbox sbh"><div class="sn">${counts.h}</div><div class="sl">🔄 Review</div></div>
+      <div class="sbox sbb"><div class="sn">${counts.b}</div><div class="sl">❌ Belum</div></div>
+    </div>
+    <button class="retry-btn" onclick="retryAll()">🔄 Pelajari Semua Lagi</button>
+    <button class="next-btn" onclick="retryHard()">❌ Fokus Kartu 'Belum' Saja</button>
+  </div>`;
+}
+function retryAll(){deck=shuffle([...filtered]);idx=0;shown=false;counts={p:0,h:0,b:0};updateCounts();renderCard();}
+function retryHard(){deck=shuffle(deck.length?deck:[...filtered]);idx=0;shown=false;counts={p:0,h:0,b:0};updateCounts();renderCard();}
+document.querySelectorAll('input[name="mode"]').forEach(r=>{
+  r.addEventListener('change',()=>{deck=shuffle([...filtered]);idx=0;shown=false;counts={p:0,h:0,b:0};updateCounts();renderCard();});
+});
+buildFilters();
+filtered=[...ALL];
+deck=shuffle([...filtered]);
+updateCounts();
+renderCard();
+</script>
+</body>
+</html>

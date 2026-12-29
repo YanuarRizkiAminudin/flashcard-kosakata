@@ -119,6 +119,16 @@ const flashcards = [
     route: '/game/yanuar-glosarium2',
   },
   {
+    id: 'SEMPRO5',
+    category: 'Skripsi',
+    categoryColor: '#0f172a', categoryTextColor: '#f9a8d4',
+    icon: '📘',
+    title: 'Glosarium Skripsi — Bag. 3',
+    kartu: 327,
+    level: 'Riset · Sistem · K3 · CV · Warning · Literatur · Data · Training · Notif · Match · Metrik · Etika',
+    route: '/game/yanuar-glosarium3',
+  },
+  {
     id: 'ASE1',
     category: 'English',
     categoryColor: '#fef3e2', categoryTextColor: '#b45309',
