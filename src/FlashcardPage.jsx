@@ -99,6 +99,16 @@ const flashcards = [
     route: '/game/yanuar-glosarium-all',
   },
   {
+    id: 'DP1',
+    category: 'English',
+    categoryColor: '#eef2ff', categoryTextColor: '#4f46e5',
+    icon: '🧠',
+    title: 'Design & Psychology Principles',
+    kartu: 18,
+    level: 'Cognitive · Gestalt · Perception · Safety · Persuasion · Bias',
+    route: '/game/design-principles',
+  },
+  {
     id: 'ASE1',
     category: 'English',
     categoryColor: '#fef3e2', categoryTextColor: '#b45309',

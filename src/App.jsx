@@ -53,6 +53,7 @@ function App() {
       <Route path="/game/satish-english2" element={<GamePage file="flashcard_lengkap_intact/satish_english2.html" title="Satish — English Vocabulary 2" />} />
       <Route path="/game/yanuar-sempro" element={<GamePage file="flashcard_lengkap_intact/yanuar_sempro.html" title="Yanuar — Seminar Proposal APD" />} />
       <Route path="/game/yanuar-glosarium-all" element={<GamePage file="flashcard_lengkap_intact/yanuar_glosarium_all.html" title="Yanuar — Glosarium Skripsi Semua Istilah" />} />
+      <Route path="/game/design-principles" element={<GamePage file="flashcard_lengkap_intact/design_principles.html" title="Design & Psychology Principles" />} />
       <Route path="/game/yanuar-istilah" element={<GamePage file="flashcard_lengkap_intact/yanuar_istilah.html" title="Yanuar — Istilah Skripsi APD" />} />
       <Route path="/game/yanuar-glosarium" element={<GamePage file="flashcard_lengkap_intact/yanuar_glosarium.html" title="Yanuar — Glosarium Skripsi Lengkap" />} />
       <Route path="/game/yanuar-glosarium2" element={<GamePage file="flashcard_lengkap_intact/yanuar_glosarium2.html" title="Yanuar — Glosarium Skripsi Bag. 2" />} />
