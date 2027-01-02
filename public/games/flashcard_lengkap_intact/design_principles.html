@@ -237,6 +237,7 @@ const ALL = [
 ];
 // ── State ──────────────────────────────────────────────────────────────────────
 let deck=[], filtered=[], idx=0, shown=false;
+let mastered=[], toReview=[];   // mastered = rated 'p'; toReview = rated 'h' or 'b'
 let counts={p:0,h:0,b:0};
 let activeFilter='ALL';
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
@@ -264,7 +265,7 @@ function setFilter(cat,btn){
   btn.classList.add('on');
   filtered=cat==='ALL'?[...ALL]:ALL.filter(c=>c.cat===cat);
   deck=shuffle([...filtered]);
-  idx=0;shown=false;counts={p:0,h:0,b:0};
+  idx=0;shown=false;counts={p:0,h:0,b:0};mastered=[];toReview=[];
   updateCounts();renderCard();
 }
 function updateCounts(){
@@ -272,18 +273,33 @@ function updateCounts(){
   document.getElementById('cnt-h').textContent=counts.h;
   document.getElementById('cnt-b').textContent=counts.b;
   const done=counts.p+counts.h+counts.b;
-  const total=deck.length;
-  document.getElementById('ctr-txt').textContent=(idx<total?(idx+1):total)+' / '+total;
-  document.getElementById('pl-done').textContent=done+' done';
-  document.getElementById('pl-left').textContent=(total-done)+' left';
-  document.getElementById('pbar').style.width=(total?Math.round(done/total*100):0)+'%';
+  const remaining=deck.length-idx;          // cards still in current round
+  document.getElementById('ctr-txt').textContent=(idx<deck.length?(idx+1):deck.length)+' / '+deck.length;
+  document.getElementById('pl-done').textContent=mastered.length+' mastered';
+  document.getElementById('pl-left').textContent=remaining+' left';
+  document.getElementById('pbar').style.width=(filtered.length?Math.round(mastered.length/filtered.length*100):0)+'%';
   document.getElementById('cur-cat').textContent=activeFilter==='ALL'?'ALL':catLabel(activeFilter);
-  document.getElementById('sub-info').textContent=total+' cards · Design & Psychology Principles';
+  document.getElementById('sub-info').textContent=filtered.length+' cards total · '+mastered.length+' mastered';
 }
 function renderCard(){
   const area=document.getElementById('card-area');
   const btnRow=document.getElementById('btn-row');
-  if(idx>=deck.length){btnRow.style.display='none';area.innerHTML=renderResult();return;}
+  // if current round exhausted, check if there are cards to review
+  if(idx>=deck.length){
+    if(toReview.length>0){
+      // auto-start next round with review cards only
+      deck=shuffle([...toReview]);
+      toReview=[];
+      idx=0;
+      counts.h=0; counts.b=0;
+      updateCounts();
+    } else {
+      // all done for this round and no more to review
+      btnRow.style.display='none';
+      area.innerHTML=renderResult();
+      return;
+    }
+  }
   const c=deck[idx];
   const mode=getMode();
   shown=false;btnRow.style.display='none';
@@ -327,31 +343,76 @@ function showAnswer(){
   }
   document.getElementById('btn-row').style.display='flex';
 }
-function rate(r){counts[r]++;idx++;shown=false;document.getElementById('btn-row').style.display='none';renderCard();}
+function rate(r){
+  const card=deck[idx];
+  counts[r]++;
+  if(r==='p'){
+    mastered.push(card);
+  } else {
+    toReview.push(card);
+  }
+  idx++;
+  shown=false;
+  document.getElementById('btn-row').style.display='none';
+  renderCard();
+}
 function renderResult(){
-  const total=deck.length;
-  const pct=Math.round(counts.p/total*100);
+  const total=filtered.length;
+  const pct=Math.round(mastered.length/total*100);
+  const stillLeft=toReview.length+deck.slice(idx).length;  // shouldn't happen but guard
+  if(stillLeft>0){
+    // mid-round result — shouldn't reach here normally
+    return`<div class="res"><div class="res-ico">🔄</div><div class="res-title">Round complete!</div>
+    <div class="res-sub"><strong>${mastered.length}</strong> mastered, <strong>${counts.h+counts.b}</strong> to review.</div>
+    <button class="retry-btn" onclick="nextRound()">▶ Next Round (${toReview.length} cards)</button></div>`;
+  }
   return`<div class="res">
-    <div class="res-ico">${pct>=80?'🏆':pct>=50?'💪':'📚'}</div>
-    <div class="res-title">${pct>=80?'Excellent!':pct>=50?'Good progress!':'Keep studying!'}</div>
-    <div class="res-sub">You got <strong>${counts.p}</strong> correct out of <strong>${total}</strong> (${pct}%).</div>
+    <div class="res-ico">${pct===100?'🏆':pct>=80?'🎉':pct>=50?'💪':'📚'}</div>
+    <div class="res-title">${pct===100?'All mastered! 🎉':pct>=80?'Almost there!':pct>=50?'Good progress!':'Keep studying!'}</div>
+    <div class="res-sub">
+      Mastered <strong>${mastered.length}</strong> of <strong>${total}</strong> cards (${pct}%).<br>
+      ${mastered.length<total?`<strong>${total-mastered.length}</strong> card${total-mastered.length>1?'s':''} still need work.`:'All cards mastered! 🎊'}
+    </div>
     <div class="srow">
-      <div class="sbox sbp"><div class="sn">${counts.p}</div><div class="sl">✅ Got it</div></div>
+      <div class="sbox sbp"><div class="sn">${mastered.length}</div><div class="sl">✅ Mastered</div></div>
       <div class="sbox sbh"><div class="sn">${counts.h}</div><div class="sl">🔄 Review</div></div>
       <div class="sbox sbb"><div class="sn">${counts.b}</div><div class="sl">❌ Again</div></div>
     </div>
-    <button class="retry-btn" onclick="retryAll()">🔄 Study All Again</button>
-    <button class="next-btn" onclick="retryHard()">❌ Hard Cards Only</button>
+    ${mastered.length<total
+      ? `<button class="retry-btn" onclick="nextRoundFromResult()">🔄 Keep Studying (${total-mastered.length} left)</button>
+         <button class="next-btn" onclick="retryAll()">↺ Restart All ${total} Cards</button>`
+      : `<button class="retry-btn" onclick="retryAll()">↺ Restart All ${total} Cards</button>`
+    }
   </div>`;
 }
-function retryAll(){deck=shuffle([...filtered]);idx=0;shown=false;counts={p:0,h:0,b:0};updateCounts();renderCard();}
-function retryHard(){deck=shuffle(deck.length?deck:[...filtered]);idx=0;shown=false;counts={p:0,h:0,b:0};updateCounts();renderCard();}
+function nextRound(){
+  deck=shuffle([...toReview]);toReview=[];idx=0;shown=false;
+  counts.h=0;counts.b=0;
+  updateCounts();renderCard();
+}
+function nextRoundFromResult(){
+  // build deck from all non-mastered cards in filtered
+  const masteredSet=new Set(mastered.map(c=>c.en));
+  deck=shuffle(filtered.filter(c=>!masteredSet.has(c.en)));
+  toReview=[];idx=0;shown=false;
+  counts.h=0;counts.b=0;
+  updateCounts();renderCard();
+}
+function retryAll(){deck=shuffle([...filtered]);mastered=[];toReview=[];idx=0;shown=false;counts={p:0,h:0,b:0};updateCounts();renderCard();}
+function retryHard(){
+  const masteredSet=new Set(mastered.map(c=>c.en));
+  const hard=filtered.filter(c=>!masteredSet.has(c.en));
+  deck=shuffle(hard.length?hard:[...filtered]);
+  toReview=[];idx=0;shown=false;counts.h=0;counts.b=0;
+  updateCounts();renderCard();
+}
 document.querySelectorAll('input[name="mode"]').forEach(r=>{
-  r.addEventListener('change',()=>{deck=shuffle([...filtered]);idx=0;shown=false;counts={p:0,h:0,b:0};updateCounts();renderCard();});
+  r.addEventListener('change',()=>{deck=shuffle([...filtered]);mastered=[];toReview=[];idx=0;shown=false;counts={p:0,h:0,b:0};updateCounts();renderCard();});
 });
 buildFilters();
 filtered=[...ALL];
 deck=shuffle([...filtered]);
+mastered=[];toReview=[];
 updateCounts();
 renderCard();
 </script>
